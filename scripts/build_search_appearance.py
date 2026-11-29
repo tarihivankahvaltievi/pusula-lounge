@@ -1,0 +1,314 @@
+"""Search-result appearance: favicon, site name, price-led snippets and llms.txt.
+
+Runs after finalize_search_metadata.py. Every value that appears in a snippet is
+derived from the published Turkish menu or checked against the page's visible
+text, so a menu price change flows into titles and descriptions on rebuild and
+a snippet can never promise something the page does not show.
+"""
+from pathlib import Path
+import html, json, re, sys
+from bs4 import BeautifulSoup
+from PIL import Image
+from business_entity import ADDRESS, MAPS_PROFILE
+
+ROOT = Path(sys.argv[1]).resolve()
+ORIGIN = 'https://www.pusulalounge.com'
+OLD_LOGO = ORIGIN + '/assets/pusula-amblem.png'
+LOGO_PATH = '/assets/pusula-lounge-logo-512.png'
+SITE_ALTERNATE_NAMES = ['Pusula Lounge Taksim', 'pusulalounge.com']
+BREAKFAST_HOURS = '08:00–17:00'
+SKIP_DIRS = {'.git', 'scripts', 'seo', 'node_modules'}
+
+# ---------------------------------------------------------------- favicons
+# Google shows the favicon next to every result. Its guidance asks for a
+# square icon in a multiple of 48px at a stable URL linked from the home page.
+# The compass "P" emblem from the official logo stays legible at 16px, unlike
+# the thin compass ring used before.
+EMBLEM_BOX = (352, 148, 900, 695)
+
+
+def build_icons():
+    logo = Image.open(ROOT / 'assets/pusula-logo.png').convert('RGB')
+    emblem = logo.crop(EMBLEM_BOX)
+    side = max(emblem.size)
+    pad = round(side * 0.10)  # keeps compass tips inside Google's round mask
+    canvas = Image.new('RGB', (side + 2 * pad,) * 2, (255, 255, 255))
+    canvas.paste(emblem, ((canvas.width - emblem.width) // 2, (canvas.height - emblem.height) // 2))
+    for size, name in [(96, 'favicon-96x96.png'), (192, 'favicon-192x192.png'), (180, 'apple-touch-icon.png')]:
+        canvas.resize((size, size), Image.LANCZOS).save(ROOT / name, optimize=True)
+    canvas.resize((256, 256), Image.LANCZOS).save(ROOT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+    logo.resize((512, 512), Image.LANCZOS).save(ROOT / LOGO_PATH.lstrip('/'), optimize=True)
+
+
+ICON_LINKS = (
+    '<link rel="icon" href="/favicon.ico" sizes="48x48">'
+    '<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">'
+    '<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">'
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+)
+ICON_TAG = re.compile(r'<link\b[^>]*\brel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*>\n?')
+
+
+def normalize_icons(text):
+    if ICON_LINKS in text and len(ICON_TAG.findall(text)) == 4:
+        return text
+    head_end = text.index('</head>')
+    head = ICON_TAG.sub('', text[:head_end])
+    anchor = re.search(r'<meta\b[^>]*name="viewport"[^>]*>\n?', head)
+    position = anchor.end() if anchor else head.index('>', head.index('<head')) + 1
+    return head[:position] + ICON_LINKS + head[position:] + text[head_end:]
+
+
+# ------------------------------------------------------------ menu facts
+def menu_facts():
+    page = (ROOT / 'menu/index.html').read_text()
+    items = {}
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        stack = [json.loads(block)]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if node.get('@type') == 'MenuItem':
+                    items[node['@id'].split('#', 1)[1]] = node
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
+    serpme = {offer['name']: int(offer['price']) for offer in items['serpme-van-kahvaltisi']['offers']}
+    hot = [int(offer['price']) for key, item in items.items()
+           if key.endswith(('-gozleme', '-menemen')) for offer in item['offers']]
+    facts = {
+        'p2': serpme['2 kişilik'], 'p3': serpme['3 kişilik'], 'p4': serpme['4 kişilik'],
+        'plate': int(items['kahvalti-tabagi']['offers'][0]['price']), 'hot': min(hot),
+    }
+    facts['pp'] = facts['p2'] // 2
+    assert facts['p3'] == facts['pp'] * 3 and facts['p4'] == facts['pp'] * 4, 'per-person copy assumes linear portions'
+    prices = sorted(int(offer['price']) for item in items.values() for offer in item['offers'])
+    facts['range'] = (prices[0], prices[-1])
+    return facts
+
+
+def tl(value):  # Turkish thousands separator
+    return f'{value:,}'.replace(',', '.') + ' TL'
+
+
+def intl(value):
+    return f'{value:,} TL'
+
+
+def snippets(f):
+    t = {k: tl(v) for k, v in f.items() if isinstance(v, int)}
+    i = {k: intl(v) for k, v in f.items() if isinstance(v, int)}
+    h = BREAKFAST_HOURS
+    return {
+        'index.html': (None,
+            f'İstiklal yakınında 24 saat açık Pusula Lounge: sınırsız çaylı serpme Van kahvaltısı ({h}), akşam yemeği ve kahve. Menü, yol tarifi ve masa talebi.',
+            ['24 saat', 'sınırsız çay', h]),
+        'menu/index.html': (None,
+            f'Serpme Van kahvaltısı 2 kişi {t["p2"]} (kişi başı {t["pp"]}, sınırsız çay), kahvaltı tabağı {t["plate"]}, gözleme ve menemen {t["hot"]}’den. Her gün {h}.',
+            [f['p2'], f['pp'], f['plate'], f['hot'], 'sınırsız çay', h]),
+        'kahvalti/index.html': (f'Taksim Serpme Van Kahvaltısı · 2 Kişi {t["p2"]} | Pusula',
+            f'Sınırsız çaylı serpme Van kahvaltısı: 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]}. İstiklal yakınında, {h}. Menüyü görün, masa isteyin.',
+            [f['p2'], f['p3'], f['p4'], 'sınırsız çay', h]),
+        'konum/index.html': (None,
+            f'Pusula Lounge adresi: Sinek Çıkmazı No:3, Beyoğlu. Taksim Meydanı yürüyüş rotası, metro, füniküler, telefon. 24 saat açık; kahvaltı {h}.',
+            ['Sinek Çıkmazı No:3', '24 saat', h]),
+        'blog/serpme-kahvalti-porsiyon-fiyat-rehberi/index.html': (None,
+            f'Serpme Van kahvaltısı 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]} (kişi başı {t["pp"]}). Porsiyon, çay ve tek tabak farkıyla bütçenizi planlayın.',
+            [f['p2'], f['p3'], f['p4'], f['pp']]),
+        'en/index.html': (None,
+            f'Turkish breakfast near İstiklal in Taksim, open 24 hours. Van breakfast served daily {h}. Read Google reviews, see menu prices and request a table.',
+            ['24 hours', h]),
+        'en/menu/index.html': (None,
+            f'Van breakfast for two {i["p2"]} with unlimited tea ({i["pp"]}/person), breakfast plate {i["plate"]}, gözleme & menemen from {i["hot"]}. Taksim, daily {h}.',
+            [f['p2'], f['pp'], f['plate'], f['hot'], 'unlimited tea', h]),
+        'en/breakfast/index.html': (f'Van Breakfast in Taksim: {i["p2"]} for Two | Pusula Lounge',
+            f'Shared Van breakfast with unlimited tea: {i["p2"]} for 2, {i["p3"]} for 3, {i["p4"]} for 4. Near İstiklal in Taksim, daily {h}. See menu & request a table.',
+            [f['p2'], f['p3'], f['p4'], 'unlimited tea', h]),
+        'en/location/index.html': (None,
+            f'Walk from Taksim Square to Pusula Lounge, Sinek Çıkmazı No:3, Beyoğlu. Entrance, metro, funicular and phone. Open 24 hours; breakfast daily {h}.',
+            ['Sinek Çıkmazı No:3', '24 hours', h]),
+        'en/blog/shared-breakfast-portions-prices/index.html': (None,
+            f'Shared Van breakfast totals: {i["p2"]} for 2, {i["p3"]} for 3, {i["p4"]} for 4 ({i["pp"]} per guest). Compare portions, tea and solo plates for Taksim.',
+            [f['p2'], f['p3'], f['p4'], f['pp']]),
+        'ru/index.html': (None,
+            f'Ванский завтрак в Pusula Lounge рядом с Истикляль: круглосуточно, завтрак {h}. Меню на русском с ценами в лирах, адрес и запрос столика в WhatsApp.',
+            ['круглосуточн', h]),
+        'ru/menu/index.html': (None,
+            f'Ванский завтрак на двоих {i["p2"]} (чай без ограничений, {i["pp"]}/чел.), тарелка {i["plate"]}, гёзлеме и менемен от {i["hot"]}. Меню на русском, {h}.',
+            [f['p2'], f['pp'], f['plate'], f['hot'], 'чай без ограничений']),
+        'ar/menu/index.html': (None,
+            f'فطور فان لشخصين مع شاي بلا حدود بسعر {i["p2"]}، وطبق الفطور {i["plate"]}، والغوزلمة والمنيمن من {i["hot"]}. قائمة بالعربية في تقسيم، يومياً {h}.',
+            [f['p2'], f['plate'], f['hot'], 'شاي بلا حدود']),
+    }
+
+
+def visible_text(text):
+    document = BeautifulSoup(text, 'html.parser')
+    for tag in document(['script', 'style', 'head', 'template']):
+        tag.decompose()
+    return re.sub(r'\s+', ' ', document.get_text(' '))
+
+
+def require_visible(name, text, facts):
+    body = visible_text(text)
+    digits = re.sub(r'(?<=\d)[.,\s](?=\d{3}\b)', '', body)
+    hours = body.replace(' – ', '–').replace(' до ', '–').replace(' حتى ', '–')
+    for fact in facts:
+        if isinstance(fact, int):
+            assert re.search(rf'(?<!\d){fact}(?!\d)', digits), (name, 'price not visible', fact)
+        elif fact == BREAKFAST_HOURS:
+            assert fact in hours or ('08:00' in body and '17:00' in body), (name, 'hours not visible')
+        else:
+            assert fact in body, (name, 'claim not visible', fact)
+
+
+# ------------------------------------------------------ head replacements
+def replace_metadata(text, title, description):
+    head_end = text.index('</head>')
+    head, rest = text[:head_end], text[head_end:]
+    old_title = html.unescape(re.search(r'<title>(.*?)</title>', head, re.S).group(1))
+    match = re.search(r'<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)"[^>]*>', head)
+    old_description = html.unescape(match.group(1))
+    swaps = {}
+    if title and title != old_title:
+        swaps[old_title] = title
+    if description != old_description:
+        swaps[old_description] = description
+    if not swaps:
+        return text, old_title
+    for old, new in swaps.items():
+        for o, n in {(html.escape(old, quote=True), html.escape(new, quote=True)),
+                     (html.escape(old, quote=False), html.escape(new, quote=False))}:
+            head = head.replace(f'<title>{o}</title>', f'<title>{n}</title>')
+            head = head.replace(f'content="{o}"', f'content="{n}"')
+    def update_ld(block):
+        data = json.loads(block.group(1))
+        def walk(node):
+            if isinstance(node, dict):
+                return {k: walk(v) for k, v in node.items()}
+            if isinstance(node, list):
+                return [walk(v) for v in node]
+            return swaps.get(node, node) if isinstance(node, str) else node
+        updated = walk(data)
+        if updated == data:
+            return block.group(0)
+        return block.group(0).replace(block.group(1), dump(updated))
+    head = re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_ld, head, flags=re.S)
+    return head + rest, title or old_title
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
+# --------------------------------------------------- entity enrichments
+def enrich_entities(text, price_range):
+    def update_ld(block):
+        data = json.loads(block.group(1))
+        changed = False
+        def walk(node):
+            nonlocal changed
+            if isinstance(node, list):
+                for value in node:
+                    walk(value)
+                return
+            if not isinstance(node, dict):
+                return
+            if node.get('@type') == 'Restaurant' and node.get('@id') == ORIGIN + '/#restaurant':
+                if node.get('priceRange') != price_range:
+                    node['priceRange'] = price_range
+                    changed = True
+                logo = node.get('logo')
+                if logo == OLD_LOGO:
+                    node['logo'] = ORIGIN + LOGO_PATH
+                    changed = True
+                elif isinstance(logo, dict) and logo.get('url') == OLD_LOGO:
+                    node['logo'] = {**logo, 'url': ORIGIN + LOGO_PATH, 'contentUrl': ORIGIN + LOGO_PATH,
+                                    'width': 512, 'height': 512}
+                    changed = True
+            if node.get('@type') == 'WebSite' and node.get('@id') == ORIGIN + '/#website':
+                if node.get('alternateName') != SITE_ALTERNATE_NAMES:
+                    node['alternateName'] = SITE_ALTERNATE_NAMES
+                    changed = True
+            for value in node.values():
+                walk(value)
+        walk(data)
+        return block.group(0).replace(block.group(1), dump(data)) if changed else block.group(0)
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_ld, text, flags=re.S)
+
+
+# ---------------------------------------------------------------- llms.txt
+def write_llms(facts, titles):
+    t = {k: tl(v) for k, v in facts.items() if isinstance(v, int)}
+    def link(path):
+        return f'- [{titles.get(path, path)}]({ORIGIN}{path})'
+    lines = [
+        '# Pusula Lounge',
+        '',
+        f'> Pusula Lounge is a café-restaurant near İstiklal Avenue in Taksim, Beyoğlu, Istanbul, '
+        f'known for shared Van-style Turkish breakfast. Open 24 hours; breakfast is served daily {BREAKFAST_HOURS} (Istanbul time).',
+        '',
+        f'- Address: {ADDRESS}',
+        '- Phone / WhatsApp: +90 507 816 29 94',
+        f'- Google Maps: {MAPS_PROFILE}',
+        f'- Shared Van breakfast (unlimited tea included): 2 people {t["p2"]}, 3 people {t["p3"]}, 4 people {t["p4"]} '
+        f'({t["pp"]} per person). Breakfast plate for one: {t["plate"]}. Gözleme and menemen from {t["hot"]}.',
+        '- Table requests are sent via WhatsApp; the team confirms availability. Confirm current prices before ordering.',
+        '- Menus are published in Turkish, English, Russian and Arabic. Prices are in Turkish lira (TRY).',
+        '',
+        '## Menu and prices',
+        link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'),
+        link('/kahvalti/'), link('/en/breakfast/'),
+        '',
+        '## Visit',
+        link('/konum/'), link('/en/location/'), link('/rezervasyon/'), link('/en/reservation/'),
+        link('/sik-sorulan-sorular/'), link('/en/faq/'),
+        '',
+        '## Guides',
+        link('/blog/van-kahvaltisi-nedir-pusula-sofrasi/'), link('/en/blog/what-is-van-breakfast/'),
+        link('/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/'), link('/en/blog/shared-breakfast-portions-prices/'),
+        link('/blog/'), link('/en/blog/'),
+        '',
+    ]
+    (ROOT / 'llms.txt').write_text('\n'.join(lines))
+
+
+# -------------------------------------------------------------------- main
+def html_files():
+    for path in sorted(ROOT.rglob('*.html')):
+        relative = path.relative_to(ROOT)
+        if set(relative.parts) & SKIP_DIRS or relative.name.startswith('google'):
+            continue
+        yield relative.as_posix(), path
+
+
+def main():
+    build_icons()
+    facts = menu_facts()
+    low, high = facts['range']
+    price_range = f'₺{low}–₺{high}'
+    plan = snippets(facts)
+    titles = {}
+    for name, path in html_files():
+        text = original = path.read_text()
+        if '</head>' not in text:
+            continue
+        text = normalize_icons(text)
+        if name in plan:
+            title, description, required = plan[name]
+            require_visible(name, text, required)
+            assert len(description) <= 165, (name, len(description))
+            assert title is None or len(title) <= 62, (name, len(title))
+            text, final_title = replace_metadata(text, title, description)
+        text = enrich_entities(text, price_range)
+        match = re.search(r'<title>(.*?)</title>', text, re.S)
+        if match and name.endswith('index.html'):
+            url = '/' + name[:-len('index.html')]
+            titles[url] = html.unescape(match.group(1)).strip()
+        if text != original:
+            path.write_text(text)
+    write_llms(facts, titles)
+    print(f'Search appearance: favicons, site name, {len(plan)} price-led snippets, priceRange {price_range}, llms.txt.')
+
+
+main()
