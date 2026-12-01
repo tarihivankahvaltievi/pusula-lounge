@@ -97,6 +97,7 @@ for rel, (title, description) in metadata.items():
         actions = ('<!-- BREAKFAST-INTRO-ACTIONS:START --><div class="visit-actions">'
                    '<a class="visit-button" href="'+reserve+'">'+('Request a breakfast table' if en else 'Kahvaltı için masa isteyin')+'</a>'
                    '<a href="#breakfast-prices">'+('See portions and prices' if en else 'Porsiyon ve fiyatları görün')+'</a>'
+                   '<a href="'+escape(WALKING_DIRECTIONS, quote=True)+'">'+('Walk here with Google Maps' if en else 'Google Haritalar’da yaya rotası')+'</a>'
                    '</div><!-- BREAKFAST-INTRO-ACTIONS:END -->')
         text, intro_count = re.subn(r'(<div class="visit-intro">.*?<p class="lead">.*?</p>)(</div>)',
                                     lambda m: m.group(1)+actions+m.group(2), text, count=1, flags=re.S)
