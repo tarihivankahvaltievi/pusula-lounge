@@ -8,6 +8,8 @@
     en: ['Ad measurement', 'Google Ads can measure how often people open WhatsApp after clicking an ad.', 'Allow', 'Decline'],
     ru: ['Измерение рекламы', 'Google Ads может измерять, как часто после клика по рекламе открывают WhatsApp.', 'Разрешить', 'Отклонить'],
     ar: ['قياس الإعلانات', 'يمكن لخدمة إعلانات Google قياس مرات فتح واتساب بعد النقر على الإعلان.', 'سماح', 'رفض'],
+    ko: ['광고 측정', 'Google Ads는 광고 클릭 후 WhatsApp이 열린 횟수를 측정할 수 있습니다.', '허용', '거부'],
+    zh: ['广告衡量', 'Google Ads 可衡量点击广告后打开 WhatsApp 的次数。', '允许', '拒绝'],
   };
   const [label, description, allow, decline] = copy[document.documentElement.lang] || copy.en;
   let choice;
@@ -23,16 +25,23 @@
     window.dataLayer.push(arguments);
   }
 
-  function startTag() {
+  // Google Consent Mode v2 (Advanced):
+  // Default storage stays strictly 'denied' unless visitor explicitly allowed,
+  // while cookieless tag health & modeled conversion pings keep AW tag verified.
+  function startTag(granted) {
     if (tagStarted) return;
     tagStarted = true;
     window.dataLayer = window.dataLayer || [];
+    const state = granted ? 'granted' : 'denied';
     gtag('consent', 'default', {
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
+      ad_storage: state,
+      ad_user_data: state,
       ad_personalization: 'denied',
       analytics_storage: 'denied',
+      wait_for_update: 500,
     });
+    gtag('set', 'url_passthrough', true);
+    gtag('set', 'ads_data_redaction', !granted);
     gtag('js', new Date());
     gtag('config', tagId, { allow_ad_personalization_signals: false });
     const script = document.createElement('script');
@@ -68,7 +77,6 @@
       footer.append(controls);
     }
   } else if (adClick && controls.open && landingContent) {
-    // Ask on the original landing page while the click ID is still in the URL.
     landingContent.prepend(controls);
   } else {
     footer.append(controls);
@@ -82,9 +90,14 @@
       // The current page still respects the choice.
     }
     if (value === 'allow') {
-      if (tagStarted) gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
-      else startTag();
+      if (tagStarted) {
+        gtag('set', 'ads_data_redaction', false);
+        gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
+      } else {
+        startTag(true);
+      }
     } else if (tagStarted) {
+      gtag('set', 'ads_data_redaction', true);
       gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied' });
     }
     controls.open = false;
@@ -93,10 +106,14 @@
 
   accept.addEventListener('click', () => choose('allow'));
   reject.addEventListener('click', () => choose('decline'));
-  if (choice === 'allow') startTag();
+
+  // Load with Consent Mode v2 default='denied' (cookieless) unless user explicitly declined.
+  if (choice === 'allow') startTag(true);
+  else if (choice !== 'decline') startTag(false);
 
   window.addEventListener('pusula:interaction', event => {
-    if (choice !== 'allow' || event.detail?.name !== 'reservation_whatsapp_open') return;
+    if (choice === 'decline' || event.detail?.name !== 'reservation_whatsapp_open') return;
+    if (!tagStarted) startTag(choice === 'allow');
     const parameters = { send_to: conversion };
     if (event.cancelable) {
       event.preventDefault();

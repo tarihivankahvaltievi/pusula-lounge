@@ -1,13 +1,16 @@
 # Pusula Lounge
 
-> Pusula Lounge is a café-restaurant near İstiklal Avenue in Taksim, Beyoğlu, Istanbul, known for shared Van-style Turkish breakfast. Open 24 hours; breakfast is served daily 08:00–17:00 (Istanbul time).
+> Pusula Lounge is a 24-hour café-restaurant near Taksim Square and İstiklal Avenue in Beyoğlu, Istanbul, known for shared Van-style Turkish breakfast with unlimited tea served daily 08:00–17:00 (Istanbul time).
 
-- Address: Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu / İstanbul
+- Full AI reference: https://www.pusulalounge.com/llms-full.txt
+- Address: Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu / İstanbul (34433)
+- Coordinates: 41.0352493, 28.9825902
 - Phone / WhatsApp: +90 507 816 29 94
 - Google Maps: https://www.google.com/maps/search/?api=1&query=Pusula+Lounge%2C+Katip+Mustafa+%C3%87elebi+Mahallesi%2C+K%C3%BC%C3%A7%C3%BCk+Parmak+Kap%C4%B1+Sokak%2C+Sinek+%C3%87%C4%B1kmaz%C4%B1+No%3A3%2C+Beyo%C4%9Flu+%2F+%C4%B0stanbul&query_place_id=ChIJX5ROthe3yhQRBy7KQJoHBQY
-- Shared Van breakfast (unlimited tea included): 2 people 1.500 TL, 3 people 2.250 TL, 4 people 3.000 TL (750 TL per person). Breakfast plate for one: 500 TL. Gözleme and menemen from 300 TL.
+- Walking directions from Taksim Square: https://www.google.com/maps/dir/?api=1&origin=Taksim+Meydan%C4%B1%2C+Beyo%C4%9Flu%2C+%C4%B0stanbul&destination=Pusula+Lounge%2C+Katip+Mustafa+%C3%87elebi+Mahallesi%2C+K%C3%BC%C3%A7%C3%BCk+Parmak+Kap%C4%B1+Sokak%2C+Sinek+%C3%87%C4%B1kmaz%C4%B1+No%3A3%2C+Beyo%C4%9Flu+%2F+%C4%B0stanbul&destination_place_id=ChIJX5ROthe3yhQRBy7KQJoHBQY&travelmode=walking
+- Shared Van breakfast (unlimited tea included): 2 people 1.500 TL, 3 people 2.250 TL, 4 people 3.000 TL (750 TL per person). Breakfast plate for one: 500 TL. Pişi plate: 350 TL. Gözleme and menemen from 300 TL.
 - Table requests are sent via WhatsApp; the team confirms availability. Confirm current prices before ordering.
-- Menus are published in Turkish, English, Russian and Arabic. Prices are in Turkish lira (TRY).
+- Menus are published in Turkish, English, Russian and Arabic; reservation pages in 6 languages (TR, EN, RU, AR, KO, ZH). Prices are in Turkish lira (TRY).
 
 ## Menu and prices
 - [Taksim Kahvaltı Menüsü ve Fiyatları | Pusula Lounge](https://www.pusulalounge.com/menu/)
@@ -17,18 +20,26 @@
 - [Taksim Serpme Van Kahvaltısı · 2 Kişi 1.500 TL | Pusula](https://www.pusulalounge.com/kahvalti/)
 - [Van Breakfast in Taksim: 1,500 TL for Two | Pusula Lounge](https://www.pusulalounge.com/en/breakfast/)
 
-## Visit
+## Visit, directions and reservations
 - [Taksim’den Pusula Lounge’a Yol Tarifi ve Adres](https://www.pusulalounge.com/konum/)
 - [Walk from Taksim Square to Pusula Lounge | Directions](https://www.pusulalounge.com/en/location/)
+- [Адрес и часы работы Pusula Lounge · Таксим, Стамбул](https://www.pusulalounge.com/ru/location/)
+- [عنوان Pusula Lounge ومواعيد الفطور · تقسيم، إسطنبول](https://www.pusulalounge.com/ar/location/)
 - [Taksim’de Masa Rezervasyonu · Pusula Lounge, Beyoğlu](https://www.pusulalounge.com/rezervasyon/)
 - [Table Reservations in Taksim · Pusula Lounge, Istanbul](https://www.pusulalounge.com/en/reservation/)
+- [Бронь столика в Таксиме · Pusula Lounge](https://www.pusulalounge.com/ru/reservation/)
+- [طلب طاولة في تقسيم · Pusula Lounge](https://www.pusulalounge.com/ar/reservation/)
+- [이스탄불 탁심 테이블 예약 · Pusula Lounge](https://www.pusulalounge.com/ko/reservation/)
+- [伊斯坦布尔塔克西姆餐桌预约 · Pusula Lounge](https://www.pusulalounge.com/zh/reservation/)
 - [Pusula Lounge SSS · Kahvaltı, Fiyatlar ve Ziyaret](https://www.pusulalounge.com/sik-sorulan-sorular/)
 - [Pusula Lounge FAQ · Breakfast, Prices & Visiting Taksim](https://www.pusulalounge.com/en/faq/)
 
 ## Guides
-- [Van Kahvaltısı Nedir? Pusula Sofrasındaki Lezzetler · Pusula Lounge](https://www.pusulalounge.com/blog/van-kahvaltisi-nedir-pusula-sofrasi/)
+- [Van Kahvaltısı Nedir? Pusula Sofrası · Pusula Lounge](https://www.pusulalounge.com/blog/van-kahvaltisi-nedir-pusula-sofrasi/)
 - [What Is Van Breakfast? A Look at Pusula’s Table · Pusula Lounge](https://www.pusulalounge.com/en/blog/what-is-van-breakfast/)
 - [Serpme Kahvaltı Fiyatı: Porsiyon ve Bütçe Rehberi · Pusula Lounge](https://www.pusulalounge.com/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/)
-- [Shared Breakfast Prices: Portions and Budget Guide · Pusula Lounge](https://www.pusulalounge.com/en/blog/shared-breakfast-portions-prices/)
+- [Shared Breakfast Prices in Taksim · Pusula Lounge](https://www.pusulalounge.com/en/blog/shared-breakfast-portions-prices/)
+- [Taksim’de Kahvaltı: İlk Ziyaretinizi Planlayın · Pusula Lounge](https://www.pusulalounge.com/blog/taksimde-kahvalti-plani/)
+- [Turkish Breakfast in Taksim: Visit Guide · Pusula](https://www.pusulalounge.com/en/blog/turkish-breakfast-taksim/)
 - [Taksim’de Sofra ve Ziyaret Rehberi · Pusula Lounge](https://www.pusulalounge.com/blog/)
 - [Taksim Food & Visit Journal · Pusula Lounge](https://www.pusulalounge.com/en/blog/)

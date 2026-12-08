@@ -1,8 +1,37 @@
 User-agent: *
 Allow: /
 
-# Permit ChatGPT Search to find public business and visit information.
+# Explicitly permit search and AI discovery crawlers for public business, menu, and visit pages.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://www.pusulalounge.com/sitemap.xml
+# LLM summary: https://www.pusulalounge.com/llms.txt
+# LLM full reference: https://www.pusulalounge.com/llms-full.txt

@@ -16,9 +16,10 @@ script = (
 pages = (
     'index.html', 'kahvalti/index.html', 'menu/index.html',
     'kahvalti-rehberi/index.html', 'konum/index.html', 'rezervasyon/index.html',
-    'en/index.html', 'en/breakfast/index.html', 'en/menu/index.html', 'en/reservation/index.html',
-    'ru/index.html', 'ru/menu/index.html', 'ru/reservation/index.html',
-    'ar/index.html', 'ar/menu/index.html', 'ar/reservation/index.html',
+    'en/index.html', 'en/breakfast/index.html', 'en/menu/index.html', 'en/location/index.html', 'en/reservation/index.html',
+    'ru/index.html', 'ru/menu/index.html', 'ru/location/index.html', 'ru/reservation/index.html',
+    'ar/index.html', 'ar/menu/index.html', 'ar/location/index.html', 'ar/reservation/index.html',
+    'ko/reservation/index.html', 'zh/reservation/index.html',
 )
 for name in pages:
     page = root / name

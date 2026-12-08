@@ -1,0 +1,644 @@
+"""Deep SEO & GEO optimization pass: AI discovery (robots/llms/llms-full), rich entity
+metadata, speakable BlogPosting schemas, commercial landing FAQs, crisp CTR titles,
+LCP fetchpriority on international landing pages, and Vercel GEO headers.
+
+Runs after build_search_appearance.py and before build_ads_measurement.py.
+Every price, hour, menu item and FAQ answer is derived from published site sources.
+"""
+from pathlib import Path
+from urllib.parse import urlsplit
+import html
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from bs4 import BeautifulSoup
+from business_entity import ADDRESS, LATITUDE, LONGITUDE, MAPS_PLACE_ID, MAPS_PROFILE, POSTAL_CODE, TAKSIM_SQUARE_DIRECTIONS
+
+ROOT = Path(sys.argv[1]).resolve()
+ORIGIN = 'https://www.pusulalounge.com'
+SKIP_DIRS = {'.git', 'scripts', 'seo', 'node_modules'}
+BREAKFAST_HOURS = '08:00–17:00'
+
+RESTAURANT_DESCRIPTIONS = {
+    'tr': (
+        'Taksim ve İstiklal Caddesi yakınında 24 saat açık kafe-restoran. '
+        'Her gün 08:00–17:00 arasında sınırsız çaylı serpme Van kahvaltısı, '
+        'kahvaltı tabağı, gözleme, menemen, kahve ve akşam yemeği sunar.'
+    ),
+    'en': (
+        '24-hour café-restaurant near Taksim Square and İstiklal Avenue in Beyoğlu, Istanbul. '
+        'Known for shared Van-style Turkish breakfast with unlimited tea served daily 08:00–17:00, '
+        'plus solo breakfast plates, gözleme, menemen, coffee and dinner.'
+    ),
+    'ru': (
+        'Круглосуточное кафе-ресторан рядом с площадью Таксим и улицей Истикляль в Стамбуле. '
+        'Ванский турецкий завтрак с безлимитным чаем ежедневно 08:00–17:00, меню на русском с ценами в лирах.'
+    ),
+    'ar': (
+        'مقهى ومطعم مفتوح 24 ساعة قرب ميدان تقسيم وشارع الاستقلال في بيوغلو بإسطنبول. '
+        'يشتهر بفطور فان التركي للمشاركة مع شاي بلا حدود يومياً من 08:00 إلى 17:00 وقائمة طعام بالعربية.'
+    ),
+    'ko': (
+        '이스탄불 베이올루 탁심 광장과 이스티클랄 거리 인근 24시간 운영 카페·레스토랑. '
+        '매일 08:00–17:00 무제한 차가 포함된 반(Van) 스타일 터키식 조식을 제공합니다.'
+    ),
+    'zh': (
+        '位于伊斯坦布尔贝伊奥卢塔克西姆广场与独立大街附近的24小时咖啡餐厅，'
+        '每日 08:00–17:00 提供含无限续杯红茶的凡城风味土耳其早餐。'
+    ),
+}
+
+AREA_SERVED = [
+    {'@type': 'Place', 'name': 'Taksim, Beyoğlu, Istanbul'},
+    {'@type': 'Place', 'name': 'İstiklal Avenue, Beyoğlu, Istanbul'},
+    {'@type': 'Place', 'name': 'Beyoğlu, Istanbul'},
+]
+
+KNOWS_LANGUAGE = ['tr', 'en', 'ru', 'ar', 'ko', 'zh']
+SERVES_CUISINE = ['Turkish', 'Van breakfast', 'Breakfast', 'Cafe']
+
+# Fix 9 overlong blog <title> tags (66–74 chars -> 51–59 chars) to prevent SERP truncation.
+# Keeps visible <h1> and BlogPosting.headline untouched.
+CRISP_BLOG_TITLES = {
+    'blog/istiklal-kahvalti-ulasim-gezi/index.html': 'İstiklal’de Kahvaltı ve Gezi Planı · Pusula Lounge',
+    'blog/kahvaltidan-sonra-beyoglu-sanat-muze/index.html': 'Kahvaltıdan Sonra Beyoğlu: Salt, Pera · Pusula Lounge',
+    'blog/taksimde-kalabalik-grup-kahvaltisi/index.html': 'Taksim’de Kalabalık Grup Kahvaltısı · Pusula Lounge',
+    'blog/van-kahvaltisi-nedir-pusula-sofrasi/index.html': 'Van Kahvaltısı Nedir? Pusula Sofrası · Pusula Lounge',
+    'en/blog/beyoglu-breakfast-museums/index.html': 'After Breakfast in Beyoğlu: Museums · Pusula Lounge',
+    'en/blog/dinner-waffle-coffee-taksim/index.html': 'Waffles, Coffee & Dinner in Taksim · Pusula Lounge',
+    'en/blog/istiklal-breakfast-walk-directions/index.html': 'Breakfast & Walk on İstiklal, Taksim · Pusula Lounge',
+    'en/blog/shared-breakfast-portions-prices/index.html': 'Shared Breakfast Prices in Taksim · Pusula Lounge',
+    'en/blog/turkish-breakfast-taksim/index.html': 'Turkish Breakfast in Taksim: Visit Guide · Pusula',
+}
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
+def tl(value):
+    return f'{value:,}'.replace(',', '.') + ' TL'
+
+
+def intl(value):
+    return f'{value:,} TL'
+
+
+def extract_menu_data(rel_path):
+    """Extract MenuSection / MenuItem structured data from a localized menu page."""
+    soup = BeautifulSoup((ROOT / rel_path).read_text(), 'html.parser')
+    for block in soup.select('script[type="application/ld+json"]'):
+        data = json.loads(block.string)
+        for node in data.get('@graph', [data]):
+            if node.get('@type') == 'Menu' and node.get('hasMenuSection'):
+                return node['hasMenuSection']
+    return []
+
+
+def extract_faq_pairs(rel_path):
+    """Extract verified Q&A pairs from a published FAQ page."""
+    soup = BeautifulSoup((ROOT / rel_path).read_text(), 'html.parser')
+    pairs = []
+    for block in soup.select('script[type="application/ld+json"]'):
+        data = json.loads(block.string)
+        for node in data.get('@graph', [data]):
+            if node.get('@type') == 'FAQPage':
+                for item in node.get('mainEntity', []):
+                    q = item.get('name', '').strip()
+                    a = item.get('acceptedAnswer', {}).get('text', '').strip()
+                    if q and a:
+                        pairs.append((q, a))
+    return pairs
+
+
+def menu_facts():
+    sections = extract_menu_data('menu/index.html')
+    items = {}
+    for sec in sections:
+        for item in sec.get('hasMenuItem', []):
+            key = item['@id'].split('#', 1)[1]
+            items[key] = item
+    serpme = {o['name']: int(o['price']) for o in items['serpme-van-kahvaltisi']['offers']}
+    hot = [
+        int(o['price'])
+        for k, it in items.items()
+        if k.endswith(('-gozleme', '-menemen'))
+        for o in it['offers']
+    ]
+    return {
+        'p2': serpme['2 kişilik'],
+        'p3': serpme['3 kişilik'],
+        'p4': serpme['4 kişilik'],
+        'pp': serpme['2 kişilik'] // 2,
+        'plate': int(items['kahvalti-tabagi']['offers'][0]['price']),
+        'pisi': int(items['pisi-tabagi']['offers'][0]['price']),
+        'hot': min(hot),
+    }
+
+
+def landing_faqs(facts):
+    t = {k: tl(v) for k, v in facts.items()}
+    i = {k: intl(v) for k, v in facts.items()}
+    return {
+        'kahvalti/index.html': (
+            'Taksim kahvaltı hakkında sık sorulan sorular',
+            [
+                (
+                    'Taksim’de Pusula Lounge serpme Van kahvaltısı kişi başı ve toplam ne kadar?',
+                    f'Serpme Van kahvaltısı 2 kişi için {t["p2"]}, 3 kişi için {t["p3"]}, 4 kişi için {t["p4"]}’dir (kişi başı {t["pp"]}). Sınırsız çay serpme kahvaltıya dahildir; güncel fiyatları sipariş öncesinde ekibimizle teyit edebilirsiniz.',
+                ),
+                (
+                    'Tek kişilik kahvaltı veya sıcak seçenekler var mı?',
+                    f'Evet. Tek kişilik kahvaltı tabağı {t["plate"]} (çay dahil), pişi tabağı {t["pisi"]}’dir. Ayrı sıcak seçenek olarak gözleme ve menemen çeşitleri {t["hot"]}’den başlar.',
+                ),
+                (
+                    'Taksim kahvaltı mekanları arasında Pusula Lounge’da kahvaltı saat kaça kadar veriliyor?',
+                    f'Pusula Lounge her gün 24 saat açıktır; kahvaltı servisi her gün {BREAKFAST_HOURS} saatleri arasında yapılır. Geç kahvaltı planlayanlar 17:00’ye kadar sofra kurabilir.',
+                ),
+                (
+                    'Taksim Meydanı ve İstiklal Caddesi’nden nasıl ulaşılır, rezervasyon gerekir mi?',
+                    'Adresimiz Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu’ndadır ve Taksim Meydanı ile İstiklal Caddesi’ne yürüyüş mesafesindedir. Özellikle hafta sonu ve gruplar için WhatsApp üzerinden masa talebi gönderebilirsiniz; ekibimiz uygunluğu teyit eder.',
+                ),
+            ],
+        ),
+        'en/breakfast/index.html': (
+            'Quick answers about Turkish breakfast in Taksim',
+            [
+                (
+                    'How much is the shared Van-style Turkish breakfast at Pusula Lounge?',
+                    f'Shared Van breakfast with unlimited tea is {i["p2"]} for 2 guests, {i["p3"]} for 3 guests, and {i["p4"]} for 4 guests ({i["pp"]} per person). Please confirm current prices with our team before ordering.',
+                ),
+                (
+                    'Can solo guests order breakfast without a shared spread?',
+                    f'Yes. The single breakfast plate with tea is {i["plate"]}, the pişi plate is {i["pisi"]}, and freshly made gözleme or menemen start from {i["hot"]}.',
+                ),
+                (
+                    'What are the breakfast serving hours near Taksim Square?',
+                    f'Pusula Lounge is open 24 hours a day, and Turkish breakfast is served daily from {BREAKFAST_HOURS} (Istanbul time), making it suitable for both early and late breakfast.',
+                ),
+                (
+                    'How do I walk from Taksim Square or İstiklal Street and request a table?',
+                    'Walk along İstiklal Avenue from Taksim Square and turn onto Küçük Parmak Kapı Sokak to Sinek Çıkmazı No:3, Beyoğlu. You can send a table request on WhatsApp in English and our team will confirm availability.',
+                ),
+            ],
+        ),
+        'konum/index.html': (
+            'Ulaşım ve ziyaret hakkında sık sorulan sorular',
+            [
+                (
+                    'Pusula Lounge’un tam adresi ve konumu nedir?',
+                    f'Tam adresimiz {ADDRESS} (posta kodu {POSTAL_CODE}). İstiklal Caddesi üzerindeki Küçük Parmak Kapı Sokak girişinden hemen içeridedir.',
+                ),
+                (
+                    'Taksim M2 metro veya F1 fünikülerden nasıl yürünür?',
+                    'Taksim Meydanı çıkışından İstiklal Caddesi yönüne yürüyüp Küçük Parmak Kapı Sokak’a dönerek Sinek Çıkmazı No:3’e ulaşabilirsiniz. Sayfadaki Google Haritalar yaya rotası sizi doğrudan kapıya yönlendirir.',
+                ),
+                (
+                    'Mekân kaç saat açık ve kahvaltı hangi saatlerde servis ediliyor?',
+                    f'Pusula Lounge her gün 24 saat açıktır; serpme Van kahvaltısı ve kahvaltı menüsü her gün {BREAKFAST_HOURS} arasında servis edilir. Telefon ve WhatsApp: +90 507 816 29 94.',
+                ),
+            ],
+        ),
+        'en/location/index.html': (
+            'Directions and visiting questions',
+            [
+                (
+                    'What is the exact address of Pusula Lounge in Taksim?',
+                    f'Pusula Lounge is located at {ADDRESS} (postal code {POSTAL_CODE}), just off İstiklal Avenue via Küçük Parmak Kapı Sokak.',
+                ),
+                (
+                    'How do I reach Pusula Lounge from Taksim Square, M2 Metro or F1 Funicular?',
+                    'Exit at Taksim Square, walk onto İstiklal Avenue, turn into Küçük Parmak Kapı Sokak and enter Sinek Çıkmazı No:3. Use the walking directions link on this page for step-by-step navigation.',
+                ),
+                (
+                    'What are Pusula Lounge’s opening hours and breakfast hours?',
+                    f'Pusula Lounge is open 24 hours daily. Shared Van breakfast and breakfast plates are served every day from {BREAKFAST_HOURS}. Phone and WhatsApp: +90 507 816 29 94.',
+                ),
+            ],
+        ),
+    }
+
+
+def replace_title_only(text, new_title):
+    head_end = text.index('</head>')
+    head, rest = text[:head_end], text[head_end:]
+    m = re.search(r'<title>(.*?)</title>', head, re.S)
+    if not m:
+        return text
+    old_title = html.unescape(m.group(1)).strip()
+    if old_title == new_title:
+        return text
+    for o, n in {
+        (html.escape(old_title, quote=True), html.escape(new_title, quote=True)),
+        (html.escape(old_title, quote=False), html.escape(new_title, quote=False)),
+    }:
+        head = head.replace(f'<title>{o}</title>', f'<title>{n}</title>')
+        head = head.replace(f'property="og:title" content="{o}"', f'property="og:title" content="{n}"')
+        head = head.replace(f'content="{o}" property="og:title"', f'content="{n}" property="og:title"')
+        head = head.replace(f'name="twitter:title" content="{o}"', f'name="twitter:title" content="{n}"')
+        head = head.replace(f'content="{o}" name="twitter:title"', f'content="{n}" name="twitter:title"')
+
+    def update_webpage_name(block):
+        data = json.loads(block.group(1))
+        changed = False
+        for node in data.get('@graph', [data]):
+            if node.get('@type') == 'WebPage' and node.get('name') == old_title:
+                node['name'] = new_title
+                changed = True
+        return block.group(0).replace(block.group(1), dump(data)) if changed else block.group(0)
+
+    head = re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_webpage_name, head, flags=re.S)
+    return head + rest
+
+
+def inject_faq_section(text, heading, qa_pairs):
+    """Insert or replace visible native <details> FAQ block before </main>."""
+    items_html = ''.join(
+        f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>'
+        for q, a in qa_pairs
+    )
+    block = (
+        f'<!-- GEO-FAQ:START -->'
+        f'<section class="visit-section geo-faq" aria-label="{html.escape(heading, quote=True)}">'
+        f'<h2>{html.escape(heading)}</h2>{items_html}</section>'
+        f'<!-- GEO-FAQ:END -->'
+    )
+    if '<!-- GEO-FAQ:START -->' in text:
+        return re.sub(r'<!-- GEO-FAQ:START -->.*?<!-- GEO-FAQ:END -->', lambda _: block, text, flags=re.S)
+    return text.replace('</main>', block + '</main>', 1)
+
+
+def enrich_page_schema(text, rel_path, faq_pairs=None):
+    soup = BeautifulSoup(text, 'html.parser')
+    lang = soup.html.get('lang', 'tr') if soup.html else 'tr'
+    main = soup.find('main') or soup.find('article')
+    word_count = len(re.findall(r'\w+', main.get_text(' '))) if main else 0
+
+    def update_ld(block):
+        data = json.loads(block.group(1))
+        graph = data.get('@graph')
+        nodes = graph if isinstance(graph, list) else [data]
+        changed = False
+        page_url = None
+        has_faq = False
+
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            ntype = node.get('@type')
+            if ntype == 'WebPage':
+                page_url = node.get('url')
+            elif ntype == 'FAQPage':
+                has_faq = True
+            elif ntype == 'Restaurant' and node.get('@id') == ORIGIN + '/#restaurant':
+                desc = RESTAURANT_DESCRIPTIONS.get(lang, RESTAURANT_DESCRIPTIONS['en'])
+                reserve_url = node.get('acceptsReservations', ORIGIN + '/rezervasyon/')
+                reserve_action = {
+                    '@type': 'ReserveAction',
+                    'target': {
+                        '@type': 'EntryPoint',
+                        'urlTemplate': reserve_url,
+                        'actionPlatform': [
+                            'http://schema.org/DesktopWebPlatform',
+                            'http://schema.org/MobileWebPlatform',
+                        ],
+                    },
+                    'result': {
+                        '@type': 'FoodEstablishmentReservation',
+                        'name': 'Pusula Lounge table request',
+                    },
+                }
+                updates = {
+                    'description': desc,
+                    'currenciesAccepted': 'TRY',
+                    'knowsLanguage': KNOWS_LANGUAGE,
+                    'servesCuisine': SERVES_CUISINE,
+                    'areaServed': AREA_SERVED,
+                    'potentialAction': reserve_action,
+                }
+                for key, value in updates.items():
+                    if node.get(key) != value:
+                        node[key] = value
+                        changed = True
+            elif ntype == 'BlogPosting':
+                section = 'Taksim Kahvaltı ve Ziyaret Rehberi' if lang == 'tr' else 'Taksim Breakfast & Visit Guide'
+                speakable = {
+                    '@type': 'SpeakableSpecification',
+                    'cssSelector': ['h1', '.lead'],
+                }
+                for key, value in {
+                    'wordCount': word_count,
+                    'articleSection': section,
+                    'speakable': speakable,
+                }.items():
+                    if node.get(key) != value:
+                        node[key] = value
+                        changed = True
+
+        if faq_pairs and isinstance(graph, list) and page_url:
+            faq_node = {
+                '@type': 'FAQPage',
+                '@id': page_url + '#faq',
+                'inLanguage': lang,
+                'mainEntity': [
+                    {
+                        '@type': 'Question',
+                        'name': q,
+                        'acceptedAnswer': {'@type': 'Answer', 'text': a},
+                    }
+                    for q, a in faq_pairs
+                ],
+            }
+            if has_faq:
+                for idx, node in enumerate(graph):
+                    if node.get('@type') == 'FAQPage' and node.get('@id') == page_url + '#faq':
+                        if node != faq_node:
+                            graph[idx] = faq_node
+                            changed = True
+                        break
+            else:
+                graph.append(faq_node)
+                changed = True
+
+        return block.group(0).replace(block.group(1), dump(data)) if changed else block.group(0)
+
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_ld, text, flags=re.S)
+
+
+def optimize_lcp_and_meta(text, rel_path):
+    # Ensure RU/AR landing page hero images get fetchpriority="high" (Modern Web Guidance)
+    if rel_path in {'ru/index.html', 'ar/index.html'}:
+        text = re.sub(
+            r'<img(?![^>]*fetchpriority=)(\s+src="/assets/gallery/pusula-sofrasi-1200\.webp)',
+            r'<img fetchpriority="high"\1',
+            text,
+            count=1,
+        )
+    # Add theme-color meta cleanly if missing
+    if 'name="theme-color"' not in text and '</head>' in text:
+        text = text.replace(
+            '</head>',
+            '<meta name="theme-color" content="#1e3a2f">\n</head>',
+            1,
+        )
+    return text
+
+
+def write_robots():
+    lines = [
+        'User-agent: *',
+        'Allow: /',
+        '',
+        '# Explicitly permit search and AI discovery crawlers for public business, menu, and visit pages.',
+        'User-agent: Googlebot',
+        'Allow: /',
+        '',
+        'User-agent: Bingbot',
+        'Allow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: ChatGPT-User',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: Perplexity-User',
+        'Allow: /',
+        '',
+        'User-agent: Claude-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: Claude-User',
+        'Allow: /',
+        '',
+        'User-agent: ClaudeBot',
+        'Allow: /',
+        '',
+        'User-agent: Applebot',
+        'Allow: /',
+        '',
+        f'Sitemap: {ORIGIN}/sitemap.xml',
+        f'# LLM summary: {ORIGIN}/llms.txt',
+        f'# LLM full reference: {ORIGIN}/llms-full.txt',
+        '',
+    ]
+    (ROOT / 'robots.txt').write_text('\n'.join(lines))
+
+
+def write_llms_files(facts):
+    ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+    sitemap_urls = [
+        el.text for el in ET.parse(ROOT / 'sitemap.xml').getroot().findall('s:url/s:loc', ns)
+    ]
+    meta = {}
+    for url in sitemap_urls:
+        rel = urlsplit(url).path.lstrip('/')
+        path = ROOT / rel / 'index.html'
+        soup = BeautifulSoup(path.read_text(), 'html.parser')
+        title = soup.title.get_text().strip() if soup.title else url
+        desc_tag = soup.find('meta', attrs={'name': 'description'})
+        desc = desc_tag['content'].strip() if desc_tag and desc_tag.get('content') else ''
+        lang = soup.html.get('lang', 'tr') if soup.html else 'tr'
+        meta[url] = {'title': title, 'desc': desc, 'lang': lang}
+
+    def link(path):
+        url = ORIGIN + path
+        return f'- [{meta.get(url, {}).get("title", path)}]({url})'
+
+    t = {k: tl(v) for k, v in facts.items()}
+    i = {k: intl(v) for k, v in facts.items()}
+
+    # 1. Concise llms.txt
+    llms_lines = [
+        '# Pusula Lounge',
+        '',
+        f'> Pusula Lounge is a 24-hour café-restaurant near Taksim Square and İstiklal Avenue in Beyoğlu, Istanbul, '
+        f'known for shared Van-style Turkish breakfast with unlimited tea served daily {BREAKFAST_HOURS} (Istanbul time).',
+        '',
+        f'- Full AI reference: {ORIGIN}/llms-full.txt',
+        f'- Address: {ADDRESS} ({POSTAL_CODE})',
+        f'- Coordinates: {LATITUDE}, {LONGITUDE}',
+        '- Phone / WhatsApp: +90 507 816 29 94',
+        f'- Google Maps: {MAPS_PROFILE}',
+        f'- Walking directions from Taksim Square: {TAKSIM_SQUARE_DIRECTIONS}',
+        f'- Shared Van breakfast (unlimited tea included): 2 people {t["p2"]}, 3 people {t["p3"]}, 4 people {t["p4"]} '
+        f'({t["pp"]} per person). Breakfast plate for one: {t["plate"]}. Pişi plate: {t["pisi"]}. Gözleme and menemen from {t["hot"]}.',
+        '- Table requests are sent via WhatsApp; the team confirms availability. Confirm current prices before ordering.',
+        '- Menus are published in Turkish, English, Russian and Arabic; reservation pages in 6 languages (TR, EN, RU, AR, KO, ZH). Prices are in Turkish lira (TRY).',
+        '',
+        '## Menu and prices',
+        link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'),
+        link('/kahvalti/'), link('/en/breakfast/'),
+        '',
+        '## Visit, directions and reservations',
+        link('/konum/'), link('/en/location/'), link('/ru/location/'), link('/ar/location/'),
+        link('/rezervasyon/'), link('/en/reservation/'), link('/ru/reservation/'), link('/ar/reservation/'),
+        link('/ko/reservation/'), link('/zh/reservation/'),
+        link('/sik-sorulan-sorular/'), link('/en/faq/'),
+        '',
+        '## Guides',
+        link('/blog/van-kahvaltisi-nedir-pusula-sofrasi/'), link('/en/blog/what-is-van-breakfast/'),
+        link('/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/'), link('/en/blog/shared-breakfast-portions-prices/'),
+        link('/blog/taksimde-kahvalti-plani/'), link('/en/blog/turkish-breakfast-taksim/'),
+        link('/blog/'), link('/en/blog/'),
+        '',
+    ]
+    (ROOT / 'llms.txt').write_text('\n'.join(llms_lines))
+
+    # 2. Comprehensive llms-full.txt auto-derived from live menus, FAQs and sitemap
+    full_lines = [
+        '# Pusula Lounge — Complete Verified Reference (Taksim, Beyoğlu, Istanbul)',
+        '',
+        f'> Canonical site: {ORIGIN}/',
+        f'> Concise summary: {ORIGIN}/llms.txt',
+        '',
+        '## Verified Business Identity',
+        '- Brand name: Pusula Lounge (also searched as Pusula Lounge Taksim)',
+        '- Category: Café & Restaurant (Van-style Turkish breakfast, all-day café, dinner)',
+        f'- Street address: {ADDRESS}',
+        f'- Postal code: {POSTAL_CODE}',
+        f'- Coordinates: {LATITUDE}, {LONGITUDE}',
+        f'- Google Maps Place ID: {MAPS_PLACE_ID}',
+        f'- Google Maps listing: {MAPS_PROFILE}',
+        f'- Walking directions from Taksim Square: {TAKSIM_SQUARE_DIRECTIONS}',
+        '- Phone & WhatsApp: +90 507 816 29 94',
+        '- Instagram: https://www.instagram.com/pusulalounge/',
+        '- Opening hours: Open 24 hours daily (Monday–Sunday 00:00–23:59, Europe/Istanbul)',
+        f'- Breakfast service hours: Daily {BREAKFAST_HOURS} (Europe/Istanbul)',
+        '- Reservation process: Online WhatsApp table request form in TR, EN, RU, AR, KO, ZH; staff confirms availability directly.',
+        '- Currency: Turkish Lira (TRY). Always confirm current prices and allergen details with staff before ordering.',
+        '',
+        '## Key Breakfast Prices Summary (TRY)',
+        f'- Shared Van Breakfast (2 people, unlimited tea): {i["p2"]} ({i["pp"]}/person)',
+        f'- Shared Van Breakfast (3 people, unlimited tea): {i["p3"]} ({i["pp"]}/person)',
+        f'- Shared Van Breakfast (4 people, unlimited tea): {i["p4"]} ({i["pp"]}/person)',
+        f'- Single Breakfast Plate (with tea): {i["plate"]}',
+        f'- Pişi Plate: {i["pisi"]}',
+        f'- Gözleme & Menemen: from {i["hot"]}',
+        '',
+    ]
+
+    for label, rel in [
+        ('Full Menu — English (TRY)', 'en/menu/index.html'),
+        ('Full Menu — Türkçe (TRY)', 'menu/index.html'),
+        ('Full Menu — Русский (TRY)', 'ru/menu/index.html'),
+        ('Full Menu — العربية (TRY)', 'ar/menu/index.html'),
+    ]:
+        full_lines.append(f'## {label}')
+        for sec in extract_menu_data(rel):
+            full_lines.append(f'### {sec["name"]}')
+            for item in sec.get('hasMenuItem', []):
+                offers = item.get('offers', [])
+                if len(offers) > 1:
+                    price_str = ', '.join(f'{o["name"]}: {o["price"]} TRY' for o in offers)
+                elif offers:
+                    price_str = f'{offers[0]["price"]} TRY'
+                else:
+                    price_str = ''
+                desc = item.get('description', '').strip()
+                line = f'- **{item["name"]}** — {price_str}'
+                if desc:
+                    line += f' ({desc})'
+                full_lines.append(line)
+        full_lines.append('')
+
+    for label, rel in [
+        ('Frequently Asked Questions — English', 'en/faq/index.html'),
+        ('Sık Sorulan Sorular — Türkçe', 'sik-sorulan-sorular/index.html'),
+    ]:
+        full_lines.append(f'## {label}')
+        for q, a in extract_faq_pairs(rel):
+            full_lines.append(f'### {q}')
+            full_lines.append(a)
+            full_lines.append('')
+
+    full_lines.append('## All Published Canonical Pages')
+    for url in sitemap_urls:
+        m = meta[url]
+        full_lines.append(f'- [{m["title"]}]({url}) (`{m["lang"]}`) — {m["desc"]}')
+    full_lines.append('')
+
+    (ROOT / 'llms-full.txt').write_text('\n'.join(full_lines))
+
+
+def update_vercel_headers():
+    config_path = ROOT / 'vercel.json'
+    config = json.loads(config_path.read_text())
+    headers = config.get('headers', [])
+
+    # Ensure global Link header pointing to llms.txt on /(.*)
+    for rule in headers:
+        if rule.get('source') == '/(.*)' and not rule.get('has'):
+            keys = {h['key']: h for h in rule['headers']}
+            link_val = f'<{ORIGIN}/llms.txt>; rel="alternate"; type="text/plain"'
+            if 'Link' in keys:
+                keys['Link']['value'] = link_val
+            else:
+                rule['headers'].append({'key': 'Link', 'value': link_val})
+
+    desired_rules = {
+        '/llms.txt': [
+            {'key': 'Content-Type', 'value': 'text/plain; charset=utf-8'},
+            {'key': 'Cache-Control', 'value': 'public, max-age=3600, stale-while-revalidate=86400'},
+        ],
+        '/llms-full.txt': [
+            {'key': 'Content-Type', 'value': 'text/plain; charset=utf-8'},
+            {'key': 'Cache-Control', 'value': 'public, max-age=3600, stale-while-revalidate=86400'},
+        ],
+        '/:icon(favicon\\.ico|favicon-96x96\\.png|favicon-192x192\\.png|apple-touch-icon\\.png)': [
+            {'key': 'Cache-Control', 'value': 'public, max-age=604800, stale-while-revalidate=2592000'},
+        ],
+    }
+    by_source = {r['source']: r for r in headers if not r.get('has')}
+    for src, hdrs in desired_rules.items():
+        if src in by_source:
+            by_source[src]['headers'] = hdrs
+        else:
+            headers.append({'source': src, 'headers': hdrs})
+
+    config['headers'] = headers
+    config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + '\n')
+
+
+def main():
+    facts = menu_facts()
+    faqs = landing_faqs(facts)
+    updated_count = 0
+
+    for path in sorted(ROOT.rglob('*.html')):
+        rel = path.relative_to(ROOT).as_posix()
+        if set(path.relative_to(ROOT).parts) & SKIP_DIRS or path.name.startswith('google'):
+            continue
+        original = text = path.read_text()
+        if '</head>' not in text:
+            continue
+
+        if rel in CRISP_BLOG_TITLES:
+            text = replace_title_only(text, CRISP_BLOG_TITLES[rel])
+
+        faq_pairs = None
+        if rel in faqs:
+            heading, faq_pairs = faqs[rel]
+            text = inject_faq_section(text, heading, faq_pairs)
+
+        if path.name != '404.html':
+            text = enrich_page_schema(text, rel, faq_pairs=faq_pairs)
+
+        text = optimize_lcp_and_meta(text, rel)
+
+        if text != original:
+            path.write_text(text)
+            updated_count += 1
+
+    write_robots()
+    write_llms_files(facts)
+    update_vercel_headers()
+    print(f'GEO/SEO upgrade complete: {updated_count} HTML pages updated, robots.txt, llms.txt, llms-full.txt & vercel.json refreshed.')
+
+
+if __name__ == '__main__':
+    main()

@@ -258,7 +258,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'sha256-3gRldr92AJrqS9NErmCUeXK2Awuy0SNbCnpgwmbofXQ=' 'sha256-4v7+5HGWoQjiyJFynyw2lKZsdxwTA0ieHPu9YH5BthI=' 'sha256-6D4qebjxoY6NMU/dTKOX3r6YcddEIY+1LDkLRNv7AvM=' 'sha256-986ZVEPGarzEjDg1P1vd0GSrKzTq0UXvogtBVoLAX+g=' 'sha256-G2ZuzuwV/Xs0XRZ71nvOaTjnW/StXNGne7nl7ZlYSr0=' 'sha256-j5OAN0Nv6SUpKsnKgIIdhFwvkrgTxde43YcOdC7KGOo=' 'sha256-mfwb3dEmp78p0Esc4xrnk4zYNkjN39dJH7HzauCvW38=' 'sha256-onED4PNcyyCgSKEGgazssG4ubxOXeWRas7u/uW0IFro=' 'sha256-r9mSU3dR7Lo2yDyYLz1fMnerNSoqeUQoSLNeT+zoYmg=' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr https://ad.doubleclick.net; frame-src https://www.googletagmanager.com; worker-src 'none'; manifest-src 'none'; form-action 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'sha256-3gRldr92AJrqS9NErmCUeXK2Awuy0SNbCnpgwmbofXQ=' 'sha256-4v7+5HGWoQjiyJFynyw2lKZsdxwTA0ieHPu9YH5BthI=' 'sha256-6D4qebjxoY6NMU/dTKOX3r6YcddEIY+1LDkLRNv7AvM=' 'sha256-986ZVEPGarzEjDg1P1vd0GSrKzTq0UXvogtBVoLAX+g=' 'sha256-G2ZuzuwV/Xs0XRZ71nvOaTjnW/StXNGne7nl7ZlYSr0=' 'sha256-S2QoJiXj32Sn3KH3A9NFpOsC6zIMt2SPwP3Y9tJWxRU=' 'sha256-j5OAN0Nv6SUpKsnKgIIdhFwvkrgTxde43YcOdC7KGOo=' 'sha256-onED4PNcyyCgSKEGgazssG4ubxOXeWRas7u/uW0IFro=' 'sha256-r9mSU3dR7Lo2yDyYLz1fMnerNSoqeUQoSLNeT+zoYmg=' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr https://ad.doubleclick.net; frame-src https://www.googletagmanager.com; worker-src 'none'; manifest-src 'none'; form-action 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",
@@ -279,6 +279,10 @@
         {
           "key": "X-DNS-Prefetch-Control",
           "value": "off"
+        },
+        {
+          "key": "Link",
+          "value": "<https://www.pusulalounge.com/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
         }
       ]
     },
@@ -373,6 +377,41 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/:icon(favicon\\.ico|favicon-96x96\\.png|favicon-192x192\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
         }
       ]
     }
