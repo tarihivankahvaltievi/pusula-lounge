@@ -18,7 +18,7 @@ HOME_PATHS = {'/', '/en/', '/ru/', '/ar/'}
 LOCATION_PATHS = {'/konum/', '/en/location/', '/ru/location/', '/ar/location/'}
 for prefix, uri in [('', S), ('image', I), ('xhtml', X)]:
     ET.register_namespace(prefix, uri)
-BREAKFAST_PATHS = {'/kahvalti/', '/en/breakfast/'}
+BREAKFAST_PATHS = {'/kahvalti/', '/en/breakfast/', '/ar/breakfast/'}
 BREAKFAST_IMAGE = '/assets/gallery/pusula-sofrasi'
 BREAKFAST_VARIANTS = {}
 for extension in ('avif', 'webp'):

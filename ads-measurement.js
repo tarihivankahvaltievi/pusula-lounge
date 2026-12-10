@@ -1,8 +1,24 @@
 (() => {
   'use strict';
   const tagId = 'AW-18465361078';
-  const conversion = tagId + '/cT-jCN-70rcdELaZ_ORE';
+  // Conversion labels: populate phoneConversion / directionsConversion when created in Google Ads.
+  const conversionConfig = {
+    whatsappConversion: tagId + '/cT-jCN-70rcdELaZ_ORE',
+    phoneConversion: '',
+    directionsConversion: '',
+  };
+  const eventToConversion = {
+    reservation_whatsapp_open: conversionConfig.whatsappConversion,
+    phone_click: conversionConfig.phoneConversion,
+    directions_click: conversionConfig.directionsConversion,
+  };
+  const eeaRegions = [
+    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE',
+    'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB',
+  ];
   const preferenceKey = 'pusula-ads-measurement';
+  const dedupePrefix = 'pusula-ads-conv:';
+  const dedupeWindowMs = 60000;
   const copy = {
     tr: ['Reklam ölçümü', 'Google Ads, reklamların ardından WhatsApp’ın kaç kez açıldığını ölçebilir.', 'İzin ver', 'Reddet'],
     en: ['Ad measurement', 'Google Ads can measure how often people open WhatsApp after clicking an ad.', 'Allow', 'Decline'],
@@ -12,6 +28,7 @@
     zh: ['广告衡量', 'Google Ads 可衡量点击广告后打开 WhatsApp 的次数。', '允许', '拒绝'],
   };
   const [label, description, allow, decline] = copy[document.documentElement.lang] || copy.en;
+  const recentConversions = new Map();
   let choice;
   let tagStarted = false;
 
@@ -25,23 +42,40 @@
     window.dataLayer.push(arguments);
   }
 
-  // Google Consent Mode v2 (Advanced):
-  // Default storage stays strictly 'denied' unless visitor explicitly allowed,
-  // while cookieless tag health & modeled conversion pings keep AW tag verified.
-  function startTag(granted) {
+  // Google Consent Mode v2 (Regional):
+  // EEA + UK default strictly to 'denied'; Turkey, Gulf/AR, RU, US and other non-EEA
+  // visitors default to ad_storage/ad_user_data 'granted' without redacting gclid.
+  function startTag(explicitAllow) {
     if (tagStarted) return;
     tagStarted = true;
     window.dataLayer = window.dataLayer || [];
-    const state = granted ? 'granted' : 'denied';
-    gtag('consent', 'default', {
-      ad_storage: state,
-      ad_user_data: state,
-      ad_personalization: 'denied',
-      analytics_storage: 'denied',
-      wait_for_update: 500,
-    });
+    if (explicitAllow) {
+      gtag('consent', 'default', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+      });
+      gtag('set', 'ads_data_redaction', false);
+    } else {
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: eeaRegions,
+        wait_for_update: 500,
+      });
+      gtag('consent', 'default', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+      });
+    }
     gtag('set', 'url_passthrough', true);
-    gtag('set', 'ads_data_redaction', !granted);
     gtag('js', new Date());
     gtag('config', tagId, { allow_ad_personalization_signals: false });
     const script = document.createElement('script');
@@ -50,7 +84,40 @@
     document.head.append(script);
   }
 
+  function isDuplicateConversion(eventName) {
+    const now = Date.now();
+    const lastMemory = recentConversions.get(eventName);
+    if (lastMemory && now - lastMemory < dedupeWindowMs) return true;
+    try {
+      const stored = Number(sessionStorage.getItem(dedupePrefix + eventName));
+      if (stored && now - stored < dedupeWindowMs) return true;
+    } catch {
+      // Ignore storage access restrictions and rely on in-memory dedupe.
+    }
+    return false;
+  }
+
+  function recordConversion(eventName) {
+    const now = Date.now();
+    recentConversions.set(eventName, now);
+    try {
+      sessionStorage.setItem(dedupePrefix + eventName, String(now));
+    } catch {
+      // Ignore storage access restrictions.
+    }
+  }
+
+  function makeTransactionId(eventName) {
+    const suffix = (window.crypto && typeof window.crypto.randomUUID === 'function')
+      ? window.crypto.randomUUID().slice(0, 12)
+      : Math.random().toString(36).slice(2, 10);
+    return eventName + '-' + Date.now() + '-' + suffix;
+  }
+
+  // Keep privacy controls cleanly tucked closed inside the footer, never blocking above-the-fold ad content.
   const controls = document.createElement('details');
+  controls.className = 'ads-privacy-controls';
+  controls.open = false;
   const summary = document.createElement('summary');
   summary.textContent = label;
   const explanation = document.createElement('p');
@@ -61,26 +128,8 @@
   accept.textContent = allow;
   reject.textContent = decline;
   controls.append(summary, explanation, accept, ' ', reject);
-  controls.open = choice !== 'allow' && choice !== 'decline';
-  const adClick = ['gclid', 'gbraid', 'wbraid'].some(
-    parameter => new URLSearchParams(location.search).has(parameter)
-  );
-  const reservationPreferences = document.getElementById('reservation-ad-preferences');
   const footer = document.querySelector('footer') || document.body;
-  const landingContent = document.querySelector('main');
-
-  if (reservationPreferences) {
-    controls.className = 'reservation-ad-controls';
-    if (adClick && controls.open) reservationPreferences.append(controls);
-    else {
-      controls.open = false;
-      footer.append(controls);
-    }
-  } else if (adClick && controls.open && landingContent) {
-    landingContent.prepend(controls);
-  } else {
-    footer.append(controls);
-  }
+  footer.append(controls);
 
   function choose(value) {
     choice = value;
@@ -107,15 +156,22 @@
   accept.addEventListener('click', () => choose('allow'));
   reject.addEventListener('click', () => choose('decline'));
 
-  // Load with Consent Mode v2 default='denied' (cookieless) unless user explicitly declined.
   if (choice === 'allow') startTag(true);
   else if (choice !== 'decline') startTag(false);
 
   window.addEventListener('pusula:interaction', event => {
-    if (choice === 'decline' || event.detail?.name !== 'reservation_whatsapp_open') return;
+    if (choice === 'decline') return;
+    const eventName = event.detail?.name;
+    const sendTo = eventName ? eventToConversion[eventName] : '';
+    if (!sendTo) return;
+    if (isDuplicateConversion(eventName)) return;
+    recordConversion(eventName);
     if (!tagStarted) startTag(choice === 'allow');
-    const parameters = { send_to: conversion };
-    if (event.cancelable) {
+    const parameters = {
+      send_to: sendTo,
+      transaction_id: makeTransactionId(eventName),
+    };
+    if (event.cancelable && typeof event.continueNavigation === 'function') {
       event.preventDefault();
       let pending = true;
       const continueNavigation = () => {

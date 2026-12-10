@@ -13,7 +13,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
-from business_entity import apply_restaurant_location
+from business_entity import WALKING_DIRECTIONS, apply_restaurant_location
 
 ROOT = Path(sys.argv[1]).resolve()
 ORIGIN = 'https://www.pusulalounge.com'
@@ -26,6 +26,7 @@ GROUPS = [
     {'tr': '/menu/', 'en': '/en/menu/', 'ru': '/ru/menu/', 'ar': '/ar/menu/'},
     {'tr': '/konum/', 'en': '/en/location/', 'ru': '/ru/location/', 'ar': '/ar/location/'}
 ]
+BREAKFAST_GROUP = {'tr': '/kahvalti/', 'en': '/en/breakfast/', 'ar': '/ar/breakfast/'}
 LABELS = {'tr': 'Türkçe', 'en': 'English', 'ru': 'Русский', 'ar': 'العربية'}
 S = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 X = 'http://www.w3.org/1999/xhtml'
@@ -99,8 +100,8 @@ for lang,path in [('tr','/site-haritasi/'),('en','/en/site-map/')]:
     text = re.sub(r'<!-- INTERNATIONAL-MAP:START -->.*?<!-- INTERNATIONAL-MAP:END -->','',file.read_text(),flags=re.S)
     links = '<!-- INTERNATIONAL-MAP:START --><section class="visit-section"><h2>' + ('Breakfast reading and other languages' if lang == 'en' else 'Kahvaltı yazıları ve diğer diller') + '</h2><ul>'
     for code in ['ru','ar']:
-        for index,route in enumerate([f'/{code}/',f'/{code}/menu/',f'/{code}/location/']):
-            label = COPY[code][['heading','menu','location'][index]]
+        extra = [(f'/{code}/breakfast/', COPY[code]['breakfastHeading'])] if code == 'ar' else []
+        for route, label in [(f'/{code}/', COPY[code]['heading']), *extra, (f'/{code}/menu/', COPY[code]['menu']), (f'/{code}/location/', COPY[code]['location'])]:
             links += f'<li><a href="{route}" lang="{code}" dir="auto">{e(label)}</a></li>'
     for en in [False,True]:
         route = '/en/blog/'+article_copy['en']+'/' if en else '/blog/'+article_copy['slug']+'/'
@@ -111,8 +112,10 @@ for lang,path in [('tr','/site-haritasi/'),('en','/en/site-map/')]:
 for lang, c in COPY.items():
     assert set(source_ids) == set(c['items']), f'{lang}: translation missing or menu structure changed'
     home, menu, location = f'/{lang}/', f'/{lang}/menu/', f'/{lang}/location/'
+    breakfast = f'/{lang}/breakfast/'
     reservation = f'/{lang}/reservation/'
-    header = f'<header class="visit-header">{a(home, "Pusula Lounge", "visit-brand")}<nav aria-label="{e(c["navigation"])}">' + ''.join(a(p, c[k]) for p, k in [(home, 'home'), (menu, 'menu'), (location, 'location'), (reservation, 'reservation')]) + '</nav></header>'
+    nav_links = [(home, 'home'), (breakfast, 'breakfast'), (menu, 'menu'), (location, 'location'), (reservation, 'reservation')] if lang == 'ar' else [(home, 'home'), (menu, 'menu'), (location, 'location'), (reservation, 'reservation')]
+    header = f'<header class="visit-header">{a(home, "Pusula Lounge", "visit-brand")}<nav aria-label="{e(c["navigation"])}">' + ''.join(a(p, c[k]) for p, k in nav_links) + '</nav></header>'
     footer = f'<footer class="visit-footer"><p><strong>Pusula Lounge</strong><br>Beyoğlu · İstanbul</p><address class="address-latin" lang="tr">{e(ADDRESS)}</address><p>{a("tel:+905078162994", c["call"])} <bdi dir="ltr">+90 507 816 29 94</bdi></p><p>{e(c["hours"])}</p><p>{a(MAP, c["map"])}</p><p class="business-source">{e(c["sourceNote"])}</p></footer>'
     actions = '<div class="visit-actions">' + a(reservation, c['reservation'], 'visit-button') + a(menu, c['menu']) + a(location, c['location']) + '</div>'
     sizes = '(max-width: 700px) calc(100vw - 40px), (max-width: 1140px) calc((100vw - 104px) / 2.1), 494px'
@@ -125,8 +128,9 @@ for lang, c in COPY.items():
              f'alt="{e(c["photoAlt"])}" width="1200" height="800" decoding="async"></picture>'
              f'<figcaption>{e(c["photoCaption"])}</figcaption></figure>')
 
-    for kind in ['home', 'menu', 'location']:
-        route = {'home': home, 'menu': menu, 'location': location}[kind]
+    kinds = ['home', 'menu', 'location', 'breakfast'] if lang == 'ar' else ['home', 'menu', 'location']
+    for kind in kinds:
+        route = {'home': home, 'menu': menu, 'location': location, 'breakfast': breakfast}[kind]
         url = ORIGIN + route
         title = c['title'] if kind == 'home' else c[kind + 'Title']
         desc = c['description'] if kind == 'home' else c[kind + 'Description']
@@ -136,9 +140,10 @@ for lang, c in COPY.items():
         restaurant = graph[0]
         restaurant['acceptsReservations'] = ORIGIN + reservation
         restaurant['contactPoint']['url'] = ORIGIN + reservation
+        tr_source = BREAKFAST_GROUP['tr'] if kind == 'breakfast' else GROUPS[['home', 'menu', 'location'].index(kind)]['tr']
         web = {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title,
                'description': desc, 'inLanguage': lang, 'isPartOf': {'@id': ORIGIN + '/#website'},
-               'about': {'@id': ORIGIN + '/#restaurant'}, 'translationOfWork': {'@id': ORIGIN + GROUPS[['home', 'menu', 'location'].index(kind)]['tr'] + '#webpage'}}
+               'about': {'@id': ORIGIN + '/#restaurant'}, 'translationOfWork': {'@id': ORIGIN + tr_source + '#webpage'}}
         graph.append(web)
         crumb = ''
         if kind != 'home':
@@ -180,6 +185,65 @@ for lang, c in COPY.items():
             graph.append(menu_node)
             web['mainEntity'] = {'@id': url + '#menu'}
             body += f'<p>{e(c["priceNote"])}</p><p class="note">{e(c["dietary"])}</p>' + section(c['bookingTitle'],c['bookingText']) + actions
+        elif kind == 'breakfast':
+            web['primaryImageOfPage'] = {'@type': 'ImageObject', 'url': ORIGIN + '/assets/gallery/pusula-sofrasi-1200.webp', 'width': 1200, 'height': 800, 'caption': c['photoAlt']}
+            shared_portions = [
+                (int(row.small.get_text().split()[0]), int(re.sub(r'\D', '', row.b.get_text())))
+                for row in turkish_menu.select('#serpme-van-kahvaltisi .portion-prices > span')
+            ]
+            portion_items = ''
+            for people_n, total_price in shared_portions:
+                people_label = 'لشخصين' if people_n == 2 else c['people'].format(n=people_n)
+                portion_items += f'<li><strong>{e(people_label)}</strong><bdi dir="ltr">{total_price:,} TL</bdi></li>'
+            body += (
+                f'<section class="visit-section" aria-labelledby="breakfast-prices">'
+                f'<h2 id="breakfast-prices">{e(c["breakfastPricesTitle"])}</h2>'
+                f'<p>{e(c["breakfastPricesText"])}</p>'
+                f'<ul class="portion-list">{portion_items}</ul>'
+                f'<p class="note">{e(c["breakfastPricesNote"])}</p>'
+                f'<div class="visit-actions">'
+                f'{a(reservation + "?visit=breakfast", c["breakfastBookCta"], "visit-button")}'
+                f'{a(menu + "#serpme-van-kahvaltisi", c["breakfastMenuLink"])}'
+                f'{a(WALKING_DIRECTIONS, c["breakfastDirectionsLink"])}'
+                f'</div>'
+                f'<p>{e(c["breakfastConfirmNote"])}</p>'
+                f'</section>'
+            )
+            body += (
+                f'<section class="visit-spread"><div>'
+                f'<h2>{e(c["breakfastSpreadHeading"])}</h2>'
+                f'<p>{e(c["items"]["serpme-van-kahvaltisi"][1])}</p>'
+                f'<h3>{e(c["breakfastPortionsHeading"])}</h3>'
+                f'<ul><li>لشخصين</li><li>{e(c["people"].format(n=3))}</li><li>{e(c["people"].format(n=4))}</li></ul>'
+                f'{a(menu + "#kahvalti", c["breakfastMenuLink"], "visit-button")}'
+                f'</div>{photo}</section>'
+            )
+            solo_rows = ''
+            for slug in ['kahvalti-tabagi', 'pisi-tabagi', 'sade-menemen', 'peynirli-gozleme', 'kasarli-omlet']:
+                tr_item = turkish_menu.find(id=slug)
+                price_num = int(re.sub(r'\D', '', tr_item.select_one('.price').get_text()))
+                tr_desc = tr_item.select_one('.item-detail').get_text(' ', strip=True)
+                has_tea = bool(re.search(r'\bçay\b', tr_desc, re.I))
+                tea_text = c['breakfastTeaYes'] if has_tea else c['breakfastTeaNo']
+                ar_name = c['items'][slug][0]
+                solo_rows += (
+                    f'<tr><th scope="row"><a data-menu-choice href="{menu}#{slug}">{e(ar_name)}</a></th>'
+                    f'<td><bdi dir="ltr">{price_num:,} TL</bdi></td><td>{e(tea_text)}</td></tr>'
+                )
+            hdrs = ''.join(f'<th scope="col">{e(h)}</th>' for h in c['breakfastTableHeaders'])
+            body += (
+                f'<section class="visit-section" aria-labelledby="late-breakfast">'
+                f'<h2 id="late-breakfast">{e(c["breakfastSoloTitle"])}</h2>'
+                f'<p>{e(c["breakfastSoloHours"])}</p>'
+                f'<p>{e(c["breakfastSoloText"])}</p>'
+                f'<table class="breakfast-options"><caption>{e(c["breakfastTableCaption"])}</caption>'
+                f'<thead><tr>{hdrs}</tr></thead><tbody>{solo_rows}</tbody></table>'
+                f'<p class="note">{e(c["breakfastTableNote"])}</p>'
+                f'<p>{a(menu + "#kahvalti-tabagi", c["breakfastCompareLink"])}</p>'
+                f'<p>{e(c["breakfastLocationNote"])} {a(location, c["location"])}</p>'
+                f'</section>'
+            )
+            body += section(c['bookingTitle'], c['bookingText']) + actions
         else:
             body += f'<section class="visit-section"><h2>{e(c["addressLabel"])}</h2><address class="address-latin" lang="tr">{e(ADDRESS)}</address><p>{e(c["locationText"])}</p><div class="visit-actions">{a(MAP,c["map"],"visit-button")}{a("tel:+905078162994",c["call"])} <bdi dir="ltr">+90 507 816 29 94</bdi></div></section>'
             body += section(c['hoursTitle'],c['hoursText']) + f'<p>{e(c["accessText"])}</p>' + section(c['bookingTitle'],c['bookingText']) + actions
@@ -195,7 +259,10 @@ for lang, c in COPY.items():
             page_footer = protect(footer)
         else:
             page_footer = footer
-        css = ''.join(ref(p) for p in ['/assets/menu/fonts.css','/visit.css','/seo-common.css','/international.css'])
+        css_paths = ['/assets/menu/fonts.css','/visit.css','/seo-common.css','/international.css']
+        if kind == 'breakfast':
+            css_paths.append('/search-decisions.css')
+        css = ''.join(ref(p) for p in css_paths)
         if lang == 'ar':
             font = asset_url('/assets/international/ar-text.woff2')
             css = f'<link rel="preload" href="{font}" as="font" type="font/woff2" crossorigin>' + css
@@ -212,6 +279,15 @@ for group in GROUPS:
         file = file_for(path)
         text = re.sub(r'<link\b[^>]*hreflang="[^"]+"[^>]*>', '', file.read_text())
         file.write_text(text.replace('</head>',tags+'</head>'))
+
+# Reciprocal hreflang for the dedicated Van breakfast landing pages (TR, EN, AR).
+breakfast_tags = ''.join(
+    f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN+path}">' for lang, path in BREAKFAST_GROUP.items()
+) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN+BREAKFAST_GROUP["tr"]}">'
+for path in BREAKFAST_GROUP.values():
+    file = file_for(path)
+    text = re.sub(r'<link\b[^>]*hreflang="[^"]+"[^>]*>', '', file.read_text())
+    file.write_text(text.replace('</head>', breakfast_tags + '</head>'))
 
 # Human language links exist on every page, including the otherwise isolated
 # reservation languages. When a translation is absent, link to its real home.

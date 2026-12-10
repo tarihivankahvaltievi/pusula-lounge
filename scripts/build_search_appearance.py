@@ -139,6 +139,9 @@ def snippets(f):
         'ar/menu/index.html': (None,
             f'فطور فان لشخصين مع شاي بلا حدود بسعر {i["p2"]}، وطبق الفطور {i["plate"]}، والغوزلمة والمنيمن من {i["hot"]}. قائمة بالعربية في تقسيم، يومياً {h}.',
             [f['p2'], f['plate'], f['hot'], 'شاي بلا حدود']),
+        'ar/breakfast/index.html': (f'فطور فان التركي في تقسيم · لشخصين {i["p2"]} | Pusula',
+            f'فطور فان للمشاركة مع شاي بلا حدود في تقسيم: لشخصين {i["p2"]}، لـ 3 أشخاص {i["p3"]}، لـ 4 أشخاص {i["p4"]}. قرب الاستقلال يومياً {h}.',
+            [f['p2'], f['p3'], f['p4'], 'شاي بلا حدود', h]),
     }
 
 
@@ -258,7 +261,7 @@ def write_llms(facts, titles):
         '',
         '## Menu and prices',
         link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'),
-        link('/kahvalti/'), link('/en/breakfast/'),
+        link('/kahvalti/'), link('/en/breakfast/'), link('/ar/breakfast/'),
         '',
         '## Visit',
         link('/konum/'), link('/en/location/'), link('/rezervasyon/'), link('/en/reservation/'),

@@ -183,6 +183,27 @@ def landing_faqs(facts):
                 ),
             ],
         ),
+        'ar/breakfast/index.html': (
+            'إجابات سريعة عن فطور فان التركي في تقسيم',
+            [
+                (
+                    'كم سعر فطور فان التركي للمشاركة في Pusula Lounge؟',
+                    f'فطور فان للمشاركة مع شاي بلا حدود بسعر {i["p2"]} لشخصين، و{i["p3"]} لـ 3 أشخاص، و{i["p4"]} لـ 4 أشخاص ({i["pp"]} للشخص). يرجى تأكيد الأسعار الحالية مع الفريق قبل الطلب.',
+                ),
+                (
+                    'هل تتوفر وجبة فطور لشخص واحد أو أطباق ساخنة؟',
+                    f'نعم. طبق الفطور لشخص واحد مع الشاي بسعر {i["plate"]}، وطبق البيشي {i["pisi"]}، كما تبدأ الغوزلمة والمنيمن الطازج من {i["hot"]}.',
+                ),
+                (
+                    'ما هي ساعات تقديم الفطور قرب ميدان تقسيم وشارع الاستقلال؟',
+                    f'Pusula Lounge مفتوح 24 ساعة يومياً، ويُقدّم الفطور التركي يومياً من {BREAKFAST_HOURS} بتوقيت إسطنبول، ما يجعله مناسباً للفطور المبكر والمتأخر.',
+                ),
+                (
+                    'كيف أصل من ميدان تقسيم وشارع الاستقلال وأطلب طاولة؟',
+                    'امشِ في شارع الاستقلال من ميدان تقسيم ثم انعطف إلى Küçük Parmak Kapı Sokak حتى Sinek Çıkmazı No:3 في بيوغلو. يمكنك إرسال طلب طاولة عبر واتساب بالعربية ليؤكد الفريق توفر الطاولة.',
+                ),
+            ],
+        ),
         'konum/index.html': (
             'Ulaşım ve ziyaret hakkında sık sorulan sorular',
             [
@@ -472,7 +493,7 @@ def write_llms_files(facts):
         '',
         '## Menu and prices',
         link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'),
-        link('/kahvalti/'), link('/en/breakfast/'),
+        link('/kahvalti/'), link('/en/breakfast/'), link('/ar/breakfast/'),
         '',
         '## Visit, directions and reservations',
         link('/konum/'), link('/en/location/'), link('/ru/location/'), link('/ar/location/'),
