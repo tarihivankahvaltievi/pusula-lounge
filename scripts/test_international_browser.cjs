@@ -11,6 +11,8 @@ const routes=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(
   const browser=await chromium.launch({headless:true,channel:'chrome'}),results=[];
   for(const width of [320,390,768,1440]){
     const page=await browser.newPage({viewport:{width,height:900}});
+    await page.route('https://www.googletagmanager.com/gtag/js*', route =>
+      route.fulfill({contentType: 'application/javascript', body: '/* isolate test traffic */'}));
     let errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
@@ -47,6 +49,8 @@ const routes=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(
     await page.close();
   }
   const page=await browser.newPage({viewport:{width:390,height:844}});
+  await page.route('https://www.googletagmanager.com/gtag/js*', route =>
+    route.fulfill({contentType: 'application/javascript', body: '/* isolate test traffic */'}));
   for(const lang of ['ru','ar']){
     await page.goto(base+'/en/menu/');
     await page.locator(`.site-languages a[lang=${lang}]`).click();

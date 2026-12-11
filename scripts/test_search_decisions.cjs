@@ -15,6 +15,8 @@ const output = process.argv[2] || '/tmp/pusula-search-decisions';
       for (const width of [320, 390, 768, 1440]) {
         const context = await browser.newContext({ javaScriptEnabled, viewport: { width, height: 900 }, reducedMotion: 'reduce' });
         const page = await context.newPage();
+        await page.route('https://www.googletagmanager.com/gtag/js*', route =>
+          route.fulfill({contentType: 'application/javascript', body: '/* isolate test traffic */'}));
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         page.on('console', message => {

@@ -2,34 +2,34 @@
   "slug": "taksimde-aksam-yemegi-waffle-kahve",
   "en": "dinner-waffle-coffee-taksim",
   "date": "2026-10-28",
-  "dateModified": "2026-11-21",
+  "dateModified": "2026-12-11",
   "dateLabel": [
     "28 Ekim 2026",
     "28 October 2026"
   ],
   "dateModifiedLabel": [
-    "21 Kasım 2026",
-    "21 November 2026"
+    "11 Aralık 2026",
+    "11 December 2026"
   ],
   "title": [
-    "Taksim’de Waffle, Kahve ve Akşam Yemeği",
-    "Waffles, Coffee and Dinner near İstiklal in Taksim"
+    "Taksim’de Waffle ve Kahve · İstiklal Yakını",
+    "Waffles and Coffee near İstiklal Avenue in Taksim"
   ],
   "desc": [
     "İstiklal yakınında waffle, tatlı ve kahve için Pusula Lounge’a uğrayın. Sinek Çıkmazı No:3’e yol tarifi alın, güncel çeşitleri ve fiyatları WhatsApp’ta sorun.",
     "Stop for waffles, dessert or coffee near İstiklal Avenue in Taksim. Find Pusula Lounge at Sinek Çıkmazı No:3 and ask about current options and prices on WhatsApp."
   ],
   "lead": [
-    "İstiklal Caddesi’ne yakın Sinek Çıkmazı No:3’te waffle ve kahve molası verebilir veya akşam yemeği için uğrayabilirsiniz. Güncel waffle çeşitlerini, içecekleri ve fiyatları gelmeden önce WhatsApp’tan ekibimize sorun.",
-    "Stop for waffles and coffee or stay for dinner at Pusula Lounge, on Sinek Çıkmazı No:3 just off the İstiklal area in Taksim. Ask our team on WhatsApp about current waffle options, drinks and prices before you visit."
+    "Pusula Lounge’da yemek sipariş etmeden waffle ve kahve için mola verebilirsiniz. Taksim Meydanı’ndan İstiklal Caddesi’ne girin, Küçük Parmak Kapı Sokak’a dönün. Giriş Sinek Çıkmazı No:3’te.",
+    "You can stop at Pusula Lounge just for waffles and coffee. From Taksim Square, follow İstiklal Avenue and turn onto Küçük Parmak Kapı Sokak. The entrance is at Sinek Çıkmazı No:3."
   ],
   "menuInquiryLabel": [
-    "Waffle ve akşam menüsü fiyatlarını sorun",
-    "Ask about waffle and dinner prices"
+    "Waffle çeşitlerini ve fiyatını sorun",
+    "Ask about waffle options and prices"
   ],
   "menuInquiryMessage": [
-    "Merhaba, Pusula Lounge’da güncel akşam yemeği, waffle ve kahve seçenekleri ile fiyatlarını öğrenebilir miyim?",
-    "Hello, could you share Pusula Lounge’s current dinner, waffle and coffee options and prices?"
+    "Merhaba, bugün hangi waffle çeşitleri var? Bir porsiyonun fiyatını, fiyata dahil malzemeleri ve servis saatlerini paylaşabilir misiniz?",
+    "Hello, which waffles are available today? Could you share the price per serving, included toppings and serving hours?"
   ],
   "menuInquiryNote": [
     "WhatsApp’ta hazır bir soru açılır. Mesajı inceleyip Gönder’e dokunun; güncel ürün, fiyat ve masa uygunluğunu ekip teyit eder.",
@@ -50,10 +50,10 @@
   ],
   "sections": [
     [
-      "Waffle ve tatlı seçenekleri",
-      "Waffles and dessert",
-      "Akşam yemeğini uzatmadan tatlıya geçmek ya da yalnızca bir waffle molası vermek de mümkün. Pusula Lounge waffle ve tatlı seçenekleri sunuyor; çevrimiçi menüde yayımlanmayan çeşit, eşlikçi ve güncel fiyatları siparişten önce WhatsApp’tan ekibe sorun.",
-      "You can finish dinner with something sweet or stop by just for a waffle. Pusula Lounge offers waffles and desserts; ask the team on WhatsApp about current varieties, accompaniments and prices that are not listed in the published online menu."
+      "Taksim’de waffle fiyatı ne kadar?",
+      "How much does a waffle cost?",
+      "Web menüsünde yalnızca kahvaltı fiyatları yer alıyor. Güncel waffle fiyatını öğrenmek için yukarıdaki WhatsApp bağlantısını açın. Hazır mesajda porsiyon fiyatı, fiyata dahil malzemeler ve servis saatleri soruluyor. Kahvenizi de eklemek isterseniz mesajı göndermeden önce içeceğinizi belirtin.",
+      "Our online menu lists breakfast prices only. The WhatsApp link above opens a draft asking for today’s waffle prices, included toppings and serving hours. Add your coffee order to the message if you’d like a total for both."
     ],
     [
       "Akşam menüsünde ne aradığınızı seçin",

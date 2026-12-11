@@ -66,12 +66,6 @@ body.has-ad-hero:lang(ar) .visit-intro h1 {
 body.has-ad-hero:lang(ar) .ad-trust-pills li {
   font-size: 16px;
 }
-.ad-trust-pills .ad-pill-rating {
-  background: var(--sun);
-  border-color: var(--ink);
-  color: var(--ink);
-  font-weight: 700;
-}
 .ad-hero-ctas {
   display: flex;
   flex-wrap: wrap;

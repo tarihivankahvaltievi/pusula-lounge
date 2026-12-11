@@ -4,9 +4,9 @@ from pathlib import Path
 from functools import partial
 import json,sys
 root=Path(sys.argv[1]).resolve()
-headers=next(g['headers'] for g in json.loads((root/'vercel.json').read_text())['headers'] if g['source']=='/(.*)')
 class Preview(SimpleHTTPRequestHandler):
     def end_headers(self):
+        headers=next(g['headers'] for g in json.loads((root/'vercel.json').read_text())['headers'] if g['source']=='/(.*)')
         for header in headers:self.send_header(header['key'],header['value'])
         super().end_headers()
     def log_message(self,*args):pass

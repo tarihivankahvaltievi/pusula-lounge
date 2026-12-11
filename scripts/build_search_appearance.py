@@ -109,15 +109,15 @@ def snippets(f):
         'kahvalti/index.html': (f'Taksim Serpme Van Kahvaltısı · 2 Kişi {t["p2"]} | Pusula',
             f'Sınırsız çaylı serpme Van kahvaltısı: 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]}. İstiklal yakınında, {h}. Menüyü görün, masa isteyin.',
             [f['p2'], f['p3'], f['p4'], 'sınırsız çay', h]),
-        'konum/index.html': (None,
-            f'Pusula Lounge adresi: Sinek Çıkmazı No:3, Beyoğlu. Taksim Meydanı yürüyüş rotası, metro, füniküler, telefon. 24 saat açık; kahvaltı {h}.',
+        'konum/index.html': ('Taksim Meydanı’ndan Yol Tarifi | Pusula Lounge',
+            f'Taksim’den İstiklal Caddesi ve Küçük Parmak Kapı Sokak üzerinden Sinek Çıkmazı No:3’e yürüyün. Haritada rotayı açın. 24 saat açık, kahvaltı {h}.',
             ['Sinek Çıkmazı No:3', '24 saat', h]),
-        'blog/serpme-kahvalti-porsiyon-fiyat-rehberi/index.html': (None,
+        'blog/serpme-kahvalti-porsiyon-fiyat-rehberi/index.html': (f'Serpme Van Kahvaltısı Kişi Başı {t["pp"]} | Pusula Lounge',
             f'Serpme Van kahvaltısı 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]} (kişi başı {t["pp"]}). Porsiyon, çay ve tek tabak farkıyla bütçenizi planlayın.',
             [f['p2'], f['p3'], f['p4'], f['pp']]),
         'en/index.html': (None,
-            f'Turkish breakfast near İstiklal in Taksim, open 24 hours. Van breakfast served daily {h}. Read Google reviews, see menu prices and request a table.',
-            ['24 hours', h]),
+            f'Read Pusula Lounge reviews on Google and find us near İstiklal in Taksim. Open 24 hours. Van breakfast {h}, {i["p2"]} for two with unlimited tea.',
+            ['24 hours', h, f['p2'], 'unlimited tea']),
         'en/menu/index.html': (None,
             f'Van breakfast for two {i["p2"]} with unlimited tea ({i["pp"]}/person), breakfast plate {i["plate"]}, gözleme & menemen from {i["hot"]}. Taksim, daily {h}.',
             [f['p2'], f['pp'], f['plate'], f['hot'], 'unlimited tea', h]),
@@ -139,6 +139,9 @@ def snippets(f):
         'ar/menu/index.html': (None,
             f'فطور فان لشخصين مع شاي بلا حدود بسعر {i["p2"]}، وطبق الفطور {i["plate"]}، والغوزلمة والمنيمن من {i["hot"]}. قائمة بالعربية في تقسيم، يومياً {h}.',
             [f['p2'], f['plate'], f['hot'], 'شاي بلا حدود']),
+        'ru/breakfast/index.html': (f'Ванский завтрак на Таксиме · {i["p2"]} на двоих | Pusula',
+            f'Завтрак с чаем без ограничений на двоих за {i["p2"]}, на троих за {i["p3"]}, на четверых за {i["p4"]}. Рядом с Истикляль, ежедневно {h}.',
+            [f['p2'], f['p3'], f['p4'], h]),
         'ar/breakfast/index.html': (f'فطور فان التركي في تقسيم · لشخصين {i["p2"]} | Pusula',
             f'فطور فان للمشاركة مع شاي بلا حدود في تقسيم: لشخصين {i["p2"]}، لـ 3 أشخاص {i["p3"]}، لـ 4 أشخاص {i["p4"]}. قرب الاستقلال يومياً {h}.',
             [f['p2'], f['p3'], f['p4'], 'شاي بلا حدود', h]),
@@ -153,6 +156,8 @@ def visible_text(text):
 
 
 def require_visible(name, text, facts):
+    if name == 'en/index.html':
+        assert 'data-interaction="reviews"' in text
     body = visible_text(text)
     digits = re.sub(r'(?<=\d)[.,\s](?=\d{3}\b)', '', body)
     hours = body.replace(' – ', '–').replace(' до ', '–').replace(' حتى ', '–')
@@ -261,7 +266,7 @@ def write_llms(facts, titles):
         '',
         '## Menu and prices',
         link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'),
-        link('/kahvalti/'), link('/en/breakfast/'), link('/ar/breakfast/'),
+        link('/kahvalti/'), link('/en/breakfast/'), link('/ru/breakfast/'), link('/ar/breakfast/'),
         '',
         '## Visit',
         link('/konum/'), link('/en/location/'), link('/rezervasyon/'), link('/en/reservation/'),
@@ -297,6 +302,13 @@ def main():
         if '</head>' not in text:
             continue
         text = normalize_icons(text)
+        if name == 'en/index.html':
+            lead = (f'Pusula Lounge is open 24 hours near İstiklal Avenue. We serve Van breakfast daily '
+                    f'from 08:00 to 17:00. The spread for two costs {intl(facts["p2"])} with unlimited tea. '
+                    f'A breakfast plate for one costs {intl(facts["plate"])}.')
+            text, count = re.subn(r'(<div class="visit-intro">.*?<p class="lead">).*?</p>',
+                                  lambda m: m[1] + lead + '</p>', text, count=1, flags=re.S)
+            assert count == 1
         if name in plan:
             title, description, required = plan[name]
             require_visible(name, text, required)

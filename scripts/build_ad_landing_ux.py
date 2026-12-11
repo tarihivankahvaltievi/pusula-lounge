@@ -125,12 +125,6 @@ body.has-ad-hero:lang(ar) .visit-intro h1 {
 body.has-ad-hero:lang(ar) .ad-trust-pills li {
   font-size: 16px;
 }
-.ad-trust-pills .ad-pill-rating {
-  background: var(--sun);
-  border-color: var(--ink);
-  color: var(--ink);
-  font-weight: 700;
-}
 .ad-hero-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -435,10 +429,9 @@ def lang_config(p2):
         'tr': {
             'photoAlt': 'Pusula Lounge’da kırmızı kareli örtülü serpme Van kahvaltısı sofrası',
             'pills': [
-                ('ad-pill-rating', '★ 5.0 (360+ Google)'),
                 ('', f'2 Kişi {tr_price} · Sınırsız Çay'),
                 ('', '08:00–17:00'),
-                ('', 'İstiklal’e 2 Dk'),
+                ('', 'İstiklal yakınında'),
             ],
             'waMessage': "Merhaba, Pusula Lounge'da kahvaltı için masa bilgisi almak istiyorum.",
             'waHeroLabel': 'WhatsApp ile Masa İste',
@@ -451,10 +444,9 @@ def lang_config(p2):
         'en': {
             'photoAlt': 'Shared Van-style Turkish breakfast table with red checked tablecloth at Pusula Lounge',
             'pills': [
-                ('ad-pill-rating', '★ 5.0 (360+ Google)'),
                 ('', f'{intl_price} for 2 · Unlimited Tea'),
                 ('', '08:00–17:00'),
-                ('', '2 Min to İstiklal'),
+                ('', 'Near İstiklal'),
             ],
             'waMessage': 'Hi, I would like a table for Turkish breakfast at Pusula Lounge in Taksim.',
             'waHeroLabel': 'Book Table on WhatsApp',
@@ -467,10 +459,9 @@ def lang_config(p2):
         'ar': {
             'photoAlt': 'مائدة فطور فان التركي على مفرش أحمر مربّع في Pusula Lounge تقسيم',
             'pills': [
-                ('ad-pill-rating', '<bdi dir="ltr">★ 5.0 (360+ Google)</bdi>'),
                 ('', f'شخصان <bdi dir="ltr">{intl_price}</bdi> · شاي بلا حدود'),
                 ('', '<bdi dir="ltr">08:00–17:00</bdi>'),
-                ('', 'دقيقتان عن الاستقلال'),
+                ('', 'قرب شارع الاستقلال'),
             ],
             'waMessage': 'مرحباً، أود الاستفسار عن طاولة للفطور التركي في بوصله لاونج تقسيم.',
             'waHeroLabel': 'احجز طاولة عبر واتساب',
@@ -484,10 +475,9 @@ def lang_config(p2):
         'ru': {
             'photoAlt': 'Ванский турецкий завтрак на столе с красной клетчатой скатертью в Pusula Lounge',
             'pills': [
-                ('ad-pill-rating', '★ 5.0 (360+ Google)'),
                 ('', f'На двоих {intl_price} · Безлимитный чай'),
                 ('', '08:00–17:00'),
-                ('', '2 мин до Истикляль'),
+                ('', 'Рядом с Истикляль'),
             ],
             'waMessage': 'Здравствуйте, хочу уточнить наличие столика на турецкий завтрак в Pusula Lounge Таксим.',
             'waHeroLabel': 'Забронировать в WhatsApp',
@@ -569,6 +559,7 @@ def main():
     targets = [
         ('kahvalti/index.html', 'tr', 'after_h1'),
         ('en/breakfast/index.html', 'en', 'after_h1'),
+        ('ru/breakfast/index.html', 'ru', 'after_h1'),
         ('ar/breakfast/index.html', 'ar', 'after_h1'),
         ('ar/menu/index.html', 'ar', 'after_lead'),
         ('ru/menu/index.html', 'ru', 'after_lead'),

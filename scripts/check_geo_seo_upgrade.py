@@ -32,8 +32,25 @@ sitemap_urls = [el.text for el in ET.parse(ROOT / 'sitemap.xml').getroot().finda
 for url in sitemap_urls:
     assert url in llms_full, f'llms-full.txt missing sitemap URL: {url}'
 
-# 3. HTML checks across all 46 indexable pages
-faq_targets = {'kahvalti/index.html', 'en/breakfast/index.html', 'konum/index.html', 'en/location/index.html'}
+# Dish citations should point to the matching rendered menu item and price.
+for prefix in ('', 'en/', 'ru/', 'ar/'):
+    route = prefix + 'menu/'
+    menu = BeautifulSoup((ROOT / route / 'index.html').read_text(), 'html.parser')
+    graph = json.loads(menu.select_one('script[type="application/ld+json"]').string)['@graph']
+    for section in next(n for n in graph if n['@type'] == 'Menu')['hasMenuSection']:
+        for item in section['hasMenuItem']:
+            assert item['url'].startswith(ORIGIN + '/' + route + '#')
+            assert menu.find(id=urlsplit(item['url']).fragment)
+            lines = [line for line in llms_full.splitlines() if '(' + item['url'] + ')' in line]
+            assert len(lines) == 1 and item['name'] in lines[0], item['url']
+            assert all(o['price'] + ' TRY' in lines[0] for o in item['offers']), item['url']
+
+# 3. HTML checks across all indexable pages
+breakfast = {'tr': '/kahvalti/', 'en': '/en/breakfast/', 'ru': '/ru/breakfast/', 'ar': '/ar/breakfast/'}
+faq_targets = {route.lstrip('/') + 'index.html' for route in breakfast.values()}
+faq_targets.update({'konum/index.html', 'en/location/index.html'})
+for route in breakfast.values():
+    assert ORIGIN + route in sitemap_urls and ORIGIN + route in llms
 checked = 0
 for url in sitemap_urls:
     rel = urlsplit(url).path.lstrip('/') + 'index.html'
@@ -55,11 +72,23 @@ for url in sitemap_urls:
         assert bp.get('articleSection'), rel
         assert bp.get('speakable', {}).get('@type') == 'SpeakableSpecification', rel
 
+    if urlsplit(url).path in breakfast.values():
+        assert {a['hreflang']: a['href'] for a in soup.select('.site-languages a')} == breakfast, rel
+        service = rest['makesOffer']['itemOffered']
+        assert rest['makesOffer']['url'] == url
+        assert service['provider']['@id'] == rest['@id']
+        hours = service['hoursAvailable']
+        assert (hours['opens'], hours['closes']) == ('08:00', '17:00')
+        assert len(set(hours['dayOfWeek'])) == 7
+        assert not soup.select('.ad-pill-rating')
+        assert len(soup.select('table.breakfast-options tbody tr')) == 5
     if rel in faq_targets:
         faq_nodes = [n for n in graph if n.get('@type') == 'FAQPage']
         assert len(faq_nodes) == 1, f'{rel} missing FAQPage'
         visible_summaries = [s.get_text().strip() for s in soup.select('section.geo-faq details > summary')]
         schema_questions = [q['name'] for q in faq_nodes[0]['mainEntity']]
+        answers = [p.get_text(strip=True) for p in soup.select('section.geo-faq details > p')]
+        assert answers == [q['acceptedAnswer']['text'] for q in faq_nodes[0]['mainEntity']], rel
         assert visible_summaries == schema_questions and len(schema_questions) >= 3, (rel, visible_summaries, schema_questions)
 
     if rel in {'ru/index.html', 'ar/index.html'}:

@@ -66,7 +66,7 @@ CRISP_BLOG_TITLES = {
     'blog/taksimde-kalabalik-grup-kahvaltisi/index.html': 'Taksim’de Kalabalık Grup Kahvaltısı · Pusula Lounge',
     'blog/van-kahvaltisi-nedir-pusula-sofrasi/index.html': 'Van Kahvaltısı Nedir? Pusula Sofrası · Pusula Lounge',
     'en/blog/beyoglu-breakfast-museums/index.html': 'After Breakfast in Beyoğlu: Museums · Pusula Lounge',
-    'en/blog/dinner-waffle-coffee-taksim/index.html': 'Waffles, Coffee & Dinner in Taksim · Pusula Lounge',
+    'en/blog/dinner-waffle-coffee-taksim/index.html': 'Waffles & Coffee near İstiklal, Taksim · Pusula Lounge',
     'en/blog/istiklal-breakfast-walk-directions/index.html': 'Breakfast & Walk on İstiklal, Taksim · Pusula Lounge',
     'en/blog/shared-breakfast-portions-prices/index.html': 'Shared Breakfast Prices in Taksim · Pusula Lounge',
     'en/blog/turkish-breakfast-taksim/index.html': 'Turkish Breakfast in Taksim: Visit Guide · Pusula',
@@ -181,6 +181,19 @@ def landing_faqs(facts):
                     'How do I walk from Taksim Square or İstiklal Street and request a table?',
                     'Walk along İstiklal Avenue from Taksim Square and turn onto Küçük Parmak Kapı Sokak to Sinek Çıkmazı No:3, Beyoğlu. You can send a table request on WhatsApp in English and our team will confirm availability.',
                 ),
+            ],
+        ),
+        'ru/breakfast/index.html': (
+            'Вопросы о завтраке в Pusula Lounge',
+            [
+                ('Сколько стоит ванский завтрак с чаем?',
+                 f'На двоих — {i["p2"]}, на троих — {i["p3"]}, на четверых — {i["p4"]}. Чай без ограничений входит в стоимость набора.'),
+                ('Что заказать на одного?',
+                 f'Тарелка с чаем стоит {i["plate"]}, порция пиши — {i["pisi"]}. Состав каждого блюда указан в меню.'),
+                ('Можно ли позавтракать после полудня?',
+                 'Да, завтраки подают ежедневно с 08:00 до 17:00 по стамбульскому времени. Само кафе работает круглосуточно.'),
+                ('Как забронировать столик?',
+                 'Укажите дату, время и число гостей в форме и отправьте запрос через WhatsApp. Дождитесь подтверждения от кафе.'),
             ],
         ),
         'ar/breakfast/index.html': (
@@ -338,6 +351,23 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                     'areaServed': AREA_SERVED,
                     'potentialAction': reserve_action,
                 }
+                if rel_path in {'kahvalti/index.html', 'en/breakfast/index.html',
+                                'ru/breakfast/index.html', 'ar/breakfast/index.html'}:
+                    start, end = BREAKFAST_HOURS.split('–')
+                    updates['makesOffer'] = {
+                        '@type': 'Offer',
+                        'url': soup.select_one('link[rel=canonical]')['href'],
+                        'itemOffered': {
+                            '@type': 'Service', '@id': ORIGIN + '/#breakfast-service',
+                            'name': soup.h1.get_text(strip=True),
+                            'provider': {'@id': node['@id']},
+                            'hoursAvailable': {
+                                '@type': 'OpeningHoursSpecification',
+                                'dayOfWeek': node['openingHoursSpecification'][0]['dayOfWeek'],
+                                'opens': start, 'closes': end,
+                            },
+                        },
+                    }
                 for key, value in updates.items():
                     if node.get(key) != value:
                         node[key] = value
@@ -493,7 +523,7 @@ def write_llms_files(facts):
         '',
         '## Menu and prices',
         link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'),
-        link('/kahvalti/'), link('/en/breakfast/'), link('/ar/breakfast/'),
+        link('/kahvalti/'), link('/en/breakfast/'), link('/ru/breakfast/'), link('/ar/breakfast/'),
         '',
         '## Visit, directions and reservations',
         link('/konum/'), link('/en/location/'), link('/ru/location/'), link('/ar/location/'),
@@ -505,6 +535,7 @@ def write_llms_files(facts):
         link('/blog/van-kahvaltisi-nedir-pusula-sofrasi/'), link('/en/blog/what-is-van-breakfast/'),
         link('/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/'), link('/en/blog/shared-breakfast-portions-prices/'),
         link('/blog/taksimde-kahvalti-plani/'), link('/en/blog/turkish-breakfast-taksim/'),
+        link('/blog/taksimde-aksam-yemegi-waffle-kahve/'), link('/en/blog/dinner-waffle-coffee-taksim/'),
         link('/blog/'), link('/en/blog/'),
         '',
     ]
@@ -534,6 +565,8 @@ def write_llms_files(facts):
         '- Currency: Turkish Lira (TRY). Always confirm current prices and allergen details with staff before ordering.',
         '',
         '## Key Breakfast Prices Summary (TRY)',
+        f'Source: {ORIGIN}/en/menu/',
+        'These prices cover breakfast only. Ask the team for waffle, coffee and dinner prices and serving times.',
         f'- Shared Van Breakfast (2 people, unlimited tea): {i["p2"]} ({i["pp"]}/person)',
         f'- Shared Van Breakfast (3 people, unlimited tea): {i["p3"]} ({i["pp"]}/person)',
         f'- Shared Van Breakfast (4 people, unlimited tea): {i["p4"]} ({i["pp"]}/person)',
@@ -550,6 +583,7 @@ def write_llms_files(facts):
         ('Full Menu — العربية (TRY)', 'ar/menu/index.html'),
     ]:
         full_lines.append(f'## {label}')
+        full_lines.append(f'Source: {ORIGIN}/{rel.removesuffix("index.html")}')
         for sec in extract_menu_data(rel):
             full_lines.append(f'### {sec["name"]}')
             for item in sec.get('hasMenuItem', []):
@@ -564,14 +598,17 @@ def write_llms_files(facts):
                 line = f'- **{item["name"]}** — {price_str}'
                 if desc:
                     line += f' ({desc})'
-                full_lines.append(line)
+                full_lines.append(line + f' [↗]({item["url"]})')
         full_lines.append('')
 
     for label, rel in [
+        ('Вопросы о завтраке — Русский', 'ru/breakfast/index.html'),
+        ('أسئلة عن الفطور — العربية', 'ar/breakfast/index.html'),
         ('Frequently Asked Questions — English', 'en/faq/index.html'),
         ('Sık Sorulan Sorular — Türkçe', 'sik-sorulan-sorular/index.html'),
     ]:
         full_lines.append(f'## {label}')
+        full_lines.append(f'Source: {ORIGIN}/{rel.removesuffix("index.html")}')
         for q, a in extract_faq_pairs(rel):
             full_lines.append(f'### {q}')
             full_lines.append(a)

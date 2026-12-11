@@ -229,7 +229,7 @@ t=t.replace('<h1>Turkish breakfast in Beyoğlu</h1>','<h1>Turkish breakfast in T
 t=t.replace('Welcome to Pusula Lounge, in Istanbul’s İstiklal area. Explore our breakfast options and plan a visit.',
             'Pusula Lounge serves Van breakfast near İstiklal in Taksim, Beyoğlu. Explore shared breakfast for two, three or four guests, read the menu in Turkish lira and request a table on WhatsApp.')
 review_link=('<!-- GOOGLE-REVIEWS:START --><p><a data-interaction="reviews" href="https://share.google/l1BSBLDwv6suQkW7Y" '
-             'target="_blank" rel="noopener noreferrer">Read guest reviews on Google ↗</a></p>'
+             'target="_blank" rel="noopener noreferrer">Read Pusula Lounge reviews on Google ↗</a></p>'
              '<!-- GOOGLE-REVIEWS:END -->')
 t=re.sub(r'<!-- GOOGLE-REVIEWS:START -->.*?<!-- GOOGLE-REVIEWS:END -->','',t,flags=re.S)
 intro=re.compile(r'(<div class="visit-intro">.*?<p class="lead">.*?</p>).*?(</div>)',re.S)

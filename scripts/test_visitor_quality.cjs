@@ -12,6 +12,8 @@ const address='Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sin
   for(const width of [320,390,768,1440]){
     const context=await browser.newContext({viewport:{width,height:900}});
     const page=await context.newPage();
+    await page.route('https://www.googletagmanager.com/gtag/js*', route =>
+      route.fulfill({contentType: 'application/javascript', body: '/* isolate test traffic */'}));
     for(const lang of ['tr','en','ru','ar']){
       const route=lang==='tr'?'/konum/':`/${lang}/location/`;
       await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);
@@ -54,6 +56,7 @@ const address='Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sin
         assert.equal(await button.getAttribute('href'),`/${lang}/reservation/?visit=breakfast`);
         const box=await button.boundingBox();assert.ok(box.y<900,JSON.stringify({width,lang,box}));
         await button.click();
+        await page.waitForURL(base+`/${lang}/reservation/?visit=breakfast`,{waitUntil:"load",timeout:5000});
         assert.equal(await page.locator('[name="visitType"]').inputValue(),'breakfast');
       }
       results.push({width,lang,copy:true,copyFallback:true,print:true,directions:true,privateEvents:true});
@@ -62,6 +65,8 @@ const address='Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sin
   }
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
   const page=await context.newPage();
+  await page.route('https://www.googletagmanager.com/gtag/js*', route =>
+    route.fulfill({contentType: 'application/javascript', body: '/* isolate test traffic */'}));
   for(const lang of ['tr','en','ru','ar']){
     await page.goto(base+(lang==='tr'?'/konum/':`/${lang}/location/`));
     assert.equal(await page.locator('[data-copy-address]').isVisible(),false);

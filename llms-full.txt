@@ -20,6 +20,8 @@
 - Currency: Turkish Lira (TRY). Always confirm current prices and allergen details with staff before ordering.
 
 ## Key Breakfast Prices Summary (TRY)
+Source: https://www.pusulalounge.com/en/menu/
+These prices cover breakfast only. Ask the team for waffle, coffee and dinner prices and serving times.
 - Shared Van Breakfast (2 people, unlimited tea): 1,500 TL (750 TL/person)
 - Shared Van Breakfast (3 people, unlimited tea): 2,250 TL (750 TL/person)
 - Shared Van Breakfast (4 people, unlimited tea): 3,000 TL (750 TL/person)
@@ -28,106 +30,139 @@
 - Gözleme & Menemen: from 300 TL
 
 ## Full Menu — English (TRY)
+Source: https://www.pusulalounge.com/en/menu/
 ### Breakfast
-- **Van breakfast to share** — 2 people: 1500 TRY, 3 people: 2250 TRY, 4 people: 3000 TRY (Van herb cheese, white cheese, braided cheese, village cheese, fresh kaşar cheese, honey, clotted cream, olive salad, black and green olives, tahini with grape molasses, jam, tomato, cucumber, menemen, pan-fried eggs and unlimited tea.)
-- **Breakfast plate** — 500 TRY (White cheese, herb cheese, braided cheese, fresh kaşar cheese, honey, clotted cream, butter, black and green olives, jam, Nutella, boiled egg, tomato, cucumber and tea.)
-- **Pişi plate** — 350 TRY (Three pieces of fried dough, tulum cheese, jam and olives.)
+- **Van breakfast to share** — 2 people: 1500 TRY, 3 people: 2250 TRY, 4 people: 3000 TRY (Van herb cheese, white cheese, braided cheese, village cheese, fresh kaşar cheese, honey, clotted cream, olive salad, black and green olives, tahini with grape molasses, jam, tomato, cucumber, menemen, pan-fried eggs and unlimited tea.) [↗](https://www.pusulalounge.com/en/menu/#serpme-van-kahvaltisi)
+- **Breakfast plate** — 500 TRY (White cheese, herb cheese, braided cheese, fresh kaşar cheese, honey, clotted cream, butter, black and green olives, jam, Nutella, boiled egg, tomato, cucumber and tea.) [↗](https://www.pusulalounge.com/en/menu/#kahvalti-tabagi)
+- **Pişi plate** — 350 TRY (Three pieces of fried dough, tulum cheese, jam and olives.) [↗](https://www.pusulalounge.com/en/menu/#pisi-tabagi)
 ### Gözleme
-- **Cheese gözleme** — 300 TRY (White cheese and parsley in a Turkish flatbread.)
-- **Spinach gözleme** — 300 TRY (Spinach and cheese.)
-- **Potato gözleme** — 300 TRY (Spiced potato filling.)
-- **Sucuk gözleme** — 350 TRY (Turkish sausage and kaşar cheese.)
-- **Mushroom gözleme** — 300 TRY (Sautéed mushrooms and kaşar cheese.)
-- **Pastırma gözleme** — 350 TRY (Thinly sliced cured beef and melted kaşar cheese.)
-- **Kavurma gözleme** — 350 TRY (Seasoned braised meat filling.)
-- **Sausage gözleme** — 350 TRY (Sausage and kaşar cheese.)
+- **Cheese gözleme** — 300 TRY (White cheese and parsley in a Turkish flatbread.) [↗](https://www.pusulalounge.com/en/menu/#peynirli-gozleme)
+- **Spinach gözleme** — 300 TRY (Spinach and cheese.) [↗](https://www.pusulalounge.com/en/menu/#ispanakli-gozleme)
+- **Potato gözleme** — 300 TRY (Spiced potato filling.) [↗](https://www.pusulalounge.com/en/menu/#patatesli-gozleme)
+- **Sucuk gözleme** — 350 TRY (Turkish sausage and kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#sucuklu-gozleme)
+- **Mushroom gözleme** — 300 TRY (Sautéed mushrooms and kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#mantarli-gozleme)
+- **Pastırma gözleme** — 350 TRY (Thinly sliced cured beef and melted kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#pastirmali-gozleme)
+- **Kavurma gözleme** — 350 TRY (Seasoned braised meat filling.) [↗](https://www.pusulalounge.com/en/menu/#kavurmali-gozleme)
+- **Sausage gözleme** — 350 TRY (Sausage and kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#sosisli-gozleme)
 ### Menemen
-- **Cheese menemen** — 300 TRY (Menemen with white cheese and parsley.)
-- **Plain menemen** — 300 TRY (Tomato, green pepper and eggs.)
-- **Sucuk menemen** — 350 TRY (Menemen with Turkish sausage and kaşar cheese.)
-- **Mushroom menemen** — 300 TRY (Menemen with sautéed mushrooms and kaşar cheese.)
-- **Pastırma menemen** — 350 TRY (Menemen with cured beef and kaşar cheese.)
-- **Kavurma menemen** — 450 TRY (Menemen with seasoned braised meat.)
-- **Sausage menemen** — 350 TRY (Menemen with sausage and kaşar cheese.)
+- **Cheese menemen** — 300 TRY (Menemen with white cheese and parsley.) [↗](https://www.pusulalounge.com/en/menu/#peynirli-menemen)
+- **Plain menemen** — 300 TRY (Tomato, green pepper and eggs.) [↗](https://www.pusulalounge.com/en/menu/#sade-menemen)
+- **Sucuk menemen** — 350 TRY (Menemen with Turkish sausage and kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#sucuklu-menemen)
+- **Mushroom menemen** — 300 TRY (Menemen with sautéed mushrooms and kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#mantarli-menemen)
+- **Pastırma menemen** — 350 TRY (Menemen with cured beef and kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#pastirmali-menemen)
+- **Kavurma menemen** — 450 TRY (Menemen with seasoned braised meat.) [↗](https://www.pusulalounge.com/en/menu/#kavurmali-menemen)
+- **Sausage menemen** — 350 TRY (Menemen with sausage and kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#sosisli-menemen)
 ### Omelette
-- **Kaşar omelette** — 250 TRY (Omelette with melted kaşar cheese.)
+- **Kaşar omelette** — 250 TRY (Omelette with melted kaşar cheese.) [↗](https://www.pusulalounge.com/en/menu/#kasarli-omlet)
 
 ## Full Menu — Türkçe (TRY)
+Source: https://www.pusulalounge.com/menu/
 ### Kahvaltı
-- **Serpme Van Kahvaltısı** — 2 kişilik: 1500 TRY, 3 kişilik: 2250 TRY, 4 kişilik: 3000 TRY (Otlu Van peyniri, beyaz peynir, örgü peyniri, köy peyniri, taze kaşar, bal, kaymak, zeytin salatası, siyah ve yeşil zeytin, tahin pekmez, reçel, domates, salatalık, menemen, sahanda yumurta, sınırsız çay.)
-- **Kahvaltı Tabağı** — 500 TRY (Beyaz peynir, otlu peynir, örgü peyniri, taze kaşar, bal, kaymak, tereyağı, siyah ve yeşil zeytin, reçel, Nutella, haşlanmış yumurta, domates, salatalık, çay.)
-- **Pişi Tabağı** — 350 TRY (3 adet pişi, tulum peyniri, reçel, zeytin.)
+- **Serpme Van Kahvaltısı** — 2 kişilik: 1500 TRY, 3 kişilik: 2250 TRY, 4 kişilik: 3000 TRY (Otlu Van peyniri, beyaz peynir, örgü peyniri, köy peyniri, taze kaşar, bal, kaymak, zeytin salatası, siyah ve yeşil zeytin, tahin pekmez, reçel, domates, salatalık, menemen, sahanda yumurta, sınırsız çay.) [↗](https://www.pusulalounge.com/menu/#serpme-van-kahvaltisi)
+- **Kahvaltı Tabağı** — 500 TRY (Beyaz peynir, otlu peynir, örgü peyniri, taze kaşar, bal, kaymak, tereyağı, siyah ve yeşil zeytin, reçel, Nutella, haşlanmış yumurta, domates, salatalık, çay.) [↗](https://www.pusulalounge.com/menu/#kahvalti-tabagi)
+- **Pişi Tabağı** — 350 TRY (3 adet pişi, tulum peyniri, reçel, zeytin.) [↗](https://www.pusulalounge.com/menu/#pisi-tabagi)
 ### Gözlemeler
-- **Peynirli Gözleme** — 300 TRY (Eritilmiş beyaz peynir ve maydanoz ile hazırlanan klasik lezzet.)
-- **Ispanaklı Gözleme** — 300 TRY (Taze ıspanak ve peynir uyumuyla hafif alternatif.)
-- **Patatesli Gözleme** — 300 TRY (Baharatlı patates dolgulu doyurucu seçenek.)
-- **Sucuklu Gözleme** — 350 TRY (Sucuk ve kaşarın güçlü aromasıyla hazırlanır.)
-- **Mantarlı Gözleme** — 300 TRY (Sote mantar ve kaşar peyniriyle dengeli tat.)
-- **Pastırmalı Gözleme** — 350 TRY (İnce dilimlenmiş pastırma ve eriyen kaşar peyniriyle hazırlanan yoğun aromalı lezzet.)
-- **Kavurmalı Gözleme** — 350 TRY (Özel baharatlarla hazırlanan yumuşak kavurma etiyle doyurucu seçenek.)
-- **Sosisli Gözleme** — 350 TRY (Sosis ve kaşar peyniriyle hazırlanan pratik ve sevilen tat.)
+- **Peynirli Gözleme** — 300 TRY (Eritilmiş beyaz peynir ve maydanoz ile hazırlanan klasik lezzet.) [↗](https://www.pusulalounge.com/menu/#peynirli-gozleme)
+- **Ispanaklı Gözleme** — 300 TRY (Taze ıspanak ve peynir uyumuyla hafif alternatif.) [↗](https://www.pusulalounge.com/menu/#ispanakli-gozleme)
+- **Patatesli Gözleme** — 300 TRY (Baharatlı patates dolgulu doyurucu seçenek.) [↗](https://www.pusulalounge.com/menu/#patatesli-gozleme)
+- **Sucuklu Gözleme** — 350 TRY (Sucuk ve kaşarın güçlü aromasıyla hazırlanır.) [↗](https://www.pusulalounge.com/menu/#sucuklu-gozleme)
+- **Mantarlı Gözleme** — 300 TRY (Sote mantar ve kaşar peyniriyle dengeli tat.) [↗](https://www.pusulalounge.com/menu/#mantarli-gozleme)
+- **Pastırmalı Gözleme** — 350 TRY (İnce dilimlenmiş pastırma ve eriyen kaşar peyniriyle hazırlanan yoğun aromalı lezzet.) [↗](https://www.pusulalounge.com/menu/#pastirmali-gozleme)
+- **Kavurmalı Gözleme** — 350 TRY (Özel baharatlarla hazırlanan yumuşak kavurma etiyle doyurucu seçenek.) [↗](https://www.pusulalounge.com/menu/#kavurmali-gozleme)
+- **Sosisli Gözleme** — 350 TRY (Sosis ve kaşar peyniriyle hazırlanan pratik ve sevilen tat.) [↗](https://www.pusulalounge.com/menu/#sosisli-gozleme)
 ### Menemenler
-- **Peynirli Menemen** — 300 TRY (Eritilmiş beyaz peynir ve maydanoz ile hazırlanan klasik lezzet.)
-- **Sade Menemen** — 300 TRY (Domates, biber ve yumurta ile hazırlanan geleneksel Türk menemenidir.)
-- **Sucuklu Menemen** — 350 TRY (Sucuk ve kaşarın güçlü aromasıyla hazırlanır.)
-- **Mantarlı Menemen** — 300 TRY (Sote mantar ve kaşar peyniriyle dengeli tat.)
-- **Pastırmalı Menemen** — 350 TRY (İnce dilimlenmiş pastırma ve eriyen kaşar peyniriyle hazırlanan yoğun aromalı lezzet.)
-- **Kavurmalı Menemen** — 450 TRY (Özel baharatlarla hazırlanan yumuşak kavurma etiyle doyurucu seçenek.)
-- **Sosisli Menemen** — 350 TRY (Sosis ve kaşar peyniriyle hazırlanan pratik ve sevilen tat.)
+- **Peynirli Menemen** — 300 TRY (Eritilmiş beyaz peynir ve maydanoz ile hazırlanan klasik lezzet.) [↗](https://www.pusulalounge.com/menu/#peynirli-menemen)
+- **Sade Menemen** — 300 TRY (Domates, biber ve yumurta ile hazırlanan geleneksel Türk menemenidir.) [↗](https://www.pusulalounge.com/menu/#sade-menemen)
+- **Sucuklu Menemen** — 350 TRY (Sucuk ve kaşarın güçlü aromasıyla hazırlanır.) [↗](https://www.pusulalounge.com/menu/#sucuklu-menemen)
+- **Mantarlı Menemen** — 300 TRY (Sote mantar ve kaşar peyniriyle dengeli tat.) [↗](https://www.pusulalounge.com/menu/#mantarli-menemen)
+- **Pastırmalı Menemen** — 350 TRY (İnce dilimlenmiş pastırma ve eriyen kaşar peyniriyle hazırlanan yoğun aromalı lezzet.) [↗](https://www.pusulalounge.com/menu/#pastirmali-menemen)
+- **Kavurmalı Menemen** — 450 TRY (Özel baharatlarla hazırlanan yumuşak kavurma etiyle doyurucu seçenek.) [↗](https://www.pusulalounge.com/menu/#kavurmali-menemen)
+- **Sosisli Menemen** — 350 TRY (Sosis ve kaşar peyniriyle hazırlanan pratik ve sevilen tat.) [↗](https://www.pusulalounge.com/menu/#sosisli-menemen)
 ### Omletler
-- **Kaşarlı Omlet** — 250 TRY (Bol eriyen kaşar peyniriyle hazırlanan doyurucu omlet çeşidi.)
+- **Kaşarlı Omlet** — 250 TRY (Bol eriyen kaşar peyniriyle hazırlanan doyurucu omlet çeşidi.) [↗](https://www.pusulalounge.com/menu/#kasarli-omlet)
 
 ## Full Menu — Русский (TRY)
+Source: https://www.pusulalounge.com/ru/menu/
 ### Завтраки
-- **Ванский завтрак на общий стол** — на 2 гостей: 1500 TRY, на 3 гостей: 2250 TRY, на 4 гостей: 3000 TRY (Ванский сыр с травами, белый сыр, сыр-косичка, деревенский сыр, свежий кашар, мёд, каймак, салат из оливок, чёрные и зелёные оливки, тахини с виноградной патокой, варенье, помидоры, огурцы, менемен, яичница и чай без ограничений.)
-- **Тарелка завтрака** — 500 TRY (Белый сыр, сыр с травами, сыр-косичка, свежий кашар, мёд, каймак, сливочное масло, чёрные и зелёные оливки, варенье, Nutella, варёное яйцо, помидоры, огурцы и чай.)
-- **Тарелка пиши** — 350 TRY (Три кусочка жареного теста пиши, сыр тулум, варенье и оливки.)
+- **Ванский завтрак на общий стол** — на 2 гостей: 1500 TRY, на 3 гостей: 2250 TRY, на 4 гостей: 3000 TRY (Ванский сыр с травами, белый сыр, сыр-косичка, деревенский сыр, свежий кашар, мёд, каймак, салат из оливок, чёрные и зелёные оливки, тахини с виноградной патокой, варенье, помидоры, огурцы, менемен, яичница и чай без ограничений.) [↗](https://www.pusulalounge.com/ru/menu/#serpme-van-kahvaltisi)
+- **Тарелка завтрака** — 500 TRY (Белый сыр, сыр с травами, сыр-косичка, свежий кашар, мёд, каймак, сливочное масло, чёрные и зелёные оливки, варенье, Nutella, варёное яйцо, помидоры, огурцы и чай.) [↗](https://www.pusulalounge.com/ru/menu/#kahvalti-tabagi)
+- **Тарелка пиши** — 350 TRY (Три кусочка жареного теста пиши, сыр тулум, варенье и оливки.) [↗](https://www.pusulalounge.com/ru/menu/#pisi-tabagi)
 ### Гёзлеме · лепёшки с начинкой
-- **Гёзлеме с сыром** — 300 TRY (Турецкая лепёшка с белым сыром и петрушкой.)
-- **Гёзлеме со шпинатом** — 300 TRY (Начинка из шпината и сыра.)
-- **Гёзлеме с картофелем** — 300 TRY (Начинка из картофеля со специями.)
-- **Гёзлеме с суджуком** — 350 TRY (Турецкая колбаса суджук и сыр кашар.)
-- **Гёзлеме с грибами** — 300 TRY (Обжаренные грибы и сыр кашар.)
-- **Гёзлеме с пастырмой** — 350 TRY (Тонкие ломтики вяленой говядины и расплавленный сыр кашар.)
-- **Гёзлеме с кавурмой** — 350 TRY (Начинка из тушёного мяса со специями.)
-- **Гёзлеме с сосисками** — 350 TRY (Сосиски и сыр кашар.)
+- **Гёзлеме с сыром** — 300 TRY (Турецкая лепёшка с белым сыром и петрушкой.) [↗](https://www.pusulalounge.com/ru/menu/#peynirli-gozleme)
+- **Гёзлеме со шпинатом** — 300 TRY (Начинка из шпината и сыра.) [↗](https://www.pusulalounge.com/ru/menu/#ispanakli-gozleme)
+- **Гёзлеме с картофелем** — 300 TRY (Начинка из картофеля со специями.) [↗](https://www.pusulalounge.com/ru/menu/#patatesli-gozleme)
+- **Гёзлеме с суджуком** — 350 TRY (Турецкая колбаса суджук и сыр кашар.) [↗](https://www.pusulalounge.com/ru/menu/#sucuklu-gozleme)
+- **Гёзлеме с грибами** — 300 TRY (Обжаренные грибы и сыр кашар.) [↗](https://www.pusulalounge.com/ru/menu/#mantarli-gozleme)
+- **Гёзлеме с пастырмой** — 350 TRY (Тонкие ломтики вяленой говядины и расплавленный сыр кашар.) [↗](https://www.pusulalounge.com/ru/menu/#pastirmali-gozleme)
+- **Гёзлеме с кавурмой** — 350 TRY (Начинка из тушёного мяса со специями.) [↗](https://www.pusulalounge.com/ru/menu/#kavurmali-gozleme)
+- **Гёзлеме с сосисками** — 350 TRY (Сосиски и сыр кашар.) [↗](https://www.pusulalounge.com/ru/menu/#sosisli-gozleme)
 ### Менемен · яйца с помидорами и перцем
-- **Менемен с сыром** — 300 TRY (Менемен с белым сыром и петрушкой.)
-- **Классический менемен** — 300 TRY (Помидоры, зелёный перец и яйца.)
-- **Менемен с суджуком** — 350 TRY (Менемен с турецкой колбасой суджук и сыром кашар.)
-- **Менемен с грибами** — 300 TRY (Менемен с обжаренными грибами и сыром кашар.)
-- **Менемен с пастырмой** — 350 TRY (Менемен с вяленой говядиной и сыром кашар.)
-- **Менемен с кавурмой** — 450 TRY (Менемен с тушёным мясом со специями.)
-- **Менемен с сосисками** — 350 TRY (Менемен с сосисками и сыром кашар.)
+- **Менемен с сыром** — 300 TRY (Менемен с белым сыром и петрушкой.) [↗](https://www.pusulalounge.com/ru/menu/#peynirli-menemen)
+- **Классический менемен** — 300 TRY (Помидоры, зелёный перец и яйца.) [↗](https://www.pusulalounge.com/ru/menu/#sade-menemen)
+- **Менемен с суджуком** — 350 TRY (Менемен с турецкой колбасой суджук и сыром кашар.) [↗](https://www.pusulalounge.com/ru/menu/#sucuklu-menemen)
+- **Менемен с грибами** — 300 TRY (Менемен с обжаренными грибами и сыром кашар.) [↗](https://www.pusulalounge.com/ru/menu/#mantarli-menemen)
+- **Менемен с пастырмой** — 350 TRY (Менемен с вяленой говядиной и сыром кашар.) [↗](https://www.pusulalounge.com/ru/menu/#pastirmali-menemen)
+- **Менемен с кавурмой** — 450 TRY (Менемен с тушёным мясом со специями.) [↗](https://www.pusulalounge.com/ru/menu/#kavurmali-menemen)
+- **Менемен с сосисками** — 350 TRY (Менемен с сосисками и сыром кашар.) [↗](https://www.pusulalounge.com/ru/menu/#sosisli-menemen)
 ### Омлет
-- **Омлет с сыром кашар** — 250 TRY (Омлет с расплавленным сыром кашар.)
+- **Омлет с сыром кашар** — 250 TRY (Омлет с расплавленным сыром кашар.) [↗](https://www.pusulalounge.com/ru/menu/#kasarli-omlet)
 
 ## Full Menu — العربية (TRY)
+Source: https://www.pusulalounge.com/ar/menu/
 ### الفطور
-- **فطور فان للمشاركة** — لشخصين: 1500 TRY, لـ 3 أشخاص: 2250 TRY, لـ 4 أشخاص: 3000 TRY (جبن فان بالأعشاب، جبن أبيض، جبن مجدول، جبن ريفي، قشقوان طازج، عسل، قشطة، سلطة زيتون، زيتون أسود وأخضر، طحينة مع دبس العنب، مربى، طماطم، خيار، منيمن، بيض مقلي وشاي بلا حدود.)
-- **طبق الفطور** — 500 TRY (جبن أبيض، جبن بالأعشاب، جبن مجدول، قشقوان طازج، عسل، قشطة، زبدة، زيتون أسود وأخضر، مربى، نوتيلا، بيضة مسلوقة، طماطم، خيار وشاي.)
-- **طبق البيشي** — 350 TRY (ثلاث قطع من العجين المقلي، جبن تولوم، مربى وزيتون.)
+- **فطور فان للمشاركة** — لشخصين: 1500 TRY, لـ 3 أشخاص: 2250 TRY, لـ 4 أشخاص: 3000 TRY (جبن فان بالأعشاب، جبن أبيض، جبن مجدول، جبن ريفي، قشقوان طازج، عسل، قشطة، سلطة زيتون، زيتون أسود وأخضر، طحينة مع دبس العنب، مربى، طماطم، خيار، منيمن، بيض مقلي وشاي بلا حدود.) [↗](https://www.pusulalounge.com/ar/menu/#serpme-van-kahvaltisi)
+- **طبق الفطور** — 500 TRY (جبن أبيض، جبن بالأعشاب، جبن مجدول، قشقوان طازج، عسل، قشطة، زبدة، زيتون أسود وأخضر، مربى، نوتيلا، بيضة مسلوقة، طماطم، خيار وشاي.) [↗](https://www.pusulalounge.com/ar/menu/#kahvalti-tabagi)
+- **طبق البيشي** — 350 TRY (ثلاث قطع من العجين المقلي، جبن تولوم، مربى وزيتون.) [↗](https://www.pusulalounge.com/ar/menu/#pisi-tabagi)
 ### الغوزلمة · فطائر تركية محشوة
-- **غوزلمة بالجبن** — 300 TRY (فطيرة تركية محشوة بالجبن الأبيض والبقدونس.)
-- **غوزلمة بالسبانخ** — 300 TRY (حشوة من السبانخ والجبن.)
-- **غوزلمة بالبطاطس** — 300 TRY (حشوة من البطاطس المتبلة.)
-- **غوزلمة بالسجق التركي** — 350 TRY (سجق تركي وجبن قشقوان.)
-- **غوزلمة بالفطر** — 300 TRY (فطر مشوّح وجبن قشقوان.)
-- **غوزلمة بالبسطرمة** — 350 TRY (شرائح لحم بقري مجفف وجبن قشقوان ذائب.)
-- **غوزلمة بالقورمة** — 350 TRY (حشوة من اللحم المطهو مع التوابل.)
-- **غوزلمة بالنقانق** — 350 TRY (نقانق وجبن قشقوان.)
+- **غوزلمة بالجبن** — 300 TRY (فطيرة تركية محشوة بالجبن الأبيض والبقدونس.) [↗](https://www.pusulalounge.com/ar/menu/#peynirli-gozleme)
+- **غوزلمة بالسبانخ** — 300 TRY (حشوة من السبانخ والجبن.) [↗](https://www.pusulalounge.com/ar/menu/#ispanakli-gozleme)
+- **غوزلمة بالبطاطس** — 300 TRY (حشوة من البطاطس المتبلة.) [↗](https://www.pusulalounge.com/ar/menu/#patatesli-gozleme)
+- **غوزلمة بالسجق التركي** — 350 TRY (سجق تركي وجبن قشقوان.) [↗](https://www.pusulalounge.com/ar/menu/#sucuklu-gozleme)
+- **غوزلمة بالفطر** — 300 TRY (فطر مشوّح وجبن قشقوان.) [↗](https://www.pusulalounge.com/ar/menu/#mantarli-gozleme)
+- **غوزلمة بالبسطرمة** — 350 TRY (شرائح لحم بقري مجفف وجبن قشقوان ذائب.) [↗](https://www.pusulalounge.com/ar/menu/#pastirmali-gozleme)
+- **غوزلمة بالقورمة** — 350 TRY (حشوة من اللحم المطهو مع التوابل.) [↗](https://www.pusulalounge.com/ar/menu/#kavurmali-gozleme)
+- **غوزلمة بالنقانق** — 350 TRY (نقانق وجبن قشقوان.) [↗](https://www.pusulalounge.com/ar/menu/#sosisli-gozleme)
 ### المنيمن · بيض مع الطماطم والفلفل
-- **منيمن بالجبن** — 300 TRY (منيمن بالجبن الأبيض والبقدونس.)
-- **منيمن سادة** — 300 TRY (طماطم وفلفل أخضر وبيض.)
-- **منيمن بالسجق التركي** — 350 TRY (منيمن بالسجق التركي وجبن القشقوان.)
-- **منيمن بالفطر** — 300 TRY (منيمن بالفطر المشوّح وجبن القشقوان.)
-- **منيمن بالبسطرمة** — 350 TRY (منيمن باللحم البقري المجفف وجبن القشقوان.)
-- **منيمن بالقورمة** — 450 TRY (منيمن باللحم المطهو مع التوابل.)
-- **منيمن بالنقانق** — 350 TRY (منيمن بالنقانق وجبن القشقوان.)
+- **منيمن بالجبن** — 300 TRY (منيمن بالجبن الأبيض والبقدونس.) [↗](https://www.pusulalounge.com/ar/menu/#peynirli-menemen)
+- **منيمن سادة** — 300 TRY (طماطم وفلفل أخضر وبيض.) [↗](https://www.pusulalounge.com/ar/menu/#sade-menemen)
+- **منيمن بالسجق التركي** — 350 TRY (منيمن بالسجق التركي وجبن القشقوان.) [↗](https://www.pusulalounge.com/ar/menu/#sucuklu-menemen)
+- **منيمن بالفطر** — 300 TRY (منيمن بالفطر المشوّح وجبن القشقوان.) [↗](https://www.pusulalounge.com/ar/menu/#mantarli-menemen)
+- **منيمن بالبسطرمة** — 350 TRY (منيمن باللحم البقري المجفف وجبن القشقوان.) [↗](https://www.pusulalounge.com/ar/menu/#pastirmali-menemen)
+- **منيمن بالقورمة** — 450 TRY (منيمن باللحم المطهو مع التوابل.) [↗](https://www.pusulalounge.com/ar/menu/#kavurmali-menemen)
+- **منيمن بالنقانق** — 350 TRY (منيمن بالنقانق وجبن القشقوان.) [↗](https://www.pusulalounge.com/ar/menu/#sosisli-menemen)
 ### الأومليت
-- **أومليت بجبن القشقوان** — 250 TRY (أومليت مع جبن القشقوان الذائب.)
+- **أومليت بجبن القشقوان** — 250 TRY (أومليت مع جبن القشقوان الذائب.) [↗](https://www.pusulalounge.com/ar/menu/#kasarli-omlet)
+
+## Вопросы о завтраке — Русский
+Source: https://www.pusulalounge.com/ru/breakfast/
+### Сколько стоит ванский завтрак с чаем?
+На двоих — 1,500 TL, на троих — 2,250 TL, на четверых — 3,000 TL. Чай без ограничений входит в стоимость набора.
+
+### Что заказать на одного?
+Тарелка с чаем стоит 500 TL, порция пиши — 350 TL. Состав каждого блюда указан в меню.
+
+### Можно ли позавтракать после полудня?
+Да, завтраки подают ежедневно с 08:00 до 17:00 по стамбульскому времени. Само кафе работает круглосуточно.
+
+### Как забронировать столик?
+Укажите дату, время и число гостей в форме и отправьте запрос через WhatsApp. Дождитесь подтверждения от кафе.
+
+## أسئلة عن الفطور — العربية
+Source: https://www.pusulalounge.com/ar/breakfast/
+### كم سعر فطور فان التركي للمشاركة في Pusula Lounge؟
+فطور فان للمشاركة مع شاي بلا حدود بسعر 1,500 TL لشخصين، و2,250 TL لـ 3 أشخاص، و3,000 TL لـ 4 أشخاص (750 TL للشخص). يرجى تأكيد الأسعار الحالية مع الفريق قبل الطلب.
+
+### هل تتوفر وجبة فطور لشخص واحد أو أطباق ساخنة؟
+نعم. طبق الفطور لشخص واحد مع الشاي بسعر 500 TL، وطبق البيشي 350 TL، كما تبدأ الغوزلمة والمنيمن الطازج من 300 TL.
+
+### ما هي ساعات تقديم الفطور قرب ميدان تقسيم وشارع الاستقلال؟
+Pusula Lounge مفتوح 24 ساعة يومياً، ويُقدّم الفطور التركي يومياً من 08:00–17:00 بتوقيت إسطنبول، ما يجعله مناسباً للفطور المبكر والمتأخر.
+
+### كيف أصل من ميدان تقسيم وشارع الاستقلال وأطلب طاولة؟
+امشِ في شارع الاستقلال من ميدان تقسيم ثم انعطف إلى Küçük Parmak Kapı Sokak حتى Sinek Çıkmazı No:3 في بيوغلو. يمكنك إرسال طلب طاولة عبر واتساب بالعربية ليؤكد الفريق توفر الطاولة.
 
 ## Frequently Asked Questions — English
+Source: https://www.pusulalounge.com/en/faq/
 ### Where is Pusula Lounge?
 Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu, Istanbul.
 
@@ -159,6 +194,7 @@ Call +905078162994 with your date, time and group size. A request becomes confir
 Menu descriptions are not complete allergen lists. Ask the team about ingredients, preparation and cross-contact before ordering. Dish names alone do not establish vegan or gluten-free suitability.
 
 ## Sık Sorulan Sorular — Türkçe
+Source: https://www.pusulalounge.com/sik-sorulan-sorular/
 ### Pusula Lounge nerede?
 Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu, İstanbul.
 
@@ -194,8 +230,8 @@ Tarih, saat ve kişi sayısını belirterek +905078162994 numarasından ekibe ul
 - [Taksim Kahvaltı Menüsü ve Fiyatları | Pusula Lounge](https://www.pusulalounge.com/menu/) (`tr`) — Serpme Van kahvaltısı 2 kişi 1.500 TL (kişi başı 750 TL, sınırsız çay), kahvaltı tabağı 500 TL, gözleme ve menemen 300 TL’den. Her gün 08:00–17:00.
 - [Taksim’de Masa Rezervasyonu · Pusula Lounge, Beyoğlu](https://www.pusulalounge.com/rezervasyon/) (`tr`) — Taksim, Beyoğlu’ndaki Pusula Lounge’a Van kahvaltısı veya akşam yemeği için WhatsApp’tan masa talebi gönderin. Ekibimiz masa uygunluğunu teyit eder.
 - [Taksim Serpme Van Kahvaltısı · 2 Kişi 1.500 TL | Pusula](https://www.pusulalounge.com/kahvalti/) (`tr`) — Sınırsız çaylı serpme Van kahvaltısı: 2 kişi 1.500 TL, 3 kişi 2.250 TL, 4 kişi 3.000 TL. İstiklal yakınında, 08:00–17:00. Menüyü görün, masa isteyin.
-- [Taksim’den Pusula Lounge’a Yol Tarifi ve Adres](https://www.pusulalounge.com/konum/) (`tr`) — Pusula Lounge adresi: Sinek Çıkmazı No:3, Beyoğlu. Taksim Meydanı yürüyüş rotası, metro, füniküler, telefon. 24 saat açık; kahvaltı 08:00–17:00.
-- [Pusula Lounge Reviews & Turkish Breakfast in Taksim](https://www.pusulalounge.com/en/) (`en`) — Turkish breakfast near İstiklal in Taksim, open 24 hours. Van breakfast served daily 08:00–17:00. Read Google reviews, see menu prices and request a table.
+- [Taksim Meydanı’ndan Yol Tarifi | Pusula Lounge](https://www.pusulalounge.com/konum/) (`tr`) — Taksim’den İstiklal Caddesi ve Küçük Parmak Kapı Sokak üzerinden Sinek Çıkmazı No:3’e yürüyün. Haritada rotayı açın. 24 saat açık, kahvaltı 08:00–17:00.
+- [Pusula Lounge Reviews & Turkish Breakfast in Taksim](https://www.pusulalounge.com/en/) (`en`) — Read Pusula Lounge reviews on Google and find us near İstiklal in Taksim. Open 24 hours. Van breakfast 08:00–17:00, 1,500 TL for two with unlimited tea.
 - [Taksim Breakfast Menu & Prices in TRY | Pusula Lounge](https://www.pusulalounge.com/en/menu/) (`en`) — Van breakfast for two 1,500 TL with unlimited tea (750 TL/person), breakfast plate 500 TL, gözleme & menemen from 300 TL. Taksim, daily 08:00–17:00.
 - [Van Breakfast in Taksim: 1,500 TL for Two | Pusula Lounge](https://www.pusulalounge.com/en/breakfast/) (`en`) — Shared Van breakfast with unlimited tea: 1,500 TL for 2, 2,250 TL for 3, 3,000 TL for 4. Near İstiklal in Taksim, daily 08:00–17:00. See menu & request a table.
 - [Walk from Taksim Square to Pusula Lounge | Directions](https://www.pusulalounge.com/en/location/) (`en`) — Walk from Taksim Square to Pusula Lounge, Sinek Çıkmazı No:3, Beyoğlu. Entrance, metro, funicular and phone. Open 24 hours; breakfast daily 08:00–17:00.
@@ -211,7 +247,7 @@ Tarih, saat ve kişi sayısını belirterek +905078162994 numarasından ekibe ul
 - [طلب طاولة في تقسيم · Pusula Lounge](https://www.pusulalounge.com/ar/reservation/) (`ar`) — اطلب طاولة عبر واتساب لفطور فان أو العشاء في Pusula Lounge في تقسيم، إسطنبول. يؤكد فريقنا توفر الطاولة.
 - [伊斯坦布尔塔克西姆餐桌预约 · Pusula Lounge](https://www.pusulalounge.com/zh/reservation/) (`zh`) — 想在伊斯坦布尔塔克西姆的 Pusula Lounge 享用凡城早餐或晚餐？通过 WhatsApp 发送订位请求，工作人员会确认是否有空位。
 - [Taksim’de Kahvaltı: İlk Ziyaretinizi Planlayın · Pusula Lounge](https://www.pusulalounge.com/blog/taksimde-kahvalti-plani/) (`tr`) — Taksim’de kahvaltı planı: Pusula Lounge’da serpme Van kahvaltısı, tek kişilik seçenekler, çay, servis saatleri ve WhatsApp ile masa talebi.
-- [Serpme Kahvaltı Fiyatı: Porsiyon ve Bütçe Rehberi · Pusula Lounge](https://www.pusulalounge.com/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/) (`tr`) — Serpme Van kahvaltısı 2 kişi 1.500 TL, 3 kişi 2.250 TL, 4 kişi 3.000 TL (kişi başı 750 TL). Porsiyon, çay ve tek tabak farkıyla bütçenizi planlayın.
+- [Serpme Van Kahvaltısı Kişi Başı 750 TL | Pusula Lounge](https://www.pusulalounge.com/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/) (`tr`) — Serpme Van kahvaltısı 2 kişi 1.500 TL, 3 kişi 2.250 TL, 4 kişi 3.000 TL (kişi başı 750 TL). Porsiyon, çay ve tek tabak farkıyla bütçenizi planlayın.
 - [İstiklal’de Kahvaltı ve Gezi Planı · Pusula Lounge](https://www.pusulalounge.com/blog/istiklal-kahvalti-ulasim-gezi/) (`tr`) — İstiklal’de kahvaltıyı Beyoğlu gezisiyle birleştirin. Taksim’e M2 ve F1 bağlantıları, Pusula Lounge adresi ve esnek bir sabah planı.
 - [Taksim’de Sofra ve Ziyaret Rehberi · Pusula Lounge](https://www.pusulalounge.com/blog/) (`tr`) — Pusula Lounge’da kahvaltı, akşam yemeği, tatlı ve içecek seçenekleri; menü ve ziyaret planı için yerel rehber.
 - [Turkish Breakfast in Taksim: Visit Guide · Pusula](https://www.pusulalounge.com/en/blog/turkish-breakfast-taksim/) (`en`) — Plan Turkish breakfast in Taksim at Pusula Lounge: shared Van breakfast, individual dishes, tea, breakfast hours and requesting a table on WhatsApp.
@@ -226,9 +262,9 @@ Tarih, saat ve kişi sayısını belirterek +905078162994 numarasından ekibe ul
 - [فطور تركي في تقسيم، إسطنبول · Pusula Lounge](https://www.pusulalounge.com/ar/) (`ar`) — فطور فان في Pusula Lounge قرب شارع الاستقلال في تقسيم: قائمة بالعربية، أسعار بالليرة التركية، عنوان بيوغلو وطلب طاولة عبر واتساب.
 - [عنوان Pusula Lounge ومواعيد الفطور · تقسيم، إسطنبول](https://www.pusulalounge.com/ar/location/) (`ar`) — اعثر على Pusula Lounge قرب الاستقلال: Sinek Çıkmazı No:3، بيوغلو، إسطنبول. رقم الهاتف والخريطة ومواعيد تقديم الفطور.
 - [قائمة الفطور والأسعار · Pusula Lounge، تقسيم](https://www.pusulalounge.com/ar/menu/) (`ar`) — فطور فان لشخصين مع شاي بلا حدود بسعر 1,500 TL، وطبق الفطور 500 TL، والغوزلمة والمنيمن من 300 TL. قائمة بالعربية في تقسيم، يومياً 08:00–17:00.
-- [Taksim’de Waffle, Kahve ve Akşam Yemeği · Pusula Lounge](https://www.pusulalounge.com/blog/taksimde-aksam-yemegi-waffle-kahve/) (`tr`) — İstiklal yakınında waffle, tatlı ve kahve için Pusula Lounge’a uğrayın. Sinek Çıkmazı No:3’e yol tarifi alın, güncel çeşitleri ve fiyatları WhatsApp’ta sorun.
+- [Taksim’de Waffle ve Kahve · İstiklal Yakını · Pusula Lounge](https://www.pusulalounge.com/blog/taksimde-aksam-yemegi-waffle-kahve/) (`tr`) — İstiklal yakınında waffle, tatlı ve kahve için Pusula Lounge’a uğrayın. Sinek Çıkmazı No:3’e yol tarifi alın, güncel çeşitleri ve fiyatları WhatsApp’ta sorun.
 - [Kahvaltıdan Sonra Beyoğlu: Salt, Pera · Pusula Lounge](https://www.pusulalounge.com/blog/kahvaltidan-sonra-beyoglu-sanat-muze/) (`tr`) — Taksim’de kahvaltıdan sonra hangi kültür durağını seçmeli? Salt Beyoğlu, Pera Müzesi ve İstanbul Modern için adres, gün seçimi ve resmî ziyaret kaynakları.
-- [Waffles, Coffee & Dinner in Taksim · Pusula Lounge](https://www.pusulalounge.com/en/blog/dinner-waffle-coffee-taksim/) (`en`) — Stop for waffles, dessert or coffee near İstiklal Avenue in Taksim. Find Pusula Lounge at Sinek Çıkmazı No:3 and ask about current options and prices on WhatsApp.
+- [Waffles & Coffee near İstiklal, Taksim · Pusula Lounge](https://www.pusulalounge.com/en/blog/dinner-waffle-coffee-taksim/) (`en`) — Stop for waffles, dessert or coffee near İstiklal Avenue in Taksim. Find Pusula Lounge at Sinek Çıkmazı No:3 and ask about current options and prices on WhatsApp.
 - [After Breakfast in Beyoğlu: Museums · Pusula Lounge](https://www.pusulalounge.com/en/blog/beyoglu-breakfast-museums/) (`en`) — Pair breakfast in Taksim with a cultural stop: compare Salt Beyoğlu, Pera Museum and Istanbul Modern, with official addresses and practical visit planning.
 - [Taksim’de Kalabalık Grup Kahvaltısı · Pusula Lounge](https://www.pusulalounge.com/blog/taksimde-kalabalik-grup-kahvaltisi/) (`tr`) — Beş kişi veya daha kalabalık bir grupla Taksim’de kahvaltı planlayın. Pusula Lounge’da porsiyonları karşılaştırın ve WhatsApp’tan masa isteyin.
 - [Taksim’de Menemen mi, Gözleme mi? · Pusula Lounge](https://www.pusulalounge.com/blog/taksimde-menemen-gozleme/) (`tr`) — Pusula Lounge’da sade menemen, peynirli ve patatesli gözleme gibi sıcak kahvaltılıkları içeriklerine göre karşılaştırın.
@@ -237,3 +273,4 @@ Tarih, saat ve kişi sayısını belirterek +905078162994 numarasından ekibe ul
 - [Menemen or Gözleme in Taksim? · Pusula Lounge](https://www.pusulalounge.com/en/blog/menemen-and-gozleme-taksim/) (`en`) — Compare plain menemen, cheese and potato gözleme, and other hot breakfast dishes on the Pusula Lounge menu in Taksim.
 - [Early Breakfast Before Hotel Checkout in Taksim · Pusula Lounge](https://www.pusulalounge.com/en/blog/early-breakfast-before-checkout-taksim/) (`en`) — Plan breakfast before hotel checkout in Taksim. See Pusula Lounge’s breakfast hours from 08:00, menu options and walking directions.
 - [فطور فان التركي في تقسيم · لشخصين 1,500 TL | Pusula](https://www.pusulalounge.com/ar/breakfast/) (`ar`) — فطور فان للمشاركة مع شاي بلا حدود في تقسيم: لشخصين 1,500 TL، لـ 3 أشخاص 2,250 TL، لـ 4 أشخاص 3,000 TL. قرب الاستقلال يومياً 08:00–17:00.
+- [Ванский завтрак на Таксиме · 1,500 TL на двоих | Pusula](https://www.pusulalounge.com/ru/breakfast/) (`ru`) — Завтрак с чаем без ограничений на двоих за 1,500 TL, на троих за 2,250 TL, на четверых за 3,000 TL. Рядом с Истикляль, ежедневно 08:00–17:00.

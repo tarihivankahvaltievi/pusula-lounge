@@ -37,10 +37,9 @@ for lang,c in COPY.items():
         routes_html+='<div><dt>'+e(title)+'</dt><dd>'+e(description)+'</dd></div>'
     routes_html+='</dl>'
     body+='<div class="visit-card"><h3>Pusula Lounge</h3><address data-visit-address lang="tr" dir="ltr">'+e(ADDRESS)+'</address>'
-    body+='<div class="visit-tool-actions">'+link(WALKING_DIRECTIONS,c['directions'],'visit-button')+link('tel:+905078162994',c['call'])
+    body+='<div class="visit-tool-actions">'+link(WALKING_DIRECTIONS,c['directions'],'visit-button')+link(TAKSIM_SQUARE_DIRECTIONS,c['squareDirections'])+link('tel:+905078162994',c['call'])
     body+=f'<button type="button" data-copy-address hidden>{e(c["copy"])}</button><button type="button" data-print-visit hidden>{e(c["print"])}</button></div><p role="status" aria-live="polite"></p>'
     body+='<p><bdi dir="ltr">+90 507 816 29 94</bdi></p><p>'+e(c['hours'])+'</p></div><p>'+e(c['note'])+'</p>'
-    body+='<p>'+e(c['squareIntro'])+' '+link(TAKSIM_SQUARE_DIRECTIONS,c['squareDirections'])+'</p>'
     body+='<p>'+e(c['intro'])+'</p>'+routes_html
     body+='<div class="transport-sources"><h3>'+e(c['sources'])+'</h3><ul>'
     for line in ['M2','T1','F1']:
@@ -53,7 +52,15 @@ for lang,c in COPY.items():
             body=body.replace(sequence,'<bdi dir="ltr">'+sequence+'</bdi>')
     intro=re.search(r'<div class="visit-intro">.*?</div>',text,re.S)
     assert intro, lang+' location introduction missing'
-    text=text[:intro.end()]+body+text[intro.end():]
+    heading = {'tr': 'Taksim Meydanı’ndan Pusula Lounge’a yol tarifi',
+               'en': 'Directions from Taksim Square to Pusula Lounge',
+               'ru': 'Как пройти от площади Таксим до Pusula Lounge',
+               'ar': 'كيف تصل إلى Pusula Lounge من ميدان تقسيم؟'}[lang]
+    summary = re.sub(r'<h1>.*?</h1>.*?<p class="lead">.*?</p>',
+                     f'<h1>{e(heading)}</h1><p class="lead">{e(c["squareIntro"])}</p>',
+                     intro.group(), count=1, flags=re.S)
+    assert heading in summary, lang
+    text=text[:intro.start()]+summary+body+text[intro.end():]
     for path,is_script in [('/visit-tools.css',False),('/visit-tools.js',True)]:
         pattern=r'<(?:link|script)\b[^>]*(?:href|src)="'+re.escape(path)+r'(?:\?[^\"]*)?"[^>]*>(?:</script>)?'
         text=re.sub(pattern,'',text)

@@ -26,7 +26,7 @@ GROUPS = [
     {'tr': '/menu/', 'en': '/en/menu/', 'ru': '/ru/menu/', 'ar': '/ar/menu/'},
     {'tr': '/konum/', 'en': '/en/location/', 'ru': '/ru/location/', 'ar': '/ar/location/'}
 ]
-BREAKFAST_GROUP = {'tr': '/kahvalti/', 'en': '/en/breakfast/', 'ar': '/ar/breakfast/'}
+BREAKFAST_GROUP = {'tr': '/kahvalti/', 'en': '/en/breakfast/', 'ru': '/ru/breakfast/', 'ar': '/ar/breakfast/'}
 LABELS = {'tr': 'Türkçe', 'en': 'English', 'ru': 'Русский', 'ar': 'العربية'}
 S = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 X = 'http://www.w3.org/1999/xhtml'
@@ -100,7 +100,7 @@ for lang,path in [('tr','/site-haritasi/'),('en','/en/site-map/')]:
     text = re.sub(r'<!-- INTERNATIONAL-MAP:START -->.*?<!-- INTERNATIONAL-MAP:END -->','',file.read_text(),flags=re.S)
     links = '<!-- INTERNATIONAL-MAP:START --><section class="visit-section"><h2>' + ('Breakfast reading and other languages' if lang == 'en' else 'Kahvaltı yazıları ve diğer diller') + '</h2><ul>'
     for code in ['ru','ar']:
-        extra = [(f'/{code}/breakfast/', COPY[code]['breakfastHeading'])] if code == 'ar' else []
+        extra = [(f'/{code}/breakfast/', COPY[code]['breakfastHeading'])]
         for route, label in [(f'/{code}/', COPY[code]['heading']), *extra, (f'/{code}/menu/', COPY[code]['menu']), (f'/{code}/location/', COPY[code]['location'])]:
             links += f'<li><a href="{route}" lang="{code}" dir="auto">{e(label)}</a></li>'
     for en in [False,True]:
@@ -114,7 +114,7 @@ for lang, c in COPY.items():
     home, menu, location = f'/{lang}/', f'/{lang}/menu/', f'/{lang}/location/'
     breakfast = f'/{lang}/breakfast/'
     reservation = f'/{lang}/reservation/'
-    nav_links = [(home, 'home'), (breakfast, 'breakfast'), (menu, 'menu'), (location, 'location'), (reservation, 'reservation')] if lang == 'ar' else [(home, 'home'), (menu, 'menu'), (location, 'location'), (reservation, 'reservation')]
+    nav_links = [(home, 'home'), (breakfast, 'breakfast'), (menu, 'menu'), (location, 'location'), (reservation, 'reservation')]
     header = f'<header class="visit-header">{a(home, "Pusula Lounge", "visit-brand")}<nav aria-label="{e(c["navigation"])}">' + ''.join(a(p, c[k]) for p, k in nav_links) + '</nav></header>'
     footer = f'<footer class="visit-footer"><p><strong>Pusula Lounge</strong><br>Beyoğlu · İstanbul</p><address class="address-latin" lang="tr">{e(ADDRESS)}</address><p>{a("tel:+905078162994", c["call"])} <bdi dir="ltr">+90 507 816 29 94</bdi></p><p>{e(c["hours"])}</p><p>{a(MAP, c["map"])}</p><p class="business-source">{e(c["sourceNote"])}</p></footer>'
     actions = '<div class="visit-actions">' + a(reservation, c['reservation'], 'visit-button') + a(menu, c['menu']) + a(location, c['location']) + '</div>'
@@ -128,7 +128,7 @@ for lang, c in COPY.items():
              f'alt="{e(c["photoAlt"])}" width="1200" height="800" decoding="async"></picture>'
              f'<figcaption>{e(c["photoCaption"])}</figcaption></figure>')
 
-    kinds = ['home', 'menu', 'location', 'breakfast'] if lang == 'ar' else ['home', 'menu', 'location']
+    kinds = ['home', 'menu', 'location', 'breakfast']
     for kind in kinds:
         route = {'home': home, 'menu': menu, 'location': location, 'breakfast': breakfast}[kind]
         url = ORIGIN + route
@@ -191,9 +191,10 @@ for lang, c in COPY.items():
                 (int(row.small.get_text().split()[0]), int(re.sub(r'\D', '', row.b.get_text())))
                 for row in turkish_menu.select('#serpme-van-kahvaltisi .portion-prices > span')
             ]
+            pair = 'لشخصين' if lang == 'ar' else 'на двоих'
             portion_items = ''
             for people_n, total_price in shared_portions:
-                people_label = 'لشخصين' if people_n == 2 else c['people'].format(n=people_n)
+                people_label = pair if people_n == 2 else c['people'].format(n=people_n)
                 portion_items += f'<li><strong>{e(people_label)}</strong><bdi dir="ltr">{total_price:,} TL</bdi></li>'
             body += (
                 f'<section class="visit-section" aria-labelledby="breakfast-prices">'
@@ -214,7 +215,7 @@ for lang, c in COPY.items():
                 f'<h2>{e(c["breakfastSpreadHeading"])}</h2>'
                 f'<p>{e(c["items"]["serpme-van-kahvaltisi"][1])}</p>'
                 f'<h3>{e(c["breakfastPortionsHeading"])}</h3>'
-                f'<ul><li>لشخصين</li><li>{e(c["people"].format(n=3))}</li><li>{e(c["people"].format(n=4))}</li></ul>'
+                f'<ul><li>{pair}</li><li>{e(c["people"].format(n=3))}</li><li>{e(c["people"].format(n=4))}</li></ul>'
                 f'{a(menu + "#kahvalti", c["breakfastMenuLink"], "visit-button")}'
                 f'</div>{photo}</section>'
             )
@@ -225,9 +226,9 @@ for lang, c in COPY.items():
                 tr_desc = tr_item.select_one('.item-detail').get_text(' ', strip=True)
                 has_tea = bool(re.search(r'\bçay\b', tr_desc, re.I))
                 tea_text = c['breakfastTeaYes'] if has_tea else c['breakfastTeaNo']
-                ar_name = c['items'][slug][0]
+                dish_name = c['items'][slug][0]
                 solo_rows += (
-                    f'<tr><th scope="row"><a data-menu-choice href="{menu}#{slug}">{e(ar_name)}</a></th>'
+                    f'<tr><th scope="row"><a data-menu-choice href="{menu}#{slug}">{e(dish_name)}</a></th>'
                     f'<td><bdi dir="ltr">{price_num:,} TL</bdi></td><td>{e(tea_text)}</td></tr>'
                 )
             hdrs = ''.join(f'<th scope="col">{e(h)}</th>' for h in c['breakfastTableHeaders'])
@@ -280,7 +281,7 @@ for group in GROUPS:
         text = re.sub(r'<link\b[^>]*hreflang="[^"]+"[^>]*>', '', file.read_text())
         file.write_text(text.replace('</head>',tags+'</head>'))
 
-# Reciprocal hreflang for the dedicated Van breakfast landing pages (TR, EN, AR).
+# Reciprocal hreflang for the dedicated Van breakfast landing pages (TR, EN, RU, AR).
 breakfast_tags = ''.join(
     f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN+path}">' for lang, path in BREAKFAST_GROUP.items()
 ) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN+BREAKFAST_GROUP["tr"]}">'
@@ -301,7 +302,7 @@ for file in ROOT.rglob('index.html'):
     lang = s.html.get('lang','tr')
     canonical = s.select_one('link[rel=canonical]')
     path = urlsplit(canonical['href']).path
-    group = next((g for g in GROUPS if path in g.values()), GROUPS[0])
+    group = next((g for g in [*GROUPS, BREAKFAST_GROUP] if path in g.values()), GROUPS[0])
     nav = '<!-- LANGUAGES:START --><nav class="site-languages" aria-label="' + e(COPY.get(lang,{}).get('languages', 'Diller' if lang == 'tr' else 'Languages')) + '">'
     for code,label in LABELS.items():
         nav += f'<a href="{group[code]}" lang="{code}" hreflang="{code}" dir="auto"' + (' aria-current="page"' if group[code] == path else '') + f'>{label}</a>'
@@ -401,4 +402,4 @@ for group in config['headers']:
         if header['key'] == 'Content-Security-Policy':
             header['value'] = re.sub(r'script-src [^;]+;', 'script-src '+' '.join("'"+h+"'" for h in sorted(hashes))+';', header['value'])
 (ROOT/'vercel.json').write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n')
-print('Built six RU/AR pages; synchronized four-language menus, prices, hreflang, discovery and sitemap.')
+print('Built eight RU/AR pages; synchronized four-language menus, prices, hreflang, discovery and sitemap.')

@@ -13,6 +13,8 @@ const out = process.argv[2] || '/tmp/pusula-menu-budget';
       for (const width of [320,390,768,1440]) {
         const context=await browser.newContext({javaScriptEnabled, viewport:{width,height:900}});
         const page=await context.newPage();
+        await page.route('https://www.googletagmanager.com/gtag/js*', route =>
+          route.fulfill({contentType: 'application/javascript', body: '/* isolate test traffic */'}));
         const errors=[];
         page.on('pageerror',e=>errors.push(e.message));
         page.on('console',e=>{if(e.type()==='error') errors.push(e.text());});

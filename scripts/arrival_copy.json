@@ -1,7 +1,7 @@
 {
   "tr": {
     "squareDirections": "Taksim Meydanı’ndan yürüyüş yol tarifi",
-    "squareIntro": "Zaten Taksim Meydanı’ndaysanız, başlangıcı meydan olarak seçilmiş rotayı açın.",
+    "squareIntro": "Taksim Meydanı’ndan İstiklal Caddesi’ne girin. Küçük Parmak Kapı Sokak’a dönün ve Sinek Çıkmazı’nda 3 numarayı bulun.",
     "heading": "Pusula’ya ulaşım planınız",
     "intro": "Önce Taksim’e ulaşımı, ardından Sinek Çıkmazı No:3’teki son yürüyüş bölümünü planlayın. Aşağıdaki seçenekler resmî hat bağlantılarını özetler; ziyaret gününüzde sefer duyurularını kontrol edin.",
     "routes": [
@@ -17,7 +17,7 @@
   },
   "en": {
     "squareDirections": "Walk from Taksim Square",
-    "squareIntro": "Already in Taksim Square? Open the walking route with the square set as your starting point.",
+    "squareIntro": "From Taksim Square, follow İstiklal Avenue and turn onto Küçük Parmak Kapı Sokak. Look for No. 3 on Sinek Çıkmazı.",
     "heading": "Plan your journey to Pusula",
     "intro": "Plan your connection to Taksim first, then the final walk to Sinek Çıkmazı No:3. These options summarize the official line connections; check service notices on the day you travel.",
     "routes": [
@@ -33,7 +33,7 @@
   },
   "ru": {
     "squareDirections": "Пешком от площади Таксим",
-    "squareIntro": "Если вы уже на площади Таксим, откройте пеший маршрут от площади до ресторана.",
+    "squareIntro": "От площади Таксим идите по улице Истикляль и сверните на Küçük Parmak Kapı Sokak. Вход в кафе находится в переулке Sinek Çıkmazı, дом 3.",
     "heading": "Как доехать до Pusula",
     "intro": "Сначала спланируйте поездку до Таксима, затем пеший участок до Sinek Çıkmazı No:3. Ниже — пересадки по официальным схемам линий. В день поездки проверьте сообщения об изменениях движения.",
     "routes": [
@@ -49,7 +49,7 @@
   },
   "ar": {
     "squareDirections": "مسار المشي من ميدان تقسيم",
-    "squareIntro": "إذا كنت في ميدان تقسيم، افتح مسار المشي من الميدان إلى المطعم.",
+    "squareIntro": "من ميدان تقسيم اسلك شارع الاستقلال ثم انعطف إلى شارع Küçük Parmak Kapı Sokak. ستجد المدخل في زقاق Sinek Çıkmazı عند الرقم 3.",
     "heading": "خطط للوصول إلى Pusula",
     "intro": "خطط أولاً للوصول إلى تقسيم، ثم للمشي إلى Sinek Çıkmazı No:3. تلخص الخيارات التالية الربط بين الخطوط وفق المعلومات الرسمية. تحقق من تنبيهات الخدمة يوم الزيارة.",
     "routes": [

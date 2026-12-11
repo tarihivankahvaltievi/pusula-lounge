@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/ru/breakfast/index.html",
+      "destination": "/ru/breakfast/",
+      "permanent": true
+    },
+    {
       "source": "/ar/breakfast/index.html",
       "destination": "/ar/breakfast/",
       "permanent": true
