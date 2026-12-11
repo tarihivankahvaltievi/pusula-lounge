@@ -113,7 +113,9 @@ Research, external listing discrepancy, query mapping and measurement plan:
 After deployment, run `python3 scripts/check_live_indexability.py` to check every
 URL in the live sitemap for successful HTML responses, redirects, canonical URLs,
 and restrictive robots directives. The check also verifies the live robots.txt and
-sitemap responses, plus same-origin page assets and sitemap images. This tests public
+sitemap responses, plus same-origin page assets and sitemap images. It compares
+the published URLs, lastmod dates and both llms files with the current checkout.
+Run from the intended production revision. This tests public
 responses, not whether Google has actually indexed a page; use Search Console for
 that distinction.
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that published sitemap URLs are directly indexable and self-canonical."""
 import concurrent.futures
+from pathlib import Path
 import sys
 import urllib.error
 import urllib.parse
@@ -144,6 +145,23 @@ def main():
         for entry in root.findall('s:url', NS)
     }
     errors = []
+    # A healthy previous deployment can pass every remote-only check.
+    release = Path(__file__).resolve().parents[1]
+    local = ET.parse(release / 'sitemap.xml')
+    expected = {entry.findtext('s:loc', namespaces=NS): entry.findtext('s:lastmod', namespaces=NS)
+                for entry in local.findall('s:url', NS)}
+    published = {entry.findtext('s:loc', namespaces=NS): entry.findtext('s:lastmod', namespaces=NS)
+                 for entry in root.findall('s:url', NS)}
+    if published != expected:
+        missing = sorted(expected.keys() - published.keys())
+        extra = sorted(published.keys() - expected.keys())
+        stale = sum(published[url] != expected[url] for url in expected.keys() & published.keys())
+        errors.append((sitemap, [f'release mismatch: missing={missing}, extra={extra}, lastmod differences={stale}']))
+    for filename in ('llms.txt', 'llms-full.txt'):
+        url = ORIGIN + '/' + filename
+        destination, headers, data = fetch(url)
+        if destination != url or data != (release / filename).read_bytes():
+            errors.append((url, ['does not match local release']))
     for url, links in alternates.items():
         languages = dict(links)
         if links and (len(languages) != len(links) or url not in languages.values()
