@@ -4,10 +4,12 @@
   // Conversion labels: populate phoneConversion / directionsConversion when created in Google Ads.
   const conversionConfig = {
     whatsappConversion: tagId + '/cT-jCN-70rcdELaZ_ORE',
+    preparedConversion: tagId + '/D4btCJed_sodELaZ_ORE',
     phoneConversion: '',
     directionsConversion: '',
   };
   const eventToConversion = {
+    reservation_form_prepared: conversionConfig.preparedConversion,
     reservation_whatsapp_open: conversionConfig.whatsappConversion,
     phone_click: conversionConfig.phoneConversion,
     directions_click: conversionConfig.directionsConversion,
@@ -20,12 +22,12 @@
   const dedupePrefix = 'pusula-ads-conv:';
   const dedupeWindowMs = 60000;
   const copy = {
-    tr: ['Reklam ölçümü', 'Google Ads, reklamların ardından WhatsApp’ın kaç kez açıldığını ölçebilir.', 'İzin ver', 'Reddet'],
-    en: ['Ad measurement', 'Google Ads can measure how often people open WhatsApp after clicking an ad.', 'Allow', 'Decline'],
-    ru: ['Измерение рекламы', 'Google Ads может измерять, как часто после клика по рекламе открывают WhatsApp.', 'Разрешить', 'Отклонить'],
-    ar: ['قياس الإعلانات', 'يمكن لخدمة إعلانات Google قياس مرات فتح واتساب بعد النقر على الإعلان.', 'سماح', 'رفض'],
-    ko: ['광고 측정', 'Google Ads는 광고 클릭 후 WhatsApp이 열린 횟수를 측정할 수 있습니다.', '허용', '거부'],
-    zh: ['广告衡量', 'Google Ads 可衡量点击广告后打开 WhatsApp 的次数。', '允许', '拒绝'],
+    tr: ['Reklam ölçümü', 'Google Ads, formun tamamlanmasını ve WhatsApp’a yönlendirmeyi ölçebilir. Bunlar rezervasyon teyidi değildir.', 'İzin ver', 'Reddet'],
+    en: ['Ad measurement', 'Google Ads can measure completed forms and WhatsApp redirects. Neither confirms a booking.', 'Allow', 'Decline'],
+    ru: ['Измерение рекламы', 'Google Ads может учитывать заполнение формы и переход в WhatsApp. Это не подтверждение брони.', 'Разрешить', 'Отклонить'],
+    ar: ['قياس الإعلانات', 'يمكن لإعلانات Google قياس إكمال النموذج والانتقال إلى واتساب. هذا لا يعني تأكيد الحجز.', 'سماح', 'رفض'],
+    ko: ['광고 측정', 'Google Ads는 양식 작성 완료 및 WhatsApp 이동을 측정할 수 있습니다. 예약 확정은 아닙니다.', '허용', '거부'],
+    zh: ['广告衡量', 'Google Ads 可衡量表单填写完成和跳转至 WhatsApp 的次数。这不代表预订已确认。', '允许', '拒绝'],
   };
   const [label, description, allow, decline] = copy[document.documentElement.lang] || copy.en;
   const recentConversions = new Map();
