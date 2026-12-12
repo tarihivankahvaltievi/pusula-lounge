@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/breakfast/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/breakfast/" />
@@ -156,7 +156,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/site-map/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/site-haritasi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/site-map/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/site-haritasi/" />
@@ -384,7 +384,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/" />
@@ -715,7 +715,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ar/breakfast/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/breakfast/" />
@@ -727,7 +727,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ru/breakfast/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/breakfast/" />
@@ -736,5 +736,77 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/en/blog/solo-breakfast-taksim/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/solo-breakfast-taksim/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/en/blog/sultanahmet-karakoy-taksim-breakfast/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/sultanahmet-karakoy-taksim-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/en/blog/ordering-turkish-breakfast-phrases/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/ordering-turkish-breakfast-phrases/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ar/blog/solo-breakfast-taksim/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/solo-breakfast-taksim/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ar/blog/sultanahmet-karakoy-taksim-breakfast/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/sultanahmet-karakoy-taksim-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ar/blog/ordering-turkish-breakfast-phrases/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/ordering-turkish-breakfast-phrases/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ru/blog/solo-breakfast-taksim/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/solo-breakfast-taksim/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/solo-breakfast-taksim/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ru/blog/sultanahmet-karakoy-taksim-breakfast/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/sultanahmet-karakoy-taksim-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/sultanahmet-karakoy-taksim-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ru/blog/ordering-turkish-breakfast-phrases/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/blog/ordering-turkish-breakfast-phrases/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/ordering-turkish-breakfast-phrases/" />
   </url>
 </urlset>

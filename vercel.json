@@ -3,6 +3,51 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/ru/blog/ordering-turkish-breakfast-phrases/index.html",
+      "destination": "/ru/blog/ordering-turkish-breakfast-phrases/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/sultanahmet-karakoy-taksim-breakfast/index.html",
+      "destination": "/ru/blog/sultanahmet-karakoy-taksim-breakfast/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/solo-breakfast-taksim/index.html",
+      "destination": "/ru/blog/solo-breakfast-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/ordering-turkish-breakfast-phrases/index.html",
+      "destination": "/ar/blog/ordering-turkish-breakfast-phrases/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/sultanahmet-karakoy-taksim-breakfast/index.html",
+      "destination": "/ar/blog/sultanahmet-karakoy-taksim-breakfast/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/solo-breakfast-taksim/index.html",
+      "destination": "/ar/blog/solo-breakfast-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/ordering-turkish-breakfast-phrases/index.html",
+      "destination": "/en/blog/ordering-turkish-breakfast-phrases/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/sultanahmet-karakoy-taksim-breakfast/index.html",
+      "destination": "/en/blog/sultanahmet-karakoy-taksim-breakfast/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/solo-breakfast-taksim/index.html",
+      "destination": "/en/blog/solo-breakfast-taksim/",
+      "permanent": true
+    },
+    {
       "source": "/ru/breakfast/index.html",
       "destination": "/ru/breakfast/",
       "permanent": true
