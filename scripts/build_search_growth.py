@@ -78,8 +78,8 @@ def visit_answers(en):
 metadata = {
  'menu/index.html': ('Taksim Kahvaltı Menüsü ve Fiyatları | Pusula Lounge', 'Pusula Lounge Taksim kahvaltı menüsü: 2, 3 ve 4 kişilik serpme Van kahvaltısı, kahvaltı tabağı, pişi, menemen ve gözleme fiyatlarını karşılaştırın.'),
  'en/menu/index.html': ('Taksim Breakfast Menu & Prices in TRY | Pusula Lounge', 'Read Pusula Lounge’s English breakfast menu in Taksim: shared Van breakfast for 2, 3 or 4, individual plates, menemen and gözleme. Prices in Turkish lira.'),
- 'kahvalti/index.html': ('Taksim Serpme Van Kahvaltısı ve Fiyatları | Pusula Lounge', 'Taksim’de serpme Van kahvaltısı: 2, 3 ve 4 kişilik porsiyon fiyatları, sınırsız çay ve tek tabak seçenekleri. Kahvaltı 08:00–17:00; WhatsApp ile masa talebi.'),
- 'en/breakfast/index.html': ('Van Breakfast in Taksim: Portions & Prices | Pusula Lounge', 'Compare shared Van breakfast for 2, 3 or 4 in Taksim, Istanbul. Menu prices, unlimited tea and individual plates. Breakfast 08:00–17:00; request a table.'),
+ 'kahvalti/index.html': ('Taksim Kahvaltı Mekanları · Serpme 1.500 TL | Pusula', 'Taksim kahvaltı mekanları arasında serpme Van kahvaltısı: 2 kişi 1.500 TL, 3 kişi 2.250 TL, 4 kişi 3.000 TL, sınırsız çay. İstiklal yakınında 08:00–17:00.'),
+ 'en/breakfast/index.html': ('Turkish Breakfast in Taksim · 1,500 TL for Two | Pusula', 'Turkish breakfast near Taksim Square & İstiklal: shared Van breakfast 1,500 TL for 2, 2,250 TL for 3, 3,000 TL for 4, unlimited tea. Daily 08:00–17:00.'),
  'konum/index.html': ('Taksim’den Pusula Lounge’a Yol Tarifi ve Adres', 'Pusula Lounge adresi: Sinek Çıkmazı No:3, Beyoğlu. Taksim Meydanı’ndan yürüyüş rotası, metro ve fünikülerle ulaşım, telefon ve kahvaltı saatleri.'),
  'en/location/index.html': ('Walk from Taksim Square to Pusula Lounge | Directions', 'Follow walking directions from Taksim Square to Pusula Lounge, Sinek Çıkmazı No:3, Beyoğlu. Find the entrance, transit connections and breakfast hours.'),
 }
@@ -90,8 +90,16 @@ for rel, (title, description) in metadata.items():
     if rel in ['kahvalti/index.html','en/breakfast/index.html']:
         prefix = '/en/' if en else '/'
         reserve = '/en/reservation/?visit=breakfast' if en else '/rezervasyon/?visit=breakfast'
-        heading = 'Van breakfast in Taksim, Beyoğlu' if en else 'Taksim’de serpme Van kahvaltısı'
+        eyebrow = 'Turkish Breakfast Near Taksim Square & İstiklal' if en else 'Taksim & Beyoğlu Kahvaltı Mekanları · İstiklal Yakınında'
+        heading = 'Turkish breakfast in Taksim, Beyoğlu' if en else 'Taksim kahvaltı mekanları: serpme Van kahvaltısı'
+        lead = (
+            'Looking for a Turkish breakfast restaurant near Taksim Square or İstiklal Street? Visit Pusula Lounge in Beyoğlu for our shared Van breakfast spread with unlimited tea, individual breakfast plates and hot menemen — served daily 08:00–17:00.'
+            if en else
+            'Taksim Meydanı ve İstiklal Caddesi yakınında kahvaltı mekanı arıyorsanız Pusula Lounge’da her gün 08:00–17:00 arası sınırsız çaylı serpme Van kahvaltısı, tek tabak kahvaltı ve menemen seçeneklerini inceleyin.'
+        )
+        text = re.sub(r'<p class="eyebrow">.*?</p>', '<p class="eyebrow">'+eyebrow+'</p>', text, count=1, flags=re.S)
         text = re.sub(r'<h1>.*?</h1>', '<h1>'+heading+'</h1>', text, count=1, flags=re.S)
+        text = re.sub(r'<p class="lead">.*?</p>', '<p class="lead">'+lead+'</p>', text, count=1, flags=re.S)
         # Put the booking path and price comparison within reach immediately.
         text = re.sub(r'<!-- BREAKFAST-INTRO-ACTIONS:START -->.*?<!-- BREAKFAST-INTRO-ACTIONS:END -->', '', text, flags=re.S)
         actions = ('<!-- BREAKFAST-INTRO-ACTIONS:START --><div class="visit-actions">'

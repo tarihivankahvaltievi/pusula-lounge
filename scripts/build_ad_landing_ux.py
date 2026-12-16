@@ -125,11 +125,21 @@ body.has-ad-hero:lang(ar) .visit-intro h1 {
 body.has-ad-hero:lang(ar) .ad-trust-pills li {
   font-size: 16px;
 }
+.ad-hero-address {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted, #46534a);
+  font-weight: 500;
+}
+body.has-ad-hero:lang(ar) .ad-hero-address {
+  font-size: 16px;
+}
 .ad-hero-ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 14px 0 14px;
+  margin: 12px 0 14px;
 }
 .ad-cta-whatsapp,
 .ad-cta-directions {
@@ -162,13 +172,13 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
   text-decoration: none;
 }
 .ad-cta-directions {
-  background: var(--cream);
-  color: var(--green);
+  background: var(--sun);
+  color: var(--ink);
   border: 2px solid var(--green);
-  flex: 1 1 175px;
+  flex: 1 1 185px;
 }
 .ad-cta-directions:hover {
-  background: var(--sun);
+  background: #f0ca59;
   color: var(--ink);
   text-decoration: none;
 }
@@ -190,7 +200,7 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
   }
   body.has-ad-hero .visit-intro > .ad-hero-media {
     grid-column: 2;
-    grid-row: 1 / span 6;
+    grid-row: 1 / span 7;
     margin: 0;
     align-self: center;
   }
@@ -249,12 +259,12 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
     margin: 2px 0 10px;
   }
   body.has-ad-hero .visit-intro .ad-hero-media img {
-    aspect-ratio: 16 / 10;
-    max-height: 220px;
+    aspect-ratio: 16 / 9;
+    max-height: 176px;
   }
   body.has-ad-hero .visit-intro .ad-trust-pills {
     order: 4;
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     gap: 6px;
   }
   body.has-ad-hero .visit-intro .ad-trust-pills li {
@@ -264,13 +274,21 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
   body.has-ad-hero:lang(ar) .visit-intro .ad-trust-pills li {
     font-size: 15px;
   }
-  body.has-ad-hero .visit-intro .ad-hero-ctas {
+  body.has-ad-hero .visit-intro .ad-hero-address {
     order: 5;
-    margin: 2px 0 10px;
+    margin: 0 0 10px;
+    font-size: 13.5px;
+  }
+  body.has-ad-hero:lang(ar) .visit-intro .ad-hero-address {
+    font-size: 15.5px;
+  }
+  body.has-ad-hero .visit-intro .ad-hero-ctas {
+    order: 6;
+    margin: 0 0 10px;
     gap: 8px;
   }
   body.has-ad-hero .visit-intro .lead {
-    order: 6;
+    order: 7;
     font-size: 17px;
     line-height: 1.45;
     margin: 0 0 10px;
@@ -279,7 +297,7 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
     font-size: 19px;
   }
   body.has-ad-hero .visit-intro .visit-actions {
-    order: 7;
+    order: 8;
     margin-block: 4px 0;
     gap: 8px 16px;
   }
@@ -433,6 +451,7 @@ def lang_config(p2):
                 ('', '08:00–17:00'),
                 ('', 'İstiklal yakınında'),
             ],
+            'addressNote': 'Sinek Çıkmazı No:3, Küçük Parmakkapı Sk. · Taksim Meydanı & İstiklal’e yürüyüş mesafesinde',
             'waMessage': "Merhaba, Pusula Lounge'da kahvaltı için masa bilgisi almak istiyorum.",
             'waHeroLabel': 'WhatsApp ile Masa İste',
             'dirHeroLabel': 'Yürüyüş Yol Tarifi',
@@ -448,6 +467,7 @@ def lang_config(p2):
                 ('', '08:00–17:00'),
                 ('', 'Near İstiklal'),
             ],
+            'addressNote': 'Sinek Çıkmazı No:3, Küçük Parmakkapı St. · Walking distance from Taksim Square & İstiklal St.',
             'waMessage': 'Hi, I would like a table for Turkish breakfast at Pusula Lounge in Taksim.',
             'waHeroLabel': 'Book Table on WhatsApp',
             'dirHeroLabel': 'Walking Directions',
@@ -463,6 +483,7 @@ def lang_config(p2):
                 ('', '<bdi dir="ltr">08:00–17:00</bdi>'),
                 ('', 'قرب شارع الاستقلال'),
             ],
+            'addressNote': 'Sinek Çıkmazı No:3، بيوغلو · خطوات من ميدان تقسيم وشارع الاستقلال',
             'waMessage': 'مرحباً، أود الاستفسار عن طاولة للفطور التركي في بوصله لاونج تقسيم.',
             'waHeroLabel': 'احجز طاولة عبر واتساب',
             'dirHeroLabel': 'اتجاهات المشي',
@@ -479,6 +500,7 @@ def lang_config(p2):
                 ('', '08:00–17:00'),
                 ('', 'Рядом с Истикляль'),
             ],
+            'addressNote': 'Sinek Çıkmazı No:3, Бейоглу · Пешком от площади Таксим и улицы Истикляль',
             'waMessage': 'Здравствуйте, хочу уточнить наличие столика на турецкий завтрак в Pusula Lounge Таксим.',
             'waHeroLabel': 'Забронировать в WhatsApp',
             'dirHeroLabel': 'Пеший маршрут',
@@ -502,9 +524,10 @@ def render_hero_fragment(cfg):
         '<!-- AD-HERO:START -->'
         + build_hero_picture(cfg['photoAlt'])
         + f'<ul class="ad-trust-pills">{pills_html}</ul>'
+        + f'<p class="ad-hero-address">{escape(cfg["addressNote"])}</p>'
         + '<p class="ad-hero-ctas">'
-        + f'<a class="ad-cta-whatsapp" href="{wa_href}">{WHATSAPP_SVG}<span>{escape(cfg["waHeroLabel"])}</span></a>'
         + f'<a class="ad-cta-directions" href="{dir_href}">{PIN_SVG}<span>{escape(cfg["dirHeroLabel"])}</span></a>'
+        + f'<a class="ad-cta-whatsapp" href="{wa_href}">{WHATSAPP_SVG}<span>{escape(cfg["waHeroLabel"])}</span></a>'
         + '</p>'
         + '<!-- AD-HERO:END -->'
     )

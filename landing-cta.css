@@ -66,11 +66,21 @@ body.has-ad-hero:lang(ar) .visit-intro h1 {
 body.has-ad-hero:lang(ar) .ad-trust-pills li {
   font-size: 16px;
 }
+.ad-hero-address {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted, #46534a);
+  font-weight: 500;
+}
+body.has-ad-hero:lang(ar) .ad-hero-address {
+  font-size: 16px;
+}
 .ad-hero-ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 14px 0 14px;
+  margin: 12px 0 14px;
 }
 .ad-cta-whatsapp,
 .ad-cta-directions {
@@ -103,13 +113,13 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
   text-decoration: none;
 }
 .ad-cta-directions {
-  background: var(--cream);
-  color: var(--green);
+  background: var(--sun);
+  color: var(--ink);
   border: 2px solid var(--green);
-  flex: 1 1 175px;
+  flex: 1 1 185px;
 }
 .ad-cta-directions:hover {
-  background: var(--sun);
+  background: #f0ca59;
   color: var(--ink);
   text-decoration: none;
 }
@@ -131,7 +141,7 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
   }
   body.has-ad-hero .visit-intro > .ad-hero-media {
     grid-column: 2;
-    grid-row: 1 / span 6;
+    grid-row: 1 / span 7;
     margin: 0;
     align-self: center;
   }
@@ -190,12 +200,12 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
     margin: 2px 0 10px;
   }
   body.has-ad-hero .visit-intro .ad-hero-media img {
-    aspect-ratio: 16 / 10;
-    max-height: 220px;
+    aspect-ratio: 16 / 9;
+    max-height: 176px;
   }
   body.has-ad-hero .visit-intro .ad-trust-pills {
     order: 4;
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     gap: 6px;
   }
   body.has-ad-hero .visit-intro .ad-trust-pills li {
@@ -205,13 +215,21 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
   body.has-ad-hero:lang(ar) .visit-intro .ad-trust-pills li {
     font-size: 15px;
   }
-  body.has-ad-hero .visit-intro .ad-hero-ctas {
+  body.has-ad-hero .visit-intro .ad-hero-address {
     order: 5;
-    margin: 2px 0 10px;
+    margin: 0 0 10px;
+    font-size: 13.5px;
+  }
+  body.has-ad-hero:lang(ar) .visit-intro .ad-hero-address {
+    font-size: 15.5px;
+  }
+  body.has-ad-hero .visit-intro .ad-hero-ctas {
+    order: 6;
+    margin: 0 0 10px;
     gap: 8px;
   }
   body.has-ad-hero .visit-intro .lead {
-    order: 6;
+    order: 7;
     font-size: 17px;
     line-height: 1.45;
     margin: 0 0 10px;
@@ -220,7 +238,7 @@ body.has-ad-hero:lang(ar) .ad-cta-directions {
     font-size: 19px;
   }
   body.has-ad-hero .visit-intro .visit-actions {
-    order: 7;
+    order: 8;
     margin-block: 4px 0;
     gap: 8px 16px;
   }
