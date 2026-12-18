@@ -58,19 +58,28 @@ AREA_SERVED = [
 KNOWS_LANGUAGE = ['tr', 'en', 'ru', 'ar', 'ko', 'zh']
 SERVES_CUISINE = ['Turkish', 'Van breakfast', 'Breakfast', 'Cafe']
 
-# Fix 9 overlong blog <title> tags (66–74 chars -> 51–59 chars) to prevent SERP truncation.
+# Fix overlong blog <title> tags (61–74 chars -> 50–58 chars) to prevent SERP truncation.
 # Keeps visible <h1> and BlogPosting.headline untouched.
 CRISP_BLOG_TITLES = {
     'blog/istiklal-kahvalti-ulasim-gezi/index.html': 'İstiklal’de Kahvaltı ve Gezi Planı · Pusula Lounge',
     'blog/kahvaltidan-sonra-beyoglu-sanat-muze/index.html': 'Kahvaltıdan Sonra Beyoğlu: Salt, Pera · Pusula Lounge',
     'blog/taksimde-kalabalik-grup-kahvaltisi/index.html': 'Taksim’de Kalabalık Grup Kahvaltısı · Pusula Lounge',
     'blog/van-kahvaltisi-nedir-pusula-sofrasi/index.html': 'Van Kahvaltısı Nedir? Pusula Sofrası · Pusula Lounge',
+    'blog/taksimde-erken-kahvalti-otel-cikisi/index.html': 'Otel Çıkışı Öncesi Taksim’de Kahvaltı · Pusula Lounge',
+    'blog/taksimde-kahvalti-plani/index.html': 'Taksim’de Kahvaltı: Ziyaret Planı · Pusula Lounge',
     'en/blog/beyoglu-breakfast-museums/index.html': 'After Breakfast in Beyoğlu: Museums · Pusula Lounge',
-    'en/blog/dinner-waffle-coffee-taksim/index.html': 'Waffles & Coffee near İstiklal, Taksim · Pusula Lounge',
+    'en/blog/early-breakfast-before-checkout-taksim/index.html': 'Early Breakfast Before Checkout Taksim · Pusula',
     'en/blog/istiklal-breakfast-walk-directions/index.html': 'Breakfast & Walk on İstiklal, Taksim · Pusula Lounge',
-    'en/blog/shared-breakfast-portions-prices/index.html': 'Shared Breakfast Prices in Taksim · Pusula Lounge',
     'en/blog/turkish-breakfast-taksim/index.html': 'Turkish Breakfast in Taksim: Visit Guide · Pusula',
 }
+
+SPECULATION_RULES = (
+    '<script type="speculationrules">'
+    '{"prefetch":[{"tag":"pusula-same-origin","where":{"and":[{"href_matches":"/*"},'
+    '{"not":{"href_matches":"/404.html"}},{"not":{"selector_matches":"[rel~=nofollow]"}}]},'
+    '"eagerness":"moderate"}]}'
+    '</script>'
+)
 
 
 def dump(data):
@@ -251,6 +260,40 @@ def landing_faqs(facts):
                 ),
             ],
         ),
+        'ru/location/index.html': (
+            'Вопросы о маршруте и часах работы',
+            [
+                (
+                    'Какой точный адрес у Pusula Lounge на Таксиме?',
+                    f'Точный адрес: {ADDRESS} (индекс {POSTAL_CODE}), в переулке у улицы Küçük Parmak Kapı Sokak рядом с улицей Истикляль.',
+                ),
+                (
+                    'Как дойти от площади Таксим, метро M2 или фуникулёра F1?',
+                    'От выхода на площади Таксим идите по улице Истикляль, сверните на Küçük Parmak Kapı Sokak и найдите Sinek Çıkmazı No:3. Ссылка на пеший маршрут на этой странице приведёт прямо ко входу.',
+                ),
+                (
+                    'В какие часы работает кафе и когда подают завтраки?',
+                    f'Кафе открыто круглосуточно (24 часа), а турецкие ванские завтраки подают ежедневно с 08:00 до 17:00 по стамбульскому времени. Телефон и WhatsApp: +90 507 816 29 94.',
+                ),
+            ],
+        ),
+        'ar/location/index.html': (
+            'أسئلة شائعة عن العنوان والوصول',
+            [
+                (
+                    'ما هو العنوان الكامل لمقهى Pusula Lounge في تقسيم؟',
+                    f'العنوان الكامل: {ADDRESS} (الرمز البريدي {POSTAL_CODE})، متفرع مباشرة من شارع الاستقلال عبر Küçük Parmak Kapı Sokak.',
+                ),
+                (
+                    'كيف أمشي من ميدان تقسيم أو مترو M2 أو قطار F1؟',
+                    'اخرج في ميدان تقسيم، وامشِ في شارع الاستقلال ثم انعطف إلى Küçük Parmak Kapı Sokak حتى Sinek Çıkmazı No:3. رابط اتجاهات المشي في هذه الصفحة يوجهك مباشرة إلى الباب.',
+                ),
+                (
+                    'ما هي ساعات عمل المقهى ومواعيد تقديم الفطور التركي؟',
+                    'المقهى مفتوح 24 ساعة يومياً، ويُقدّم فطور فان التركي وأطباق الفطور يومياً من 08:00 إلى 17:00 بتوقيت إسطنبول. الهاتف وواتساب: +90 507 816 29 94.',
+                ),
+            ],
+        ),
     }
 
 
@@ -303,11 +346,52 @@ def inject_faq_section(text, heading, qa_pairs):
     return text.replace('</main>', block + '</main>', 1)
 
 
+def extract_home_visible_faqs(soup):
+    """Extract visible <details class='faq-item'> Q&A pairs from index.html."""
+    pairs = []
+    for item in soup.select('section.faq details.faq-item'):
+        summary = item.find('summary')
+        answer_div = item.select_one('.faq-answer')
+        if not summary or not answer_div:
+            continue
+        q = re.sub(r'\s+', ' ', summary.get_text(' ', strip=True)).strip()
+        a = re.sub(r'\s+', ' ', answer_div.get_text(' ', strip=True)).replace(' ↗', '').strip()
+        if q and a:
+            pairs.append((q, a))
+    return pairs
+
+
+def extract_defined_terms(soup, base_url):
+    """Extract <dl class='breakfast-glossary'> terms into DefinedTermSet items."""
+    terms = []
+    for div in soup.select('dl.breakfast-glossary > div[id]'):
+        dt = div.find('dt')
+        dd_p = div.select_one('dd p')
+        if not dt or not dd_p:
+            continue
+        term_id = div['id']
+        terms.append({
+            '@type': 'DefinedTerm',
+            '@id': f'{base_url}#{term_id}-term',
+            'url': f'{base_url}#{term_id}',
+            'name': dt.get_text(' ', strip=True),
+            'description': dd_p.get_text(' ', strip=True),
+        })
+    return terms
+
+
 def enrich_page_schema(text, rel_path, faq_pairs=None):
     soup = BeautifulSoup(text, 'html.parser')
     lang = soup.html.get('lang', 'tr') if soup.html else 'tr'
     main = soup.find('main') or soup.find('article')
     word_count = len(re.findall(r'\w+', main.get_text(' '))) if main else 0
+    if rel_path == 'index.html' and not faq_pairs:
+        faq_pairs = extract_home_visible_faqs(soup)
+    defined_terms = None
+    if rel_path in {'kahvalti-rehberi/index.html', 'en/breakfast-guide/index.html'}:
+        canon = soup.select_one('link[rel=canonical]')
+        if canon:
+            defined_terms = extract_defined_terms(soup, canon['href'])
 
     def update_ld(block):
         data = json.loads(block.group(1))
@@ -316,6 +400,7 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
         changed = False
         page_url = None
         has_faq = False
+        has_termset = False
 
         for node in nodes:
             if not isinstance(node, dict):
@@ -325,6 +410,8 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                 page_url = node.get('url')
             elif ntype == 'FAQPage':
                 has_faq = True
+            elif ntype == 'DefinedTermSet':
+                has_termset = True
             elif ntype == 'Restaurant' and node.get('@id') == ORIGIN + '/#restaurant':
                 desc = RESTAURANT_DESCRIPTIONS.get(lang, RESTAURANT_DESCRIPTIONS['en'])
                 reserve_url = node.get('acceptsReservations', ORIGIN + '/rezervasyon/')
@@ -350,6 +437,12 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                     'servesCuisine': SERVES_CUISINE,
                     'areaServed': AREA_SERVED,
                     'potentialAction': reserve_action,
+                    'publicAccess': True,
+                    'amenityFeature': [
+                        {'@type': 'LocationFeatureSpecification', 'name': 'Open 24 hours daily', 'value': True},
+                        {'@type': 'LocationFeatureSpecification', 'name': 'Unlimited tea with shared Van breakfast', 'value': True},
+                        {'@type': 'LocationFeatureSpecification', 'name': 'Multilingual menus (TR, EN, RU, AR)', 'value': True},
+                    ],
                 }
                 if rel_path in {'kahvalti/index.html', 'en/breakfast/index.html',
                                 'ru/breakfast/index.html', 'ar/breakfast/index.html'}:
@@ -373,7 +466,13 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                         node[key] = value
                         changed = True
             elif ntype == 'BlogPosting':
-                section = 'Taksim Kahvaltı ve Ziyaret Rehberi' if lang == 'tr' else 'Taksim Breakfast & Visit Guide'
+                section_map = {
+                    'tr': 'Taksim Kahvaltı ve Ziyaret Rehberi',
+                    'en': 'Taksim Breakfast & Visit Guide',
+                    'ar': 'دليل الفطور والزيارة في تقسيم',
+                    'ru': 'Путеводитель по завтракам в Таксиме',
+                }
+                section = section_map.get(lang, 'Taksim Breakfast & Visit Guide')
                 speakable = {
                     '@type': 'SpeakableSpecification',
                     'cssSelector': ['h1', '.lead'],
@@ -412,17 +511,45 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                 graph.append(faq_node)
                 changed = True
 
+        if defined_terms and isinstance(graph, list) and page_url:
+            termset_node = {
+                '@type': 'DefinedTermSet',
+                '@id': page_url + '#glossary',
+                'url': page_url,
+                'inLanguage': lang,
+                'name': 'Pusula Lounge Türk Kahvaltısı Sözlüğü' if lang == 'tr' else 'Pusula Lounge Turkish Breakfast Glossary',
+                'hasDefinedTerm': defined_terms,
+            }
+            if has_termset:
+                for idx, node in enumerate(graph):
+                    if node.get('@type') == 'DefinedTermSet':
+                        if node != termset_node:
+                            graph[idx] = termset_node
+                            changed = True
+                        break
+            else:
+                graph.append(termset_node)
+                changed = True
+
         return block.group(0).replace(block.group(1), dump(data)) if changed else block.group(0)
 
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_ld, text, flags=re.S)
 
 
 def optimize_lcp_and_meta(text, rel_path):
-    # Ensure RU/AR landing page hero images get fetchpriority="high" (Modern Web Guidance)
-    if rel_path in {'ru/index.html', 'ar/index.html'}:
+    # Ensure RU/AR landing page & TR/EN breakfast-guide hero images get fetchpriority="high" (Modern Web Guidance)
+    if rel_path in {'ru/index.html', 'ar/index.html', 'kahvalti-rehberi/index.html', 'en/breakfast-guide/index.html'}:
         text = re.sub(
             r'<img(?![^>]*fetchpriority=)(\s+src="/assets/gallery/pusula-sofrasi-1200\.webp)',
             r'<img fetchpriority="high"\1',
+            text,
+            count=1,
+        )
+    # Deprioritize hidden off-canvas mobile menu image on Turkish homepage (Modern Web Guidance: optimize-image-priority)
+    if rel_path == 'index.html':
+        text = re.sub(
+            r'(<a class="menu-visit"[^>]*>\s*<img\b)(?![^>]*fetchpriority=)',
+            r'\1 loading="lazy" fetchpriority="low"',
             text,
             count=1,
         )
@@ -433,7 +560,15 @@ def optimize_lcp_and_meta(text, rel_path):
             '<meta name="theme-color" content="#1e3a2f">\n</head>',
             1,
         )
+    # Install Speculation Rules API for instant same-origin MPA navigation (Modern Web Guidance: improve-next-page-load-performance)
+    if path_is_indexable(rel_path) and '</head>' in text:
+        text = re.sub(r'<script type="speculationrules">.*?</script>\n?', '', text, flags=re.S)
+        text = text.replace('</head>', SPECULATION_RULES + '\n</head>', 1)
     return text
+
+
+def path_is_indexable(rel_path):
+    return not rel_path.endswith('404.html') and not rel_path.startswith('google')
 
 
 def write_robots():
@@ -536,6 +671,13 @@ def write_llms_files(facts):
         link('/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/'), link('/en/blog/shared-breakfast-portions-prices/'),
         link('/blog/taksimde-kahvalti-plani/'), link('/en/blog/turkish-breakfast-taksim/'),
         link('/blog/taksimde-aksam-yemegi-waffle-kahve/'), link('/en/blog/dinner-waffle-coffee-taksim/'),
+        link('/blog/taksimde-tek-kisilik-kahvalti/'), link('/en/blog/solo-breakfast-taksim/'),
+        link('/ar/blog/solo-breakfast-taksim/'), link('/ru/blog/solo-breakfast-taksim/'),
+        link('/blog/sultanahmet-karakoy-taksim-kahvalti-ulasim/'), link('/en/blog/sultanahmet-karakoy-taksim-breakfast/'),
+        link('/ar/blog/sultanahmet-karakoy-taksim-breakfast/'), link('/ru/blog/sultanahmet-karakoy-taksim-breakfast/'),
+        link('/blog/taksimde-kahvalti-siparisi-rehberi/'), link('/en/blog/ordering-turkish-breakfast-phrases/'),
+        link('/ar/blog/ordering-turkish-breakfast-phrases/'), link('/ru/blog/ordering-turkish-breakfast-phrases/'),
+        link('/kahvalti-rehberi/'), link('/en/breakfast-guide/'),
         link('/blog/'), link('/en/blog/'),
         '',
     ]

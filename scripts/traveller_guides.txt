@@ -1,3 +1,17 @@
+@tr taksimde-tek-kisilik-kahvalti
+Taksim’de Tek Kişilik Kahvaltı Seçenekleri
+İstiklal yakınında tek başınıza kahvaltı mı yapacaksınız? Pusula Lounge’da 500 TL çay dahil kahvaltı tabağını, pişi, menemen ve gözleme fiyatlarını karşılaştırın.
+Türk kahvaltısı dendiğinde akla çoğu zaman masayı dolduran küçük tabaklar gelir. Ancak Taksim’de tek başınıza kahvaltı yapmak istediğinizde iki kişilik serpme söylemek zorunda değilsiniz. Beyoğlu’nda İstiklal Caddesi yakınındaki Pusula Lounge menüsünde tek kişi için çay dahil 500 TL’lik kahvaltı tabağı ve 250–350 TL aralığında sıcak seçenekler bulunur.
+Kahvaltı tabağında neler var?
+Tabakta Van serpme soframızda da sunduğumuz otlu Van peynirinin yanı sıra beyaz peynir, örgü peyniri ve taze kaşar yer alır. Haşlanmış yumurta, domates, salatalık, siyah ve yeşil zeytin, tereyağı, bal-kaymak, reçel ve Nutella ile birlikte çay da fiyata dahildir.
+Serpme Van kahvaltısı iki kişi için 1.500 TL’den başlar. Bütçe hesabı yaparken kişi başı 750 TL gibi düşünebilirsiniz; ancak menüde 750 TL’ye tek kişilik yarım serpme seçeneği yoktur. Birden fazla peynir ve kahvaltılık tatmak isteyen tek misafir için en dengeli seçim kahvaltı tabağıdır.
+350 TL ve altında üç sıcak alternatif
+Sıcak yumurta sevenler için domates ve yeşil biberle hazırlanan sade menemen 300 TL’dir. Sıcak hamur işi isterseniz üç adet pişi, tulum peyniri, reçel ve zeytinle gelen pişi tabağı 350 TL’dir. Sacda pişirilen baharatlı patatesli veya peynirli gözleme ise 300 TL olarak listelenir.
+Bu tutarlar yalnızca seçilen sıcak tabağın menü fiyatıdır. Çay, tek kişilik kahvaltı tabağına dahildir; sınırsız çay ise serpme Van kahvaltısında sunulur. Sıcak tabakların yanına içecek eklerken güncel çay veya kahve fiyatını sipariş öncesinde ekibe danışın.
+Hem sıcak yumurta hem pişi isterseniz
+Bir sade menemen (300 TL) ile bir pişi tabağı (350 TL) içecekler hariç toplam 650 TL tutar. Bu kombinasyon sıcak yumurta, kızarmış hamur, tulum peyniri ve reçeli aynı sofrada buluşturur. Daha çok peynir çeşidi, bal-kaymak ve çay dahil tek bir düzen tercih ederseniz 500 TL’lik kahvaltı tabağı daha hesaplıdır.
+Tek kişilik masa nasıl istenir?
+Pusula Lounge her gün 24 saat açıktır; kahvaltı servisi 08:00–17:00 saatleri arasındadır. Önceden plan yapıyorsanız rezervasyon formunda kişi sayısını 1 seçip tarih ve saati WhatsApp üzerinden iletebilirsiniz. Masanız ekibimizin onayıyla ayrılır.
 @en solo-breakfast-taksim
 Turkish breakfast for one in Taksim
 Eating alone near İstiklal? Compare a 500 TL breakfast plate with pişi, menemen and gözleme at Pusula Lounge, including which orders come with tea.
@@ -40,6 +54,19 @@ How to ask for a seat
 Обычный менемен и тарелка пиши вместе стоят 650 лир без напитков и добавок. Так вы попробуете горячие яйца, жареное тесто, сыр и варенье. Если хочется нескольких сортов сыра и чая, выгоднее взять тарелку за 500 лир.
 Как попросить столик
 «Bir kişilik masa var mı?» означает «Есть столик на одного?». Чтобы договориться заранее, выберите одного гостя, дату и время в форме. Отправьте подготовленный текст в WhatsApp и дождитесь ответа заведения.
+@tr sultanahmet-karakoy-taksim-kahvalti-ulasim
+Sultanahmet ve Karaköy’den Taksim’e Kahvaltı Ulaşımı
+Sultanahmet veya Karaköy’den T1 tramvay ve Kabataş F1 füniküler aktarmasıyla Taksim’e çıkın; İstiklal yakınındaki Pusula Lounge’a kolayca yürüyün.
+Tarihi Yarımada’da veya Karaköy sahilinde konaklıyor ve sabah kahvaltısı için Beyoğlu’nda buluşmayı planlıyorsanız raylı sistemde aramanız gereken anahtar tabela Kabataş’tır. Sultanahmet ya da Karaköy’den T1 tramvayına binip son durak Kabataş’ta F1 fünikülerine aktarma yaparak trafikte vakit kaybetmeden Taksim Meydanı’na çıkabilirsiniz.
+Sultanahmet’ten yola çıkarken
+Sultanahmet durağından Kabataş yönüne giden T1 tramvayına binin. Hat sırasıyla Gülhane, Sirkeci ve Eminönü duraklarından geçip Galata Köprüsü üzerinden Karaköy’e ulaşır. Grubunuza Karaköy’den katılan arkadaşlarınız varsa aynı tramvay hattı üzerinden birlikte Kabataş’a devam edebilirsiniz.
+Karaköy veya Galataport çevresinden gelirken
+Karaköy durağından sonra Kabataş yönünde Tophane ve Fındıklı–Mimar Sinan Üniversitesi durakları gelir. Galataport yürüyüş çıkışınıza göre Tophane durağı daha yakınsa tramvaya oradan da binebilirsiniz. Zaten Kabataş iskelesi yakınına ulaştıysanız doğrudan F1 füniküler girişine geçin.
+Fünikülerden kahvaltı sofrasına yürüyüş
+Kabataş’ta F1 Taksim tabelalarını takip ederek fünikülerle Taksim Meydanı’na çıkın. Meydana çıktığınızda sayfanın altındaki yaya yol tarifi bağlantısını açın. Haritada yalnızca İstiklal Caddesi yazmak yerine tam adresi, özellikle Sinek Çıkmazı No:3 kapı numarasını kullanın; girişimiz Küçük Parmak Kapı Sokak içindedir.
+Mekânımız 24 saat açık olsa da kahvaltı servisi sabah 08:00’de başlar ve 17:00’ye kadar sürer. Kahvaltı sonrasında müze veya tur randevunuz varsa aktarma, yürüyüş ve yoğun saatlerde olası masa bekleme süresini planınıza ekleyin.
+Tarihi Yarımada’ya dönüş rotası
+Kahvaltı ve İstiklal yürüyüşünüz bittiğinde Taksim’den F1 ile tekrar Kabataş’a inip Bağcılar yönüne giden T1 tramvayına binebilirsiniz. Sahil için Karaköy’de, Mısır Çarşısı için Eminönü’nde veya tarihi meydan için Sultanahmet’te inebilirsiniz. Yola çıkmadan önce Metro İstanbul’un güncel sefer duyurularını kontrol edin.
 @en sultanahmet-karakoy-taksim-breakfast
 From Sultanahmet or Karaköy to Taksim for breakfast
 Take the T1 tram to Kabataş and the F1 funicular to Taksim. Find Pusula Lounge near İstiklal and plan the return trip to Istanbul’s Old City.
@@ -79,6 +106,20 @@ For the reverse journey, take F1 down to Kabataş and board T1 towards Bağcıla
 Даже если двери кафе уже открыты, завтрак начинают подавать в 08:00. Если после завтрака у вас экскурсия, оставьте время на пересадку, пешую часть пути и возможное ожидание столика.
 Возвращение в старый город
 Спуститесь на F1 до Kabataş и сядьте на T1 в сторону Bağcılar. Для прогулки у воды выходите на Karaköy, для похода по рынкам — на Eminönü, а для возвращения на историческую площадь — на Sultanahmet. Перед поездкой проверьте сообщения Metro İstanbul о работе линий.
+@tr taksimde-kahvalti-siparisi-rehberi
+Taksim’de Kahvaltı Siparişi: Serpme, Tabak ve Çay Rehberi
+Pusula Lounge’da serpme kahvaltı, tek tabak, yumurta çeşitleri ve çay kapsamını siparişten önce netleştirin; masanıza uygun kahvaltı kombinasyonunu kolayca kurun.
+Masaya oturduğunuzda kişi sayısını söylemek ile porsiyon seçmek iki ayrı adımdır. Menüde hem paylaşımlık serpme Van kahvaltısı hem de tek kişilik tabaklar yer aldığı için sipariş verirken kaç kişilik serpme veya hangi tekil tabakları istediğinizi açıkça belirtmek hesabı ve masa düzenini baştan netleştirir.
+Girişte masa ve teyit bilgisi
+Kalabalık saatlerde girişte kişi sayınızı söyleyip uygun masayı sorabilirsiniz. Önceden WhatsApp üzerinden masa talebi gönderip onay aldıysanız ekibe teyit mesajınızı göstermeniz yeterlidir.
+Henüz yanıt beklediğiniz bir WhatsApp talebiniz varsa girişte ekibe mesajınızı kontrol ettirerek güncel masa durumunu öğrenebilirsiniz.
+Yumurta ve sıcak çeşitlerini seçerken
+Menüde yumurta hazırlama biçimleri farklıdır: kahvaltı tabağında haşlanmış yumurta yer alırken serpme Van kahvaltısında hem sade menemen hem sahanda yumurta bulunur. Ayrı bir sıcak söyleyecekseniz domates ve yeşil biberli sade menemen veya beyaz peynirli menemen arasından seçim yapabilirsiniz.
+Gözleme ve menemen çeşitlerinde ürün adı yalnızca ana malzemeyi vurgulayabilir; örneğin ıspanaklı gözlemede peynir de bulunur. Özel bir beslenme veya alerjen hassasiyetiniz varsa siparişten önce ürünün tüm içeriğini ekibe danışın.
+Fiyat ve çay kapsamını netleştirme
+Pusula Lounge menüsünde serpme Van kahvaltısının 2 kişilik (1.500 TL), 3 kişilik (2.250 TL) ve 4 kişilik (3.000 TL) fiyatları kişi başı değil, seçilen porsiyonun toplam tutarıdır. Serpme kahvaltıya sınırsız çay dahildir; tek kişilik kahvaltı tabağında (500 TL) ise çay listelenir ancak sınırsız ibaresi yer almaz.
+İki farklı iştah için örnek sipariş
+İki misafirden biri geniş bir kahvaltılık çeşitliliği, diğeri yalnızca sıcak yumurta istiyorsa bir kahvaltı tabağı (500 TL) ve bir sade menemen (300 TL) söyleyebilirsiniz; iki tabağın toplamı 800 TL olur. Menemenin yanına eklenecek ikinci çayın fiyatını ayrıca sorarak siparişinizi sürprizsiz tamamlayabilirsiniz.
 @en ordering-turkish-breakfast-phrases
 How to order breakfast in Turkish in Istanbul
 Useful Turkish phrases for a café in Taksim. Ask for a table, order eggs, check what the tea costs and request the bill with short examples.

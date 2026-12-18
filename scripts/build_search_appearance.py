@@ -100,45 +100,60 @@ def snippets(f):
     i = {k: intl(v) for k, v in f.items() if isinstance(v, int)}
     h = BREAKFAST_HOURS
     return {
-        'index.html': (None,
-            f'İstiklal yakınında 24 saat açık Pusula Lounge: sınırsız çaylı serpme Van kahvaltısı ({h}), akşam yemeği ve kahve. Menü, yol tarifi ve masa talebi.',
+        'index.html': (f'Pusula Lounge Taksim · Serpme Van Kahvaltısı {t["p2"]}',
+            f'İstiklal yakınında 24 saat açık Pusula Lounge: 2 kişilik serpme Van kahvaltısı {t["p2"]} (sınırsız çay, {h}), akşam yemeği, waffle ve kahve.',
             ['24 saat', 'sınırsız çay', h]),
-        'menu/index.html': (None,
+        'menu/index.html': (f'Taksim Kahvaltı Menüsü · 2 Kişi Serpme {t["p2"]} | Pusula',
             f'Serpme Van kahvaltısı 2 kişi {t["p2"]} (kişi başı {t["pp"]}, sınırsız çay), kahvaltı tabağı {t["plate"]}, gözleme ve menemen {t["hot"]}’den. Her gün {h}.',
             [f['p2'], f['pp'], f['plate'], f['hot'], 'sınırsız çay', h]),
         'kahvalti/index.html': (f'Taksim Kahvaltı Mekanları · Serpme {t["p2"]} | Pusula',
             f'Taksim kahvaltı mekanları arasında serpme Van kahvaltısı: 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]}, sınırsız çay. İstiklal yakınında {h}.',
             [f['p2'], f['p3'], f['p4'], 'sınırsız çay', h]),
-        'konum/index.html': ('Taksim Meydanı’ndan Yol Tarifi | Pusula Lounge',
-            f'Taksim’den İstiklal Caddesi ve Küçük Parmak Kapı Sokak üzerinden Sinek Çıkmazı No:3’e yürüyün. Haritada rotayı açın. 24 saat açık, kahvaltı {h}.',
+        'konum/index.html': ('Taksim Yol Tarifi · Sinek Çıkmazı No:3 | Pusula Lounge',
+            f'Taksim Meydanı, M2 metro ve F1 fünikülerden İstiklal ve Küçük Parmak Kapı Sk. üzerinden Sinek Çıkmazı No:3’e yaya rotası. 24 saat açık, kahvaltı {h}.',
             ['Sinek Çıkmazı No:3', '24 saat', h]),
         'blog/serpme-kahvalti-porsiyon-fiyat-rehberi/index.html': (f'Serpme Van Kahvaltısı Kişi Başı {t["pp"]} | Pusula Lounge',
             f'Serpme Van kahvaltısı 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]} (kişi başı {t["pp"]}). Porsiyon, çay ve tek tabak farkıyla bütçenizi planlayın.',
             [f['p2'], f['p3'], f['p4'], f['pp']]),
-        'en/index.html': (None,
-            f'Read Pusula Lounge reviews on Google and find us near İstiklal in Taksim. Open 24 hours. Van breakfast {h}, {i["p2"]} for two with unlimited tea.',
+        'blog/taksimde-aksam-yemegi-waffle-kahve/index.html': ('Taksim Waffle, Kahve & Akşam Yemeği · İstiklal | Pusula',
+            'Taksim ve İstiklal yakınında 24 saat açık waffle, kahve ve akşam yemeği molası: Sinek Çıkmazı No:3 yol tarifi ve WhatsApp’tan güncel waffle fiyatı sorma.',
+            ['Sinek Çıkmazı No:3', 'waffle']),
+        'en/index.html': (f'Pusula Lounge Taksim · Reviews & Van Breakfast {i["p2"]}',
+            f'Read Pusula Lounge reviews on Google and visit us near İstiklal, Taksim. Open 24 hours. Shared Van breakfast {i["p2"]} for two with unlimited tea ({h}).',
             ['24 hours', h, f['p2'], 'unlimited tea']),
-        'en/menu/index.html': (None,
+        'en/menu/index.html': (f'Taksim Breakfast Menu · {i["p2"]} for Two | Pusula Lounge',
             f'Van breakfast for two {i["p2"]} with unlimited tea ({i["pp"]}/person), breakfast plate {i["plate"]}, gözleme & menemen from {i["hot"]}. Taksim, daily {h}.',
             [f['p2'], f['pp'], f['plate'], f['hot'], 'unlimited tea', h]),
         'en/breakfast/index.html': (f'Turkish Breakfast in Taksim · {i["p2"]} for Two | Pusula',
             f'Turkish breakfast near Taksim Square & İstiklal: shared Van breakfast {i["p2"]} for 2, {i["p3"]} for 3, {i["p4"]} for 4, unlimited tea. Daily {h}.',
             [f['p2'], f['p3'], f['p4'], 'unlimited tea', h]),
-        'en/location/index.html': (None,
-            f'Walk from Taksim Square to Pusula Lounge, Sinek Çıkmazı No:3, Beyoğlu. Entrance, metro, funicular and phone. Open 24 hours; breakfast daily {h}.',
+        'en/location/index.html': ('Taksim Square Directions · Sinek Çıkmazı No:3 | Pusula',
+            f'Walk from Taksim Square, M2 metro or F1 funicular to Pusula Lounge, Sinek Çıkmazı No:3, Beyoğlu. Open 24 hours; Turkish breakfast served daily {h}.',
             ['Sinek Çıkmazı No:3', '24 hours', h]),
-        'en/blog/shared-breakfast-portions-prices/index.html': (None,
+        'en/blog/shared-breakfast-portions-prices/index.html': (f'Shared Breakfast Prices Taksim · {i["pp"]}/Guest | Pusula',
             f'Shared Van breakfast totals: {i["p2"]} for 2, {i["p3"]} for 3, {i["p4"]} for 4 ({i["pp"]} per guest). Compare portions, tea and solo plates for Taksim.',
             [f['p2'], f['p3'], f['p4'], f['pp']]),
-        'ru/index.html': (None,
+        'en/blog/dinner-waffle-coffee-taksim/index.html': ('Taksim Waffles, Coffee & Dinner Near İstiklal | Pusula',
+            'Stop for waffles, coffee or dinner near İstiklal Avenue in Taksim (Sinek Çıkmazı No:3). Open walking directions and ask today’s waffle prices on WhatsApp.',
+            ['Sinek Çıkmazı No:3', 'waffle']),
+        'ru/index.html': (f'Турецкий завтрак на Таксиме · {i["p2"]} на двоих | Pusula',
             f'Ванский завтрак в Pusula Lounge рядом с Истикляль: круглосуточно, завтрак {h}. Меню на русском с ценами в лирах, адрес и запрос столика в WhatsApp.',
             ['круглосуточн', h]),
-        'ru/menu/index.html': (None,
+        'ru/menu/index.html': (f'Меню завтраков Таксим · {i["p2"]} на двоих | Pusula',
             f'Ванский завтрак на двоих {i["p2"]} (чай без ограничений, {i["pp"]}/чел.), тарелка {i["plate"]}, гёзлеме и менемен от {i["hot"]}. Меню на русском, {h}.',
             [f['p2'], f['pp'], f['plate'], f['hot'], 'чай без ограничений']),
-        'ar/menu/index.html': (None,
+        'ru/location/index.html': ('Как пройти от площади Таксим · Sinek Çıkmazı 3 | Pusula',
+            f'Пеший маршрут от площади Таксим, метро M2 и фуникулёра F1 до Pusula Lounge (Sinek Çıkmazı No:3, Бейоглу). Круглосуточно, завтраки ежедневно {h}.',
+            ['Sinek Çıkmazı No:3', h]),
+        'ar/index.html': (f'فطور تركي في تقسيم · لشخصين {i["p2"]} | Pusula Lounge',
+            f'مقهى ومطعم مفتوح 24 ساعة قرب شارع الاستقلال في تقسيم: فطور فان التركي مع شاي بلا حدود يومياً {h}، وقائمة بالعربية وطلب طاولة عبر واتساب.',
+            ['شاي بلا حدود', h]),
+        'ar/menu/index.html': (f'قائمة فطور تقسيم والأسعار · لشخصين {i["p2"]} | Pusula',
             f'فطور فان لشخصين مع شاي بلا حدود بسعر {i["p2"]}، وطبق الفطور {i["plate"]}، والغوزلمة والمنيمن من {i["hot"]}. قائمة بالعربية في تقسيم، يومياً {h}.',
             [f['p2'], f['plate'], f['hot'], 'شاي بلا حدود']),
+        'ar/location/index.html': ('اتجاهات المشي من ميدان تقسيم · Sinek Çıkmazı 3 | Pusula',
+            f'مسار المشي من ميدان تقسيم ومترو M2 وقطار F1 إلى Pusula Lounge في Sinek Çıkmazı No:3، بيوغلو. مفتوح 24 ساعة، والفطور التركي يومياً {h}.',
+            ['Sinek Çıkmazı No:3', h]),
         'ru/breakfast/index.html': (f'Ванский завтрак на Таксиме · {i["p2"]} на двоих | Pusula',
             f'Завтрак с чаем без ограничений на двоих за {i["p2"]}, на троих за {i["p3"]}, на четверых за {i["p4"]}. Рядом с Истикляль, ежедневно {h}.',
             [f['p2'], f['p3'], f['p4'], h]),
@@ -185,14 +200,21 @@ def replace_metadata(text, title, description):
     if not swaps:
         return text, old_title
     for old, new in swaps.items():
-        for o, n in {(html.escape(old, quote=True), html.escape(new, quote=True)),
-                     (html.escape(old, quote=False), html.escape(new, quote=False))}:
+        variants = {
+            (html.escape(old, quote=True), html.escape(new, quote=True)),
+            (html.escape(old, quote=False), html.escape(new, quote=False)),
+            (old, html.escape(new, quote=False)),
+        }
+        for o, n in variants:
             head = head.replace(f'<title>{o}</title>', f'<title>{n}</title>')
             head = head.replace(f'content="{o}"', f'content="{n}"')
     def update_ld(block):
         data = json.loads(block.group(1))
         def walk(node):
             if isinstance(node, dict):
+                # Never mutate BlogPosting.headline when shortening SERP <title>; headline must match visible <h1>.
+                if node.get('@type') == 'BlogPosting':
+                    return {k: (v if k == 'headline' else walk(v)) for k, v in node.items()}
                 return {k: walk(v) for k, v in node.items()}
             if isinstance(node, list):
                 return [walk(v) for v in node]

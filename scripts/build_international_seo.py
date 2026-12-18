@@ -292,6 +292,11 @@ for path in BREAKFAST_GROUP.values():
 
 # Human language links exist on every page, including the otherwise isolated
 # reservation languages. When a translation is absent, link to its real home.
+TRAVELLER_GROUPS = [
+    {'tr': '/blog/taksimde-tek-kisilik-kahvalti/', 'en': '/en/blog/solo-breakfast-taksim/', 'ru': '/ru/blog/solo-breakfast-taksim/', 'ar': '/ar/blog/solo-breakfast-taksim/'},
+    {'tr': '/blog/sultanahmet-karakoy-taksim-kahvalti-ulasim/', 'en': '/en/blog/sultanahmet-karakoy-taksim-breakfast/', 'ru': '/ru/blog/sultanahmet-karakoy-taksim-breakfast/', 'ar': '/ar/blog/sultanahmet-karakoy-taksim-breakfast/'},
+    {'tr': '/blog/taksimde-kahvalti-siparisi-rehberi/', 'en': '/en/blog/ordering-turkish-breakfast-phrases/', 'ru': '/ru/blog/ordering-turkish-breakfast-phrases/', 'ar': '/ar/blog/ordering-turkish-breakfast-phrases/'},
+]
 for file in ROOT.rglob('index.html'):
     if '.git' in file.parts:
         continue
@@ -302,7 +307,7 @@ for file in ROOT.rglob('index.html'):
     lang = s.html.get('lang','tr')
     canonical = s.select_one('link[rel=canonical]')
     path = urlsplit(canonical['href']).path
-    group = next((g for g in [*GROUPS, BREAKFAST_GROUP] if path in g.values()), GROUPS[0])
+    group = next((g for g in [*GROUPS, BREAKFAST_GROUP, *TRAVELLER_GROUPS] if path in g.values()), GROUPS[0])
     nav = '<!-- LANGUAGES:START --><nav class="site-languages" aria-label="' + e(COPY.get(lang,{}).get('languages', 'Diller' if lang == 'tr' else 'Languages')) + '">'
     for code,label in LABELS.items():
         nav += f'<a href="{group[code]}" lang="{code}" hreflang="{code}" dir="auto"' + (' aria-current="page"' if group[code] == path else '') + f'>{label}</a>'

@@ -52,11 +52,12 @@ for entry,url in zip(entries,urls):
     check(date.fromisoformat(published)<=date.today(),'future publication date')
     check(s.select_one('time[datetime="'+published+'"]') is not None,'visible publication date mismatch')
  if '/blog/' in path:
-  check(s.html['lang'] in ['tr','en'],'blog language')
-  check(len(s.select('link[hreflang]'))==3,'blog hreflang')
+  check(s.html['lang'] in ['tr','en','ar','ru'],'blog language')
+  check(len(s.select('link[hreflang]')) in [3,5],'blog hreflang')
   smap={a.attrib['hreflang']:a.attrib['href'] for a in entry.findall('x:link',ns)}
   check(smap=={a['hreflang']:a['href'] for a in s.select('link[hreflang]')},'sitemap alternates mismatch')
-  check(s.select_one('a[href="/en/reservation/"]' if s.html['lang']=='en' else 'a[href="/rezervasyon/"]'),'reservation CTA missing')
+  res_prefix={'tr':'/rezervasyon/','en':'/en/reservation/','ar':'/ar/reservation/','ru':'/ru/reservation/'}[s.html['lang']]
+  check(s.select_one(f'a[href^="{res_prefix}"]'),'reservation CTA missing')
   check(s.select_one('nav.seo-breadcrumb [aria-current=page]'),'visible breadcrumb')
 for url,sources in inbound.items():
  if url!=O+'/':

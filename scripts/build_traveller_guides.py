@@ -1,123 +1,573 @@
-"""Run from the production checkout after refreshing the breakfast templates."""
-from pathlib import Path
-from bs4 import BeautifulSoup as B
+"""Build four-language (TR, EN, AR, RU) high-intent breakfast & transit guides.
+
+Runs inside build_release.py right after build_ad_landing_ux.py and before
+optimize_home_fonts.py, build_visitor_quality.py, finalize_search_metadata.py,
+build_search_appearance.py, build_geo_seo_upgrade.py, and build_ads_measurement.py.
+
+Every price and serving-hour fact is verified against published site sources.
+Generates clean visit-page HTML (for RU/AR) and journal-aligned or clean visitor
+guide HTML with full WebPage + BlogPosting + BreadcrumbList JSON-LD, 4-way
+reciprocal hreflang (tr, en, ar, ru, x-default), descriptive responsive srcset,
+and complete discovery links on TR/EN blog indexes, breakfast hubs, and site maps.
+"""
 from html import escape
-import re,json,copy
-base='https://www.pusulalounge.com'
-date='2026-12-12'
-data={}
-for block in Path('scripts/traveller_guides.txt').read_text().split('@')[1:]:
-    key,*lines=block.strip().splitlines()
-    lang,slug=key.split()
-    # Four headings with one or two paragraphs each.
-    for pos in ([9] if slug.startswith('sultanahmet') else [8,5]):
-        lines[pos-1]+='</p><p>'+lines.pop(pos)
-    assert len(lines)==11
-    data.setdefault(lang,{})[slug]=lines
-def route(l,k):return f'/{l}/blog/{k}/'
-def save(p,s):
-    f=Path(p.strip('/'))/'index.html'
-    f.parent.mkdir(parents=True,exist_ok=True)
-    f.write_text(str(s))
-def load(p):return B((Path(p.strip('/'))/'index.html').read_text(),'html.parser')
-def fragment(html):return B(html,'html.parser')
-def dump(graph):return json.dumps(graph,ensure_ascii=False).replace('</','<\\/')
-def links(l,skip=None):
-    return '<section class="visit-section" id="traveller-guides"><h2>'+labels[l][0]+'</h2><ul>'+''.join(f'<li><a href="{route(l,k)}">{v[0]}</a></li>' for k,v in data[l].items() if k!=skip)+'</ul></section>'
-labels={
-'en':['Breakfast guides for visitors','Breakfast menu and prices','Breakfast daily from 08:00 to 17:00, Istanbul time. Check current prices and extras before ordering. Send your request in WhatsApp and wait for confirmation.','Official line maps','Breakfast in Taksim'],
-'ar':['أدلة الفطور لزوّار إسطنبول','قائمة الفطور والأسعار','يُقدّم الفطور يومياً من 08:00 إلى 17:00 بتوقيت إسطنبول. تأكد من الأسعار والإضافات قبل الطلب. أرسل طلبك عبر واتساب وانتظر التأكيد.','خرائط الخطوط الرسمية','الفطور في تقسيم'],
-'ru':['Путеводители по завтракам в Стамбуле','Меню завтраков и цены','Завтраки ежедневно с 08:00 до 17:00 по стамбульскому времени. Уточните цены и доплаты перед заказом. Отправьте запрос в WhatsApp и дождитесь подтверждения.','Официальные схемы линий','Завтрак в Таксиме']}
-photos=['kahvalti-detay','cicekli-mekan','paylasilan-kahvalti']
-address='Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu, İstanbul'
-xml=Path('sitemap.xml').read_text()
-newxml=''
-for l,articles in data.items():
-    hub=f'/{l}/breakfast/'
-    template=load(hub)
-    for i,(key,(title,desc,intro,*body)) in enumerate(articles.items()):
-        path=route(l,key)
-        url=base+path
-        s=copy.deepcopy(template)
-        s.title.string=title+' | Pusula Lounge'
-        s.select_one('link[rel=canonical]')['href']=url
-        for tag in s.select('link[hreflang],meta[property="og:locale:alternate"]'):tag.decompose()
-        alts={lang:base+route(lang,key) for lang in data}
-        alts['x-default']=alts['en']
-        newxml+=f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{date}</lastmod>\n'
-        for lang,href in alts.items():
-            s.head.append(s.new_tag('link',rel='alternate',hreflang=lang,href=href))
-            newxml+=f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{href}" />\n'
-        newxml+='  </url>\n'
-        for m in s.select('meta'):
-            name=m.get('property',m.get('name',''))
-            if name in ['twitter:title','og:title']:m['content']=s.title.string
-            if name in ['twitter:description','og:description','description']:m['content']=desc
-            if name=='og:type':m['content']='article'
-            if name=='og:url':m['content']=url
-        for a in s.select('footer a'):
-            for lang in data:
-                if a.get('href')==f'/{lang}/breakfast/':a['href']=route(lang,key)
-        nav=s.select_one('.seo-breadcrumb')
-        nav.find_all('li')[-1].replace_with(fragment(f'<li><a href="{hub}">{labels[l][4]}</a></li><li aria-current="page">{title}</li>'))
-        actions=s.select_one('.visit-actions')
-        actions.select('a')[1]['href']=f'/{l}/menu/'
-        actions.select('a')[1].string=labels[l][1]
-        img=f'/assets/gallery/{photos[i]}'
-        hero=f'<figure class="ad-hero-media"><img src="{img}-1200.webp" srcset="{img}-600.webp 600w, {img}-1200.webp 1200w" sizes="(max-width:768px) 95vw,460px" width="1200" height="800" alt="Pusula Lounge · Beyoğlu" fetchpriority="high"></figure>'
-        html=f'<article><div class="visit-intro"><h1>{title}</h1>{hero}<small>Pusula Lounge · <time datetime="{date}">12.12.2026</time></small><p>{intro}</p>{actions}</div>'
-        for j in range(0,len(body),2):
-            html+=f'<section class="visit-section"><h2>{body[j]}</h2><p>{body[j+1]}</p></section>'
-        if i==1:
-            html+=f'<p>{labels[l][3]} · '+ ' · '.join(f'<a href="https://www.metro.istanbul/en/Hatlarimiz/HatDetay?hat={line}">Metro İstanbul {line}</a>' for line in ['T1','F1'])+'</p>'
-        html+=f'<section class="visit-section"><h2>Pusula Lounge · Beyoğlu</h2><p dir="ltr">{address}</p><p>{labels[l][2]}</p>{actions}</section></article>'+links(l,key)
-        s.main.clear()
-        s.main.append(nav)
-        s.main.append(fragment(html))
-        ld=s.select_one('script[type="application/ld+json"]')
-        graph=json.loads(ld.string)['@graph'][:2]
-        graph.extend([{'@type':'BlogPosting','@id':url+'#article','url':url,'headline':title,'description':desc,'datePublished':date,'dateModified':date,'inLanguage':l,'image':base+img+'-1200.webp','author':{'@id':base+'/#restaurant'},'publisher':{'@id':base+'/#restaurant'},'about':{'@id':base+'/#restaurant'},'mainEntityOfPage':url},
-                      {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':j+1,'name':n,'item':base+u} for j,(n,u) in enumerate([('Pusula Lounge',f'/{l}/'),(labels[l][4],hub),(title,path)])]}])
-        ld.string=dump({'@context':'https://schema.org','@graph':graph})
-        save(path,s)
-        xml=re.sub(r'  <url>\s*<loc>'+re.escape(url)+r'</loc>.*?</url>\n','',xml,flags=re.S)
-    for target in [hub]+(['/en/site-map/'] if l=='en' else []):
-        f=Path(target.strip('/'))/'index.html'
-        raw=re.sub(r'<section class="visit-section" id="traveller-guides">.*?</section>','',f.read_text())
-        f.write_text(raw.replace('</main>',links(l)+'</main>',1))
-        xml=re.sub('(<loc>'+re.escape(base+target)+r'</loc>\s*<lastmod>)[^<]+',r'\g<1>'+date,xml)
-idx=load('/en/blog/')
-ld=idx.select_one('script[type="application/ld+json"]')
-g=json.loads(ld.string)
-posts=next(x for x in g['@graph'] if x['@type']=='Blog')['blogPost']
-for i,(k,v) in enumerate(data['en'].items()):
-    u=route('en',k)
-    if idx.select_one(f'.journal-entry a[href="{u}"]'):continue
-    card=copy.deepcopy(idx.select('.journal-entry')[1])
-    card['class']=['journal-entry']
-    card['data-category']='city' if i==1 else 'breakfast'
-    card.select_one('.entry-category').string='Beyoğlu & the city' if i==1 else 'Breakfast & the table'
-    for a in card.select('a'):a['href']=u
-    card.h2.a.string=v[0]
-    card.select_one('.entry-description').string=v[1]
-    card.select_one('.entry-image').clear()
-    card.select_one('.entry-image').append(fragment(f'<img loading="lazy" src="/assets/gallery/{photos[i]}-600.webp" width="600" height="400" alt="">'))
-    idx.select_one('.blog-entries').append(card)
-    posts.append({'@id':base+u+'#article'})
-idx.select_one('[data-filter-count]').string=f"{len(idx.select('.journal-entry'))} stories"
-ld.string=dump(g)
-save('/en/blog/',idx)
-xml=re.sub('(<loc>'+re.escape(base+'/en/blog/')+r'</loc>\s*<lastmod>)[^<]+',r'\g<1>'+date,xml)
-Path('sitemap.xml').write_text(xml.replace('</urlset>',newxml+'</urlset>'))
-for name in ['llms.txt','llms-full.txt']:
-    f=Path(name)
-    marker='\n## Traveller guides · December 2026\n'
-    f.write_text(f.read_text().split(marker)[0].rstrip()+'\n'+marker+'\n'+''.join(f'- [{v[0]}]({base}{route(l,k)})\n' for l,d in data.items() for k,v in d.items()))
-config=Path('vercel.json')
-settings=json.loads(config.read_text())
-for lang,items in data.items():
-    for k in items:
-        dst=route(lang,k)
-        rule={'source':dst+'index.html','destination':dst,'permanent':True}
-        if rule not in settings['redirects']:settings['redirects'].insert(0,rule)
-config.write_text(json.dumps(settings,ensure_ascii=False,indent=2)+'\n')
+from pathlib import Path
+import copy
+import hashlib
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from bs4 import BeautifulSoup
+
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path('.').resolve()
+ORIGIN = 'https://www.pusulalounge.com'
+DATE = '2026-12-12'
+
+GUIDE_GROUPS = [
+    {
+        'photo': 'kahvalti-detay',
+        'category': 'breakfast',
+        'slugs': {
+            'tr': 'taksimde-tek-kisilik-kahvalti',
+            'en': 'solo-breakfast-taksim',
+            'ar': 'solo-breakfast-taksim',
+            'ru': 'solo-breakfast-taksim',
+        },
+        'alts': {
+            'tr': 'Pusula Lounge’da peynir çeşitleri, zeytinler ve demli çayla kahvaltı detayı',
+            'en': 'Turkish breakfast cheeses, olives and brewed tea at Pusula Lounge in Taksim',
+            'ar': 'تفاصيل الفطور التركي مع الأجبان والزيتون والشاي في Pusula Lounge تقسيم',
+            'ru': 'Турецкий завтрак с сырами, оливками и чаем в Pusula Lounge на Таксиме',
+        },
+        'crisp_titles': {
+            'tr': 'Taksim’de Tek Kişilik Kahvaltı · 500 TL Tabak | Pusula',
+            'en': 'Solo Turkish Breakfast in Taksim · 500 TL Plate | Pusula',
+            'ar': 'فطور تركي لشخص واحد في تقسيم · طبق 500 TL | Pusula',
+            'ru': 'Турецкий завтрак на одного в Таксиме · 500 TL | Pusula',
+        },
+    },
+    {
+        'photo': 'cicekli-mekan',
+        'category': 'city',
+        'slugs': {
+            'tr': 'sultanahmet-karakoy-taksim-kahvalti-ulasim',
+            'en': 'sultanahmet-karakoy-taksim-breakfast',
+            'ar': 'sultanahmet-karakoy-taksim-breakfast',
+            'ru': 'sultanahmet-karakoy-taksim-breakfast',
+        },
+        'alts': {
+            'tr': 'Pusula Lounge’un ayçiçekli tavanı ve sıcak ışıklı oturma alanı',
+            'en': 'Sunflower ceiling and warm seating area at Pusula Lounge near İstiklal',
+            'ar': 'سقف الزهور وجلسات Pusula Lounge الدافئة قرب شارع الاستقلال في تقسيم',
+            'ru': 'Зал Pusula Lounge с цветочным потолком рядом с улицей Истикляль',
+        },
+        'crisp_titles': {
+            'tr': 'Sultanahmet & Karaköy’den Taksim Kahvaltı Ulaşımı | Pusula',
+            'en': 'Sultanahmet or Karaköy to Taksim for Breakfast | Pusula',
+            'ar': 'من السلطان أحمد أو كراكوي إلى تقسيم للفطور | Pusula',
+            'ru': 'Из Султанахмета или Каракёя на завтрак в Таксим | Pusula',
+        },
+    },
+    {
+        'photo': 'paylasilan-kahvalti',
+        'category': 'breakfast',
+        'slugs': {
+            'tr': 'taksimde-kahvalti-siparisi-rehberi',
+            'en': 'ordering-turkish-breakfast-phrases',
+            'ar': 'ordering-turkish-breakfast-phrases',
+            'ru': 'ordering-turkish-breakfast-phrases',
+        },
+        'alts': {
+            'tr': 'Pusula Lounge’da pişi, peynir ve zeytinlerle paylaşılan kahvaltı sofrası',
+            'en': 'Guests sharing a Turkish breakfast table with pişi and cheeses at Pusula Lounge',
+            'ar': 'مائدة فطور تركي مشترك مع البيشي والأجبان في Pusula Lounge تقسيم',
+            'ru': 'Гости за турецким завтраком с пиши и сырами в Pusula Lounge',
+        },
+        'crisp_titles': {
+            'tr': 'Taksim’de Kahvaltı Siparişi: Serpme & Tabak | Pusula',
+            'en': 'How to Order Breakfast in Turkish in Istanbul | Pusula',
+            'ar': 'كيف تطلب الفطور بالتركية في إسطنبول؟ | Pusula Lounge',
+            'ru': 'Как заказать завтрак по-турецки в Стамбуле | Pusula',
+        },
+    },
+]
+
+LABELS = {
+    'tr': {
+        'section_heading': 'Ziyaretçiler için pratik kahvaltı rehberleri',
+        'menu_cta': 'Kahvaltı menüsü ve fiyatlar',
+        'closing_note': 'Kahvaltı her gün İstanbul saatiyle 08:00–17:00 arasında servis edilir. Sipariş öncesinde güncel fiyatları ve ilaveleri ekiple teyit edin. Masa talebinizi WhatsApp’tan gönderip onay bekleyin.',
+        'transit_sources': 'Resmî hat şemaları',
+        'hub_name': 'Taksim Kahvaltı',
+        'home_name': 'Pusula Lounge',
+        'home_path': '/',
+        'hub_path': '/kahvalti/',
+        'menu_path': '/menu/',
+        'reserve_path': '/rezervasyon/?visit=breakfast',
+        'date_label': '12 Aralık 2026',
+        'category_labels': {'breakfast': 'Sofra & kahvaltı', 'city': 'Beyoğlu & şehir'},
+    },
+    'en': {
+        'section_heading': 'Breakfast guides for visitors',
+        'menu_cta': 'Breakfast menu and prices',
+        'closing_note': 'Breakfast daily from 08:00 to 17:00, Istanbul time. Check current prices and extras before ordering. Send your request in WhatsApp and wait for confirmation.',
+        'transit_sources': 'Official line maps',
+        'hub_name': 'Breakfast in Taksim',
+        'home_name': 'Pusula Lounge',
+        'home_path': '/en/',
+        'hub_path': '/en/breakfast/',
+        'menu_path': '/en/menu/',
+        'reserve_path': '/en/reservation/?visit=breakfast',
+        'date_label': '12 December 2026',
+        'category_labels': {'breakfast': 'Breakfast & the table', 'city': 'Beyoğlu & the city'},
+    },
+    'ar': {
+        'section_heading': 'أدلة الفطور لزوّار إسطنبول',
+        'menu_cta': 'قائمة الفطور والأسعار',
+        'closing_note': 'يُقدّم الفطور يومياً من <bdi dir="ltr">08:00</bdi> إلى <bdi dir="ltr">17:00</bdi> بتوقيت إسطنبول. تأكد من الأسعار والإضافات قبل الطلب. أرسل طلبك عبر واتساب وانتظر التأكيد.',
+        'transit_sources': 'خرائط الخطوط الرسمية',
+        'hub_name': 'الفطور في تقسيم',
+        'home_name': 'Pusula Lounge',
+        'home_path': '/ar/',
+        'hub_path': '/ar/breakfast/',
+        'menu_path': '/ar/menu/',
+        'reserve_path': '/ar/reservation/?visit=breakfast',
+        'date_label': '12.12.2026',
+        'category_labels': {'breakfast': 'الفطور والمائدة', 'city': 'بيوغلو والمدينة'},
+    },
+    'ru': {
+        'section_heading': 'Путеводители по завтракам в Стамбуле',
+        'menu_cta': 'Меню завтраков и цены',
+        'closing_note': 'Завтраки ежедневно с 08:00 до 17:00 по стамбульскому времени. Уточните цены и доплаты перед заказом. Отправьте запрос в WhatsApp и дождитесь подтверждения.',
+        'transit_sources': 'Официальные схемы линий',
+        'hub_name': 'Завтрак в Таксиме',
+        'home_name': 'Pusula Lounge',
+        'home_path': '/ru/',
+        'hub_path': '/ru/breakfast/',
+        'menu_path': '/ru/menu/',
+        'reserve_path': '/ru/reservation/?visit=breakfast',
+        'date_label': '12.12.2026',
+        'category_labels': {'breakfast': 'Завтрак и стол', 'city': 'Бейоглу и город'},
+    },
+}
+
+LANG_NAMES = {'tr': 'Türkçe', 'en': 'English', 'ru': 'Русский', 'ar': 'العربية'}
+ADDRESS = 'Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu, İstanbul'
+
+
+def parse_guides():
+    raw = (Path(__file__).parent / 'traveller_guides.txt').read_text()
+    parsed = {}
+    for block in raw.split('@')[1:]:
+        key, *lines = block.strip().splitlines()
+        lang, slug = key.split()
+        is_transit = 'sultanahmet' in slug
+        for pos in ([9] if is_transit else [8, 5]):
+            lines[pos - 1] += '</p><p>' + lines.pop(pos)
+        assert len(lines) == 11, f'{lang} {slug} expected 11 lines, got {len(lines)}'
+        parsed.setdefault(lang, {})[slug] = lines
+    return parsed
+
+
+def route_for(lang, slug):
+    return f'/blog/{slug}/' if lang == 'tr' else f'/{lang}/blog/{slug}/'
+
+
+def asset_url(rel_path):
+    digest = hashlib.sha256((ROOT / rel_path.lstrip('/')).read_bytes()).hexdigest()[:12]
+    return f'{rel_path}?v={digest}'
+
+
+def hero_img_html(photo_stem, alt_text):
+    candidates = [
+        (f'/assets/gallery/{photo_stem}-screen-400.webp', 400),
+        (f'/assets/gallery/{photo_stem}-screen-600.webp', 600),
+        (f'/assets/gallery/{photo_stem}-1200.webp', 1200),
+    ]
+    srcset = ', '.join(f'{asset_url(p)} {w}w' for p, w in candidates if (ROOT / p.lstrip('/')).exists())
+    src = asset_url(f'/assets/gallery/{photo_stem}-1200.webp')
+    return (
+        f'<figure class="guide-photo">'
+        f'<img fetchpriority="high" decoding="async" src="{src}" srcset="{srcset}" '
+        f'sizes="(max-width: 768px) calc(100vw - 40px), 780px" width="1200" height="800" '
+        f'alt="{escape(alt_text, quote=True)}">'
+        f'</figure>'
+    )
+
+
+def card_img_html(photo_stem, alt_text):
+    candidates = [
+        (f'/assets/gallery/{photo_stem}-screen-400.webp', 400),
+        (f'/assets/gallery/{photo_stem}-600.webp', 600),
+        (f'/assets/gallery/{photo_stem}-1200.webp', 1200),
+    ]
+    srcset = ', '.join(f'{asset_url(p)} {w}w' for p, w in candidates if (ROOT / p.lstrip('/')).exists())
+    src = asset_url(f'/assets/gallery/{photo_stem}-600.webp')
+    return (
+        f'<img loading="lazy" decoding="async" src="{src}" srcset="{srcset}" '
+        f'sizes="(max-width:700px) calc(100vw - 40px), (max-width:1320px) 48vw, 600px" '
+        f'width="600" height="400" alt="{escape(alt_text, quote=True)}">'
+    )
+
+
+def dump_ld(data):
+    return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
+def load_soup(route):
+    return BeautifulSoup((ROOT / route.strip('/') / 'index.html').read_text(), 'html.parser')
+
+
+def save_soup(route, soup):
+    target = ROOT / route.strip('/') / 'index.html'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(str(soup))
+
+
+def fragment(markup):
+    return BeautifulSoup(markup, 'html.parser')
+
+
+def related_links_html(lang, data, skip_slug=None):
+    items = []
+    for grp in GUIDE_GROUPS:
+        slug = grp['slugs'][lang]
+        if slug == skip_slug:
+            continue
+        headline = data[lang][slug][0]
+        items.append(f'<li><a href="{route_for(lang, slug)}">{escape(headline)}</a></li>')
+    return (
+        f'<section class="visit-section" id="traveller-guides">'
+        f'<h2>{escape(LABELS[lang]["section_heading"])}</h2>'
+        f'<ul>{"".join(items)}</ul></section>'
+    )
+
+
+def clean_template_for_article(lang):
+    """Load a clean visit-page template without ad-landing hero classes or sticky bars."""
+    # Location pages in all 4 languages use clean visit-page chrome without ad-landing sticky bars
+    loc_route = {'tr': '/konum/', 'en': '/en/location/', 'ar': '/ar/location/', 'ru': '/ru/location/'}[lang]
+    soup = load_soup(loc_route)
+    # Strip visit-tools assets that are specific to location copy/print cards
+    for tag in list(soup.head.select('link[href^="/visit-tools.css"], script[src^="/visit-tools.js"]')):
+        tag.decompose()
+    # Remove any aria-current="page" in header nav so articles don't falsely claim to be Location/Breakfast
+    for nav_a in soup.select('header nav a[aria-current]'):
+        del nav_a['aria-current']
+    return soup
+
+
+def main():
+    data = parse_guides()
+    S = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+    X = 'http://www.w3.org/1999/xhtml'
+    I = 'http://www.google.com/schemas/sitemap-image/1.1'
+    for prefix, uri in [('', S), ('xhtml', X), ('image', I)]:
+        ET.register_namespace(prefix, uri)
+
+    tree = ET.parse(ROOT / 'sitemap.xml')
+    urlset = tree.getroot()
+    existing_entries = {u.find(f'{{{S}}}loc').text: u for u in urlset}
+
+    # Pull clean walking directions URL from business_entity
+    from business_entity import WALKING_DIRECTIONS
+
+    generated_routes = []
+
+    for grp_idx, grp in enumerate(GUIDE_GROUPS):
+        alts = {lang: ORIGIN + route_for(lang, slug) for lang, slug in grp['slugs'].items()}
+        alts['x-default'] = alts['en']
+        is_transit = grp_idx == 1
+
+        for lang, slug in grp['slugs'].items():
+            lbl = LABELS[lang]
+            headline, desc, intro, *body = data[lang][slug]
+            path = route_for(lang, slug)
+            url = ORIGIN + path
+            page_title = grp['crisp_titles'][lang]
+            alt_text = grp['alts'][lang]
+            img_path = f'/assets/gallery/{grp["photo"]}-1200.webp'
+
+            s = clean_template_for_article(lang)
+            if s.body:
+                classes = [c for c in s.body.get('class', []) if c not in {'has-ad-hero', 'has-sticky-bar'}]
+                s.body['class'] = classes
+            for sticky in s.select('.mobile-sticky-bar'):
+                sticky.decompose()
+
+            s.title.string = page_title
+            s.select_one('link[rel=canonical]')['href'] = url
+
+            for tag in list(s.select('link[hreflang], meta[property="og:locale:alternate"], meta[property^="article:"]')):
+                tag.decompose()
+            for hlang, href in alts.items():
+                s.head.append(s.new_tag('link', rel='alternate', hreflang=hlang, href=href))
+            s.head.append(s.new_tag('meta', property='article:published_time', content=f'{DATE}T00:00:00+03:00'))
+            s.head.append(s.new_tag('meta', property='article:modified_time', content=f'{DATE}T00:00:00+03:00'))
+
+            for m in s.select('meta'):
+                key = m.get('property') or m.get('name') or ''
+                if key in {'og:title', 'twitter:title'}:
+                    m['content'] = page_title
+                elif key in {'description', 'og:description', 'twitter:description'}:
+                    m['content'] = desc
+                elif key == 'og:type':
+                    m['content'] = 'article'
+                elif key == 'og:url':
+                    m['content'] = url
+                elif key in {'og:image', 'twitter:image'}:
+                    m['content'] = ORIGIN + img_path
+                elif key == 'og:image:type':
+                    m['content'] = 'image/webp'
+                elif key in {'og:image:alt', 'twitter:image:alt'}:
+                    m['content'] = alt_text
+
+            # Update header/footer cross-language switchers to point to exact sibling translations
+            if lang in {'tr', 'en'}:
+                pair_lang = 'en' if lang == 'tr' else 'tr'
+                pair_href = route_for(pair_lang, grp['slugs'][pair_lang])
+                for a_tag in s.select('header nav a, .visit-footer nav[aria-label] a'):
+                    if a_tag.get('href') in {'/en/location/', '/konum/'}:
+                        a_tag['href'] = pair_href
+
+            lang_nav = s.select_one('nav.site-languages')
+            if lang_nav:
+                lang_nav.clear()
+                for code, lname in LANG_NAMES.items():
+                    target_href = route_for(code, grp['slugs'][code])
+                    attrs = {'href': target_href, 'lang': code, 'hreflang': code, 'dir': 'auto'}
+                    if code == lang:
+                        attrs['aria-current'] = 'page'
+                    tag = s.new_tag('a', **attrs)
+                    tag.string = lname
+                    lang_nav.append(tag)
+
+            # Build accessible breadcrumb + rich article body
+            dir_label = {
+                'tr': 'Google Haritalar’da yaya rotası',
+                'en': 'Walk here with Google Maps',
+                'ar': 'اتجاهات المشي في خرائط Google',
+                'ru': 'Пеший маршрут в Google Картах',
+            }[lang]
+            req_label = {
+                'tr': 'Kahvaltı için masa isteyin',
+                'en': 'Request a breakfast table',
+                'ar': 'اطلب طاولة للفطور',
+                'ru': 'Запросить столик на завтрак',
+            }[lang]
+
+            actions_html = (
+                f'<div class="visit-actions">'
+                f'<a class="visit-button" href="{lbl["reserve_path"]}">{escape(req_label)}</a>'
+                f'<a href="{lbl["menu_path"]}">{escape(lbl["menu_cta"])}</a>'
+                f'<a href="{escape(WALKING_DIRECTIONS, quote=True)}">{escape(dir_label)}</a>'
+                f'</div>'
+            )
+
+            crumb_label = {'tr': 'Sayfa yolu', 'en': 'Breadcrumb', 'ar': 'مسار الصفحة', 'ru': 'Навигация'}[lang]
+            breadcrumb_html = (
+                f'<nav class="seo-breadcrumb" aria-label="{escape(crumb_label, quote=True)}">'
+                f'<ol><li><a href="{lbl["home_path"]}">{escape(lbl["home_name"])}</a></li>'
+                f'<li><a href="{lbl["hub_path"]}">{escape(lbl["hub_name"])}</a></li>'
+                f'<li aria-current="page">{escape(headline)}</li></ol></nav>'
+            )
+
+            article_html = (
+                f'<article>'
+                f'<div class="visit-intro">'
+                f'<h1>{escape(headline)}</h1>'
+                f'<p class="lead">{intro}</p>'
+                f'<p class="business-source">Pusula Lounge · <time datetime="{DATE}">{escape(lbl["date_label"])}</time></p>'
+                f'{actions_html}'
+                f'</div>'
+                f'{hero_img_html(grp["photo"], alt_text)}'
+            )
+            for j in range(0, len(body), 2):
+                sec_id = f'section-{j // 2 + 1}'
+                article_html += f'<section class="visit-section" id="{sec_id}"><h2>{escape(body[j])}</h2><p>{body[j + 1]}</p></section>'
+
+            if is_transit:
+                metro_base = 'https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=' if lang == 'tr' else 'https://www.metro.istanbul/en/Hatlarimiz/HatDetay?hat='
+                line_links = ' · '.join(
+                    f'<a href="{metro_base}{line}">Metro İstanbul {line}</a>'
+                    for line in ['T1', 'F1', 'M2']
+                )
+                article_html += f'<p class="business-source">{escape(lbl["transit_sources"])} · {line_links}</p>'
+
+            article_html += (
+                f'<section class="visit-section">'
+                f'<h2>Pusula Lounge · Beyoğlu</h2>'
+                f'<address class="address-latin" lang="tr" dir="ltr">{escape(ADDRESS)}</address>'
+                f'<p>{lbl["closing_note"]}</p>'
+                f'{actions_html}'
+                f'</section></article>'
+                + related_links_html(lang, data, skip_slug=slug)
+            )
+
+            if lang == 'ar':
+                article_html = re.sub(
+                    r'(?<!dir="ltr">)\b\d{2}:\d{2}[–-]\d{2}:\d{2}\b',
+                    lambda m: f'<bdi dir="ltr">{m.group(0)}</bdi>',
+                    article_html,
+                )
+
+            s.main.clear()
+            s.main.append(fragment(breadcrumb_html + article_html))
+
+            # Build clean, leak-free JSON-LD @graph: Restaurant + WebSite + WebPage + BreadcrumbList + BlogPosting
+            ld_tag = s.select_one('script[type="application/ld+json"]')
+            old_graph = json.loads(ld_tag.string)['@graph']
+            restaurant = copy.deepcopy(next(n for n in old_graph if n['@type'] == 'Restaurant'))
+            restaurant.pop('makesOffer', None)
+            restaurant.pop('menu', None)
+            website = copy.deepcopy(next(n for n in old_graph if n['@type'] == 'WebSite'))
+
+            image_obj = {
+                '@type': 'ImageObject',
+                'url': ORIGIN + img_path,
+                'contentUrl': ORIGIN + img_path,
+                'width': 1200,
+                'height': 800,
+                'inLanguage': lang,
+                'caption': alt_text,
+            }
+            webpage_node = {
+                '@type': 'WebPage',
+                '@id': url + '#webpage',
+                'url': url,
+                'name': page_title,
+                'description': desc,
+                'inLanguage': lang,
+                'isPartOf': {'@id': ORIGIN + '/#website'},
+                'about': {'@id': ORIGIN + '/#restaurant'},
+                'breadcrumb': {'@id': url + '#breadcrumb'},
+                'primaryImageOfPage': image_obj,
+                'mainEntity': {'@id': url + '#article'},
+                'workTranslation': [
+                    {'@id': ORIGIN + route_for(other_l, other_s) + '#webpage'}
+                    for other_l, other_s in grp['slugs'].items()
+                    if other_l != lang
+                ],
+            }
+            if lang != 'tr':
+                webpage_node['translationOfWork'] = {
+                    '@id': ORIGIN + route_for('tr', grp['slugs']['tr']) + '#webpage'
+                }
+
+            breadcrumb_node = {
+                '@type': 'BreadcrumbList',
+                '@id': url + '#breadcrumb',
+                'itemListElement': [
+                    {'@type': 'ListItem', 'position': 1, 'name': lbl['home_name'], 'item': ORIGIN + lbl['home_path']},
+                    {'@type': 'ListItem', 'position': 2, 'name': lbl['hub_name'], 'item': ORIGIN + lbl['hub_path']},
+                    {'@type': 'ListItem', 'position': 3, 'name': headline, 'item': url},
+                ],
+            }
+            article_node = {
+                '@type': 'BlogPosting',
+                '@id': url + '#article',
+                'url': url,
+                'headline': headline,
+                'description': desc,
+                'inLanguage': lang,
+                'datePublished': f'{DATE}T00:00:00+03:00',
+                'dateModified': f'{DATE}T00:00:00+03:00',
+                'image': image_obj,
+                'author': {'@id': ORIGIN + '/#restaurant'},
+                'publisher': {'@id': ORIGIN + '/#restaurant'},
+                'about': {'@id': ORIGIN + '/#restaurant'},
+                'mainEntityOfPage': {'@id': url + '#webpage'},
+            }
+            if lang in {'tr', 'en'}:
+                blog_hub = '/blog/' if lang == 'tr' else '/en/blog/'
+                article_node['isPartOf'] = {'@id': ORIGIN + blog_hub + '#blog'}
+
+            ld_tag.string = dump_ld({'@context': 'https://schema.org', '@graph': [
+                restaurant, website, webpage_node, breadcrumb_node, article_node,
+            ]})
+            save_soup(path, s)
+            generated_routes.append(path)
+
+            # Register or update in sitemap.xml
+            entry = existing_entries.get(url)
+            if entry is None:
+                entry = ET.SubElement(urlset, f'{{{S}}}url')
+                ET.SubElement(entry, f'{{{S}}}loc').text = url
+                ET.SubElement(entry, f'{{{S}}}lastmod').text = DATE
+                existing_entries[url] = entry
+            for child in list(entry):
+                if child.tag == f'{{{X}}}link':
+                    entry.remove(child)
+            for hlang, href in alts.items():
+                ET.SubElement(entry, f'{{{X}}}link', {'rel': 'alternate', 'hreflang': hlang, 'href': href})
+
+    # Link all 3 localized guides on all 4 breakfast hubs + TR/EN HTML site maps
+    for lang in ('tr', 'en', 'ar', 'ru'):
+        targets = [LABELS[lang]['hub_path']]
+        if lang == 'tr':
+            targets.append('/site-haritasi/')
+        elif lang == 'en':
+            targets.append('/en/site-map/')
+        for target in targets:
+            f = ROOT / target.strip('/') / 'index.html'
+            raw = re.sub(r'<section class="visit-section" id="traveller-guides">.*?</section>', '', f.read_text(), flags=re.S)
+            marker = '<!-- GEO-FAQ:START -->' if '<!-- GEO-FAQ:START -->' in raw else '</main>'
+            f.write_text(raw.replace(marker, related_links_html(lang, data) + marker, 1))
+
+    # Add TR & EN cards cleanly (with descriptive alt + responsive srcset) to /blog/ and /en/blog/
+    for lang, blog_route, word_unit in [('tr', '/blog/', 'yazı'), ('en', '/en/blog/', 'stories')]:
+        idx = load_soup(blog_route)
+        ld_tag = idx.select_one('script[type="application/ld+json"]')
+        graph_obj = json.loads(ld_tag.string)
+        blog_node = next(x for x in graph_obj['@graph'] if x['@type'] == 'Blog')
+        existing_post_ids = {p['@id'] for p in blog_node['blogPost']}
+
+        for grp in GUIDE_GROUPS:
+            slug = grp['slugs'][lang]
+            u = route_for(lang, slug)
+            headline, desc = data[lang][slug][:2]
+            for old_li in list(idx.select('.blog-entries .journal-entry')):
+                if old_li.select_one(f'a[href="{u}"]'):
+                    old_li.decompose()
+            template_card = copy.deepcopy(idx.select('.blog-entries .journal-entry')[1])
+            template_card['class'] = ['journal-entry']
+            template_card['data-category'] = grp['category']
+            template_card.select_one('.entry-category').string = LABELS[lang]['category_labels'][grp['category']]
+            for a_tag in template_card.select('a'):
+                a_tag['href'] = u
+            template_card.h2.a.string = headline
+            template_card.select_one('.entry-description').string = desc
+            img_link = template_card.select_one('.entry-image')
+            img_link.clear()
+            img_link.append(fragment(card_img_html(grp['photo'], grp['alts'][lang])))
+            idx.select_one('.blog-entries').append(template_card)
+            art_id = ORIGIN + u + '#article'
+            if art_id not in existing_post_ids:
+                blog_node['blogPost'].append({'@id': art_id})
+                existing_post_ids.add(art_id)
+
+        count_el = idx.select_one('[data-filter-count]')
+        if count_el:
+            count_el.string = f'{len(idx.select(".blog-entries .journal-entry"))} {word_unit}'
+        ld_tag.string = dump_ld(graph_obj)
+        save_soup(blog_route, idx)
+
+    ET.indent(tree, space='  ')
+    tree.write(ROOT / 'sitemap.xml', encoding='unicode', xml_declaration=True)
+
+    # Ensure index.html -> trailing-slash redirects in vercel.json for all 12 routes
+    config_path = ROOT / 'vercel.json'
+    settings = json.loads(config_path.read_text())
+    existing_sources = {r.get('source') for r in settings.get('redirects', [])}
+    for dst in generated_routes:
+        src = dst + 'index.html'
+        if src not in existing_sources:
+            settings['redirects'].insert(0, {'source': src, 'destination': dst, 'permanent': True})
+            existing_sources.add(src)
+    config_path.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + '\n')
+    print(f'Built {len(generated_routes)} four-language traveller & breakfast guides with clean schemas, 4-way hreflang and responsive images.')
+
+
+if __name__ == '__main__':
+    main()

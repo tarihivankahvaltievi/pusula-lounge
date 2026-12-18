@@ -27,7 +27,7 @@ for page in sorted(root.rglob('*.html')):
     original = page.read_text()
     if '</head>' not in original:
         continue
-    updated = re.sub(r'<script src="/ads-measurement\.js\?[^"]*"[^>]*></script>\n?', '', original)
+    updated = re.sub(r'<script\b[^>]*\bsrc="/ads-measurement\.js(?:\?[^"]*)?"[^>]*></script>\n?', '', original)
     updated = updated.replace('</head>', script + '\n</head>', 1)
     if updated != original:
         page.write_text(updated)
@@ -43,6 +43,9 @@ for page in sorted(root.rglob('*.html')):
     soup = BeautifulSoup(page.read_text(), 'html.parser')
     for tag in soup.select('script[src][integrity]'):
         active_hashes.update(tag['integrity'].split())
+    for spec in soup.select('script[type="speculationrules"]'):
+        spec_digest = hashlib.sha256((spec.string or '').encode('utf-8'))
+        active_hashes.add('sha256-' + base64.b64encode(spec_digest.digest()).decode())
 active_hashes.add(integrity)
 
 config = root / 'vercel.json'

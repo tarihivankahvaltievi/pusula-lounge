@@ -39,11 +39,12 @@ def image(s,i,lazy=True):
   variants.insert(0,'/assets/gallery/'+s[3]+'-screen-400.webp')
  srcset=', '.join(f'{asset_url(candidate)} {Image.open(R/candidate.lstrip("/")).width}w' for candidate in variants)
  return f'<img src="{path}" srcset="{srcset}" sizes="(max-width:700px) calc(100vw - 40px), (max-width:1320px) 48vw, 600px" width="{w}" height="{h}" alt="{e(s[5][i])}" decoding="async" '+('loading="lazy"' if lazy else 'fetchpriority="high"')+'>'
-def nav(en):
+def nav(en,is_index=False):
  prefix='/en/' if en else '/';r='/en/reservation/' if en else '/rezervasyon/';loc='/en/location/' if en else '/konum/'
- return f'<a href="{prefix}">'+('Home' if en else 'Ana sayfa')+f'</a><a href="{prefix}menu/">'+('Breakfast menu' if en else 'Kahvaltı menüsü')+f'</a><a href="{loc}">'+('Find us' if en else 'Konum')+f'</a><a href="{prefix}blog/" aria-current="page">'+('Journal' if en else 'Günlük')+f'</a><a class="journal-book" href="{r}">'+('Request a table' if en else 'Rezervasyon')+'</a>'
-def header(en,pair):
- n=nav(en)+f'<a href="{pair}" lang="'+('tr' if en else 'en')+'">'+('Türkçe' if en else 'English')+'</a>'
+ current=' aria-current="page"' if is_index else ''
+ return f'<a href="{prefix}">'+('Home' if en else 'Ana sayfa')+f'</a><a href="{prefix}menu/">'+('Breakfast menu' if en else 'Kahvaltı menüsü')+f'</a><a href="{loc}">'+('Find us' if en else 'Konum')+f'</a><a href="{prefix}blog/"{current}>'+('Journal' if en else 'Günlük')+f'</a><a class="journal-book" href="{r}">'+('Request a table' if en else 'Rezervasyon')+'</a>'
+def header(en,pair,is_index=False):
+ n=nav(en,is_index=is_index)+f'<a href="{pair}" lang="'+('tr' if en else 'en')+'">'+('Türkçe' if en else 'English')+'</a>'
  return '<header class="journal-header"><a class="journal-brand" href="'+('/en/' if en else '/')+'" aria-label="Pusula Lounge '+('home' if en else 'ana sayfa')+'"><img src="/assets/pusula-lounges-logo-fast-320.webp" width="78" height="78" alt=""><span><strong>Pusula Lounge</strong>Beyoğlu · İstanbul</span></a><nav class="journal-nav" aria-label="'+('Main navigation' if en else 'Ana menü')+'">'+n+'</nav><details class="journal-mobile"><summary>'+('Menu' if en else 'Menü')+'</summary><nav aria-label="'+('Mobile navigation' if en else 'Mobil menü')+'">'+n+'</nav></details></header>'
 # Copy source assets rather than editing generated output only.
 for filename in ['blog.css','blog.js']:shutil.copyfile(HERE/'editorial'/filename,R/filename)
@@ -108,7 +109,7 @@ for en in [False,True]:
  docs['index']=doc
  for key,doc in docs.items():
   s=next((x for x in SUBJECTS if x[0]==key),None);pair=route(s,not en) if s else ('/blog/' if en else '/en/blog/')
-  doc.select_one('.visit-header').replace_with(fragment(header(en,pair)))
+  doc.select_one('.visit-header').replace_with(fragment(header(en,pair,is_index=(key=='index'))))
   generic_menu_labels={'Menu','Menu & prices','Explore the menu','Pusula Lounge menu'} if en else {'Menü','Menü ve fiyatlar','Menüyü inceleyin','Pusula Lounge menüsü'}
   for menu_link in doc.select('a[href="'+prefix+'menu/"]'):
    if menu_link.get_text(' ',strip=True) in generic_menu_labels:
