@@ -28,6 +28,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/menu/</loc>
@@ -39,6 +43,10 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/rezervasyon/</loc>
@@ -53,6 +61,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-600.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/kahvalti/</loc>
@@ -103,6 +115,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/menu/</loc>
@@ -114,6 +130,10 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/breakfast/</loc>
@@ -197,6 +217,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-600.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ru/reservation/</loc>
@@ -211,6 +235,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-600.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ko/reservation/</loc>
@@ -225,6 +253,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-600.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ar/reservation/</loc>
@@ -239,6 +271,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-600.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh/reservation/</loc>
@@ -253,6 +289,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-600.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksimde-kahvalti-plani/</loc>
@@ -526,6 +566,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ru/location/</loc>
@@ -546,6 +590,10 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ar/</loc>
@@ -575,6 +623,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ar/location/</loc>
@@ -595,6 +647,10 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksimde-aksam-yemegi-waffle-kahve/</loc>
@@ -982,6 +1038,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh/menu/</loc>
@@ -993,6 +1053,10 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ko/</loc>
@@ -1022,6 +1086,10 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ko/menu/</loc>
@@ -1033,5 +1101,369 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fr/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/id/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fil/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh-tw/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fr/menu/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/menu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/id/menu/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/menu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fil/menu/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/menu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh-tw/menu/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/menu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/menu/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/menu/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/menu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fr/reservation/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/reservation/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/id/reservation/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/reservation/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fil/reservation/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/reservation/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh-tw/reservation/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/reservation/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/reservation/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/reservation/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/reservation/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/reservation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/reservation/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ko/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fr/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/id/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fil/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh-tw/blog/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ko/blog/van-breakfast/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/van-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh/blog/van-breakfast/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/van-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fr/blog/van-breakfast/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/van-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/id/blog/van-breakfast/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/van-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fil/blog/van-breakfast/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/van-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh-tw/blog/van-breakfast/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/van-breakfast/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/van-breakfast/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ko/blog/istiklal-evening/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh/blog/istiklal-evening/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fr/blog/istiklal-evening/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/id/blog/istiklal-evening/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/fil/blog/istiklal-evening/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/" />
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/istiklal-evening/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/" />
   </url>
 </urlset>

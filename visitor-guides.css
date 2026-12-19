@@ -1,0 +1,15 @@
+.locale-picker > div { max-height: min(55vh, 420px); overflow-y: auto; width: 174px }
+.visitor-guide { display: block; margin: 16px auto; color: inherit; text-underline-offset: 4px }
+.guide { background: #fff8e9; color: #18392d; font: 18px/1.65 system-ui,sans-serif; margin: 0; overflow-wrap: anywhere }
+.guide a { color: inherit; text-underline-offset: .22em }
+.guide header { background: #ffce42; border-bottom: 2px solid; padding: 14px 5% }
+.guide nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px }
+.guide header strong { font: bold 26px Georgia,serif; margin-inline-end: auto }
+.guide main, .guide footer { max-width: 740px; margin: 40px auto; padding: 0 6% }
+.guide h1, .guide h2 { font: bold clamp(27px,4vw,36px)/1.22 Georgia,serif; margin: 1.2em 0 .5em; text-wrap: balance }
+.guide h1 { font-size: clamp(34px,5vw,58px); margin-top: .45em }
+.guide img { width: 100%; aspect-ratio: 2/1; object-fit: cover; border-radius: 14px; margin-top: 18px }
+.guide main > p:first-of-type { font-size: 1.17em }
+.guide main nav { border-block: 1px solid #b8bfa9; padding: 22px 0; margin: 34px 0 }
+.guide main nav a:first-child { background: #18392d; color: #fff8e9; padding: 10px 22px; border-radius: 30px; text-decoration: none }
+.guide footer { font-size: 16px }

@@ -15,7 +15,7 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8875';
       page.on('response', response => {
         if(response.status() >= 400) errors.push(response.url());
       });
-      for (const lang of ['tr','en','ru','ar','ko','zh']) {
+      for (const lang of ['tr','en','ru','ar','ko','zh','zh-tw','fr','id','fil']) {
         const home = lang === 'tr' ? '/' : '/'+lang+'/';
         const book = lang === 'tr' ? '/rezervasyon/' : home+'reservation/';
         await page.goto(base+home);
@@ -32,7 +32,7 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8875';
           const toggle = page.locator('.menu-toggle');
           const caption = await toggle.textContent();
           await toggle.click();
-          assert.equal(await page.locator('.site-menu .locale-picker a').count(),5);
+          assert.equal(await page.locator('.site-menu .locale-picker a').count(),9);
           await page.keyboard.press('Escape');
           assert.equal((await toggle.textContent()).trim(),caption.trim());
         }
@@ -60,14 +60,15 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8875';
         assert.equal(await page.locator('#menemenler .menu-item:visible').count(),7);
         await page.locator('.menu-end .visit-button').click();
         await page.waitForURL(base+book+'?visit=breakfast');
+        await page.waitForLoadState('domcontentloaded');
         assert.equal(await page.locator('#visit-type').inputValue(),'breakfast');
         assert.equal(await page.locator('.reservation-header .brand').evaluate(el=>el.pathname),home);
-        assert.equal(await page.locator('.language-switch a[href$="?visit=breakfast"]').count(),6);
+        assert.equal(await page.locator('.language-switch a[href$="?visit=breakfast"]').count(),10);
         assert.deepEqual(errors,[],lang+' at '+width);
       }
       await page.close();
     }
-    console.log('PASS 24 localized home, gallery, menu, reservation and single responsive preload checks.');
+    console.log('PASS 40 localized home, gallery, menu, reservation and single responsive preload checks.');
   } finally {
     await browser.close();
   }

@@ -69,3 +69,53 @@
 - [Turkish Breakfast Guide: Menemen, Gözleme & Pişi · Pusula](https://www.pusulalounge.com/en/breakfast-guide/)
 - [Taksim’de Sofra ve Ziyaret Rehberi · Pusula Lounge](https://www.pusulalounge.com/blog/)
 - [Taksim Food & Visit Journal · Pusula Lounge](https://www.pusulalounge.com/en/blog/)
+
+## Localized visitor guides
+
+### 한국어
+- [Pusula Lounge](https://www.pusulalounge.com/ko/)
+- [메뉴](https://www.pusulalounge.com/ko/menu/)
+- [예약](https://www.pusulalounge.com/ko/reservation/)
+- [탁심 여행 가이드](https://www.pusulalounge.com/ko/blog/)
+- [탁심에서 아침 식사, 반 지역식 한상과 1인 접시 중 뭘 고를까?](https://www.pusulalounge.com/ko/blog/van-breakfast/)
+- [이스티클랄 거리 산책 후 저녁과 와플 즐기기](https://www.pusulalounge.com/ko/blog/istiklal-evening/)
+
+### 简体中文
+- [Pusula Lounge](https://www.pusulalounge.com/zh/)
+- [菜单](https://www.pusulalounge.com/zh/menu/)
+- [订位](https://www.pusulalounge.com/zh/reservation/)
+- [塔克西姆美食指南](https://www.pusulalounge.com/zh/blog/)
+- [在塔克西姆吃早餐，选凡城双人套餐还是单人餐盘？](https://www.pusulalounge.com/zh/blog/van-breakfast/)
+- [独立大街散步后，到哪里吃晚餐和华夫饼？](https://www.pusulalounge.com/zh/blog/istiklal-evening/)
+
+### Français
+- [Pusula Lounge](https://www.pusulalounge.com/fr/)
+- [Carte](https://www.pusulalounge.com/fr/menu/)
+- [Réserver](https://www.pusulalounge.com/fr/reservation/)
+- [Guides de Taksim](https://www.pusulalounge.com/fr/blog/)
+- [Que commander au petit-déjeuner à Taksim ?](https://www.pusulalounge.com/fr/blog/van-breakfast/)
+- [Une soirée près d’İstiklal, du dîner à la gaufre](https://www.pusulalounge.com/fr/blog/istiklal-evening/)
+
+### Bahasa Indonesia
+- [Pusula Lounge](https://www.pusulalounge.com/id/)
+- [Menu](https://www.pusulalounge.com/id/menu/)
+- [Reservasi](https://www.pusulalounge.com/id/reservation/)
+- [Panduan Taksim](https://www.pusulalounge.com/id/blog/)
+- [Sarapan di Taksim, pilih paket Van atau porsi sendiri?](https://www.pusulalounge.com/id/blog/van-breakfast/)
+- [Makan malam dan menikmati wafel di dekat İstiklal](https://www.pusulalounge.com/id/blog/istiklal-evening/)
+
+### Filipino
+- [Pusula Lounge](https://www.pusulalounge.com/fil/)
+- [Menu](https://www.pusulalounge.com/fil/menu/)
+- [Magpareserba](https://www.pusulalounge.com/fil/reservation/)
+- [Gabay sa Taksim](https://www.pusulalounge.com/fil/blog/)
+- [Almusal sa Taksim, panghatian o tig-isang plato?](https://www.pusulalounge.com/fil/blog/van-breakfast/)
+- [Hapunan at waffle malapit sa İstiklal](https://www.pusulalounge.com/fil/blog/istiklal-evening/)
+
+### 繁體中文
+- [Pusula Lounge](https://www.pusulalounge.com/zh-tw/)
+- [菜單](https://www.pusulalounge.com/zh-tw/menu/)
+- [訂位](https://www.pusulalounge.com/zh-tw/reservation/)
+- [塔克西姆美食指南](https://www.pusulalounge.com/zh-tw/blog/)
+- [在塔克西姆吃早餐，選凡城雙人套餐還是單人餐盤？](https://www.pusulalounge.com/zh-tw/blog/van-breakfast/)
+- [獨立大街散步後，到哪裡吃晚餐和鬆餅？](https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/)
