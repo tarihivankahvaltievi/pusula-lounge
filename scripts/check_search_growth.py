@@ -38,7 +38,7 @@ def check(base):
     assert not menu.select('.menu-visit,.menu-budget') and len(menu.select('h1')) == 1
     assert menu.select_one('.menu-end a[href="/rezervasyon/?visit=breakfast"]')
     assert menu.select_one('.menu-end a[href="/konum/"]')
-    assert menu.select_one('main > .category-nav:first-child')
+    assert menu.select_one('main > .seo-breadcrumb + .category-nav')
 check(root)
 with tempfile.TemporaryDirectory(prefix='pusula-prices-') as tmp:
     target=Path(tmp)

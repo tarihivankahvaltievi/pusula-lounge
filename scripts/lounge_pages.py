@@ -139,70 +139,63 @@ def localize_home(s, lang, price):
 def menu_body(source, lang, items, asset_url):
     c = COPY[lang]
     home, menu, book, breakfast, location = paths(lang)
-    groups = source.select('.menu-section')
-    assert len(groups) == len(c['categories']) == 4
-    if items:
-        assert set(items) == {row['id'] for row in source.select('.menu-item')}
-    links = ''.join(f'<a href="#{section["id"]}">{e(title)}</a>' for section,title in zip(groups,c['categories']))
-    markup = f'''<body id="top">
-<a class="skip-link" href="#kahvalti">{c["skip"]}</a>
-<header class="menu-header"><div class="header-wrap">
-<a class="brand" href="{home}" aria-label="Pusula Lounge · {c["home"]}"><img src="{LOGO}" width="62" height="58" alt="Pusula Lounge"></a>
-<div><h1>{c["menuTitle"]}</h1><p>{c["daily"]} <bdi dir="ltr">08:00–17:00</bdi></p></div>
-{switcher(lang, MENUS)}
-</div></header>
-<main id="content">
-<nav class="category-nav" aria-label="{c["menu"]}"><div class="category-inner">{links}</div></nav>
-<div class="menu-search" id="menu-search">
-<form class="search-form" role="search"><label class="sr-only" for="menu-query">{c["search"]}</label>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
-<input type="search" id="menu-query" placeholder="{c["search"]}" autocomplete="off" enterkeyhint="search">
-<button class="clear-search" aria-label="{c["clear"]}" type="reset" hidden>×</button></form>
-<button class="view-toggle" type="button" aria-pressed="false"><span aria-hidden="true"></span>{c["prices"]}</button>
-<p class="search-status" role="status" data-label="{c["results"]}"></p></div>
-<div class="menu-book">
-<div class="search-empty" data-nosnippet hidden><h2>{c["empty"]}</h2><button type="button">{c["reset"]}</button></div>'''
-    gallery = '/assets/gallery/kahvalti-sofrasi'
-    srcset = ', '.join(asset_url(gallery+suffix+'.webp')+f' {width}w' for suffix,width in
-                        [('-screen-400',400),('-screen-600',600),('-1200',1200)])
-    avif = ', '.join(asset_url('/assets/hero-sofra-'+suffix+'.avif')+f' {width}w'
-                     for suffix,width in [('480',480),('800',800),('fast',1600)])
-    sizes = '(max-width: 940px) 96vw, 900px'
-    for section,title in zip(groups,c['categories']):
-        key = section['id']
-        markup += f'\n<section class="menu-section" id="{key}" aria-labelledby="{key}-title">'
-        if key == 'kahvalti':
-            markup += f'<picture><source type="image/avif" srcset="{avif}" sizes="{sizes}"><img class="spread" src="{asset_url(gallery+"-1200.webp")}" srcset="{srcset}" sizes="{sizes}" width="1200" height="800" fetchpriority="high" alt="{c["photo"]}"></picture>'
-        markup += f'<h2 id="{key}-title">{e(title)}</h2>'
-        if key in c['dishNotes']:
-            dish = 'gozleme' if key == 'gozlemeler' else 'menemen'
-            src = asset_url(f'/assets/menu/{dish}-crop-160.webp')
-            markup += (f'<p class="dish-intro"><img src="{src}" width="72" height="72" alt="" loading="lazy" decoding="async">'
-                       f'{e(c["dishNotes"][key])}</p>')
-        markup += '<ul class="items">\n'
-        for row in section.select('.menu-item'):
-            slug = row['id']
-            name,desc = items[slug] if items else (row.h3.text,row.select_one('.item-detail p').text)
-            price = row.select_one('.price')
-            portion = row.select_one('.portion-prices')
-            if portion:
-                for small,people in zip(portion.select('span > small'),c['people']):
-                    small.string = people
-                if lang != 'tr':
-                    for b in portion.select('b'):
-                        b.contents[0].replace_with(b.contents[0].replace('.',','))
-            markup += (f'<li class="menu-item" id="{slug}"><div class="item-heading"><h3>{e(name)}</h3>{price or ""}</div>'
-                       f'{portion or ""}<div class="item-detail"><p>{e(desc)}</p></div></li>\n')
-        markup += '</ul></section>'
+    template = BeautifulSoup((HERE/'menu_template.html.in').read_text(),'html.parser')
+    one = template.select_one
+    one('.brand')['href'] = home
+    one('.brand')['aria-label'] = 'Pusula Lounge · '+c['home']
+    one('.skip-link').string = c['skip']
+    one('.seo-breadcrumb a')['href'] = home
+    one('.seo-breadcrumb a').string = c['home']
+    one('.seo-breadcrumb')['aria-label'] = c['home']
+    one('h1').string = 'Kahvaltı Menüsü ve Fiyatlar' if lang=='tr' else c['menuTitle']
+    one('.category-nav')['aria-label'] = c['menu']
+    one('.search-toggle')['aria-label'] = c['search']
+    one('.search-toggle span').string = dict(tr='Ara',en='Search',ru='Поиск',ar='بحث',ko='검색',zh='搜索')[lang]
+    one('.search-form label').string = c['search']
+    one('#menu-query')['placeholder'] = c['search']+'…'
+    one('.clear-search').string = c['clear']
+    one('.search-status')['data-label'] = c['results']
+    one('.search-empty h2').string = c['empty']
+    one('.search-empty button').string = c['reset']
+    one('.view-toggle-label').string = 'Sadece fiyatları göster' if lang=='tr' else c['prices']
+    if lang != 'tr':
+        one('.search-empty p').decompose()
+        one('.menu-options > span').string = '₺ / TRY'
+        one('.menu-info').clear()
+        one('.menu-info').append(BeautifulSoup(f'<span>{c["categories"][0]} <strong>{c["daily"]} <bdi dir="ltr">08:00–17:00</bdi></strong></span>', 'html.parser'))
+        one('.omelet-story').decompose()
+        for photo in template.select('[role=img]'):
+            photo.attrs.pop('aria-label',None)
+            photo.attrs.pop('role',None)
+            photo['aria-hidden']='true'
+    assert len(template.select('.menu-item')) == len(source.select('.menu-item')) == 19
+    for section,link,title in zip(template.select('.menu-section'),template.select('.category-inner a'),c['categories']):
+        section.h2.string = link.string = title
+        if lang != 'tr' and section.aside:
+            section.aside.p.span.string = c['dishNotes'][section['id']]
+    for row in template.select('.menu-item'):
+        slug = row['id']
+        original = source.find(id=slug)
+        row.h3.string,row.p.string = items[slug] if items else (original.h3.text,original.p.text)
+        for target,value in zip(row.select('.price,.portion-prices b'), original.select('.price,.portion-prices b')):
+            target.replace_with(BeautifulSoup(str(value),'html.parser'))
+    for tag in template.select('[lang]'):
+        tag['lang']=lang
+    for small,people in zip(template.select('.portion-prices span > small'),c['people']):
+        small.string = people
+    if lang!='tr':
+        for b in template.select('.portion-prices b'):
+            b.contents[0].replace_with(b.contents[0].replace('.',','))
+    markup = str(template.body).split('</main>')[0]
     guide = '/blog/taksimde-menemen-gozleme/' if lang == 'tr' else '/en/blog/menemen-and-gozleme-taksim/' if lang == 'en' else breakfast
-    markup += f'''</div>
+    markup += f'''
 <!-- RESERVATION-DISCOVERY:START --><section class="menu-end">
 <p>{c["allergy"]}</p><a class="visit-button" href="{book}?visit=breakfast">{c["book"]} ↗</a>
 <a href="{e(location)}">{c["directions"]}</a>
 <a href="{guide}">{c["guide"] if lang not in ("ko","zh") else c["breakfast"]}</a>
 </section><!-- RESERVATION-DISCOVERY:END -->
 </main>
-<footer class="menu-footer"><a href="{home}">Pusula Lounge</a> · {c["open"]}
+<footer class="classic-footer"><a href="{home}">Pusula Lounge</a> · {c["open"]}
 <address lang="tr" dir="ltr">{ADDRESS}</address>
 <a dir="ltr" href="tel:+905078162994">+90 507 816 29 94</a> · <a href="#top">{c["back"]} ↑</a></footer>
 <script defer src="/menu/menu.js"></script></body>'''

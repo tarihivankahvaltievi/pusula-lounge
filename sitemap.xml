@@ -39,9 +39,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
-    <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/rezervasyon/</loc>
@@ -117,9 +114,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
-    <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/breakfast/</loc>
@@ -552,9 +546,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
-    <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ar/</loc>
@@ -604,9 +595,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
-    <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksimde-aksam-yemegi-waffle-kahve/</loc>
@@ -1005,9 +993,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
-    <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ko/</loc>
@@ -1048,8 +1033,5 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
-    <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
-    </image:image>
   </url>
 </urlset>
