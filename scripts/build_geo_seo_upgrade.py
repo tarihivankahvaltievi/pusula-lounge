@@ -384,7 +384,7 @@ def extract_defined_terms(soup, base_url):
 def enrich_page_schema(text, rel_path, faq_pairs=None):
     soup = BeautifulSoup(text, 'html.parser')
     lang = soup.html.get('lang', 'tr') if soup.html else 'tr'
-    main = soup.find('main') or soup.find('article')
+    main = soup.find('article') or soup.find('main')
     word_count = len(re.findall(r'\w+', main.get_text(' '))) if main else 0
     if soup.select_one('.hero-title') and not faq_pairs:
         faq_pairs = extract_home_visible_faqs(soup)
@@ -471,6 +471,29 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                     if node.get(key) != value:
                         node[key] = value
                         changed = True
+            elif ntype == 'Menu':
+                # Breakfast service ends before the 24-hour restaurant closes.
+                restaurant = next(n for n in nodes if n.get('@type') == 'Restaurant')
+                start, end = BREAKFAST_HOURS.split('–')
+                service = {
+                    '@type': 'Service', '@id': ORIGIN + '/#breakfast-service',
+                    'name': node['name'], 'provider': {'@id': restaurant['@id']},
+                    'hoursAvailable': {
+                        '@type': 'OpeningHoursSpecification',
+                        'dayOfWeek': restaurant['openingHoursSpecification'][0]['dayOfWeek'],
+                        'opens': start, 'closes': end,
+                    },
+                }
+                if node.get('about') != service:
+                    node['about'] = service
+                    changed = True
+                for section in node['hasMenuSection']:
+                    for item in section['hasMenuItem']:
+                        for offer in item['offers']:
+                            seller = {'@id': restaurant['@id']}
+                            if offer.get('seller') != seller:
+                                offer['seller'] = seller
+                                changed = True
             elif ntype == 'BlogPosting':
                 section_map = {
                     'tr': 'Taksim Kahvaltı ve Ziyaret Rehberi',
@@ -484,6 +507,7 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                     'cssSelector': ['h1', '.lead'],
                 }
                 for key, value in {
+                    'abstract': ' '.join(main.select_one('.lead').stripped_strings),
                     'wordCount': word_count,
                     'articleSection': section,
                     'speakable': speakable,
@@ -753,6 +777,8 @@ def write_llms_files(facts):
         full_lines.append('')
 
     for label, rel in [
+        ('자주 묻는 질문 — 한국어', 'ko/index.html'),
+        ('常见问题 — 中文', 'zh/index.html'),
         ('Вопросы о завтраке — Русский', 'ru/breakfast/index.html'),
         ('أسئلة عن الفطور — العربية', 'ar/breakfast/index.html'),
         ('Frequently Asked Questions — English', 'en/faq/index.html'),

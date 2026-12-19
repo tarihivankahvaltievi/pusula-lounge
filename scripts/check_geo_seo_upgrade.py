@@ -37,8 +37,16 @@ for prefix in ('', 'en/', 'ru/', 'ar/', 'ko/', 'zh/'):
     route = prefix + 'menu/'
     menu = BeautifulSoup((ROOT / route / 'index.html').read_text(), 'html.parser')
     graph = json.loads(menu.select_one('script[type="application/ld+json"]').string)['@graph']
-    for section in next(n for n in graph if n['@type'] == 'Menu')['hasMenuSection']:
+    menu_node = next(n for n in graph if n['@type'] == 'Menu')
+    service = menu_node['about']
+    assert service['provider']['@id'] == ORIGIN + '/#restaurant'
+    hours = service['hoursAvailable']
+    assert len(set(hours['dayOfWeek'])) == 7
+    assert hours['opens'] + '–' + hours['closes'] == '08:00–17:00'
+    assert '08:00' in menu.body.get_text() and '17:00' in menu.body.get_text()
+    for section in menu_node['hasMenuSection']:
         for item in section['hasMenuItem']:
+            assert all(o['seller'] == service['provider'] for o in item['offers'])
             assert item['url'].startswith(ORIGIN + '/' + route + '#')
             assert menu.find(id=urlsplit(item['url']).fragment)
             lines = [line for line in llms_full.splitlines() if '(' + item['url'] + ')' in line]
@@ -70,12 +78,17 @@ for url in sitemap_urls:
 
     for bp in [n for n in graph if n.get('@type') == 'BlogPosting']:
         assert isinstance(bp.get('wordCount'), int) and bp['wordCount'] > 100, (rel, bp.get('wordCount'))
+        assert bp['abstract'] == ' '.join(soup.select_one('article .lead').stripped_strings), rel
         assert bp.get('articleSection'), rel
         assert bp.get('speakable', {}).get('@type') == 'SpeakableSpecification', rel
 
     if rel in {'index.html','en/index.html','ru/index.html','ar/index.html','zh/index.html','ko/index.html'}:
         faq_nodes = [n for n in graph if n.get('@type') == 'FAQPage']
         assert len(faq_nodes) == 1 and len(faq_nodes[0]['mainEntity']) >= 8, 'Homepage FAQPage missing'
+
+        if rel in {'ko/index.html', 'zh/index.html'}:
+            for question in faq_nodes[0]['mainEntity']:
+                assert question['name'] in llms_full and question['acceptedAnswer']['text'] in llms_full
 
     if rel in {'kahvalti-rehberi/index.html', 'en/breakfast-guide/index.html'}:
         termsets = [n for n in graph if n.get('@type') == 'DefinedTermSet']
