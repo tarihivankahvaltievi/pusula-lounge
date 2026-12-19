@@ -34,7 +34,7 @@ node scripts/test_seo_events.cjs .
 
 ## Content sources
 
-- `scripts/international_copy.json`: Russian/Arabic home, menu and location copy. Prices come from the English menu, checked against the Turkish menu before generation.
+- `scripts/international_copy.json`: Russian and Arabic dish, breakfast and location copy.
 - `scripts/arrival_copy.json`: four-language transport and visit-card copy. Recheck official transport links when changing route information.
 - `scripts/van_breakfast_article.json`, `scripts/culture_article.json`, `scripts/taksim-evening-article.json` and `scripts/build_tourism_seo.py`: editorial content with real publication dates and sources.
 - `scripts/build_reservations.py` and `scripts/reservation_seo_content.json`: six-language WhatsApp table-request pages. The team must confirm a table; the form itself does not book it.
@@ -63,12 +63,11 @@ Research, query-to-page mapping and the measurement plan:
 `seo/SEARCH-GROWTH-2026-10-29.md`.
 
 Late-breakfast and individual-plate answers are generated in the same search-growth
-step, using the published menu for prices. Four menu pages are linked to their Menu
+step, using the published menu for prices. Six menu pages are linked to their Menu
 entities by the metadata finalizer. Research and validation for this follow-up:
 `seo/DISCOVERY-AND-CONVERSION-2026-10-29.md`.
 
-The Turkish menu now presents table-request and directions links before its
-products. The TR/EN breakfast pages compare five individual dishes using names
+The TR/EN breakfast pages compare five individual dishes using names
 from the local-language menus and prices/tea wording from the Turkish menu.
 `build_search_growth.py` produces these sections and `search-decisions.css`;
 the metadata finalizer links the visible dishes to their existing menu entities.
@@ -82,31 +81,25 @@ PREVIEW_URL=http://127.0.0.1:8875 node scripts/test_search_decisions.cjs /tmp/pu
 ```
 
 The four location pages now place the arrival card immediately after their
-introduction. The English homepage has early table-request, menu and walking
-directions links. `build_visitor_quality.py` maintains the arrival order and the
-Turkish homepage's actual walking-route URL; `build_tourism_seo.py` maintains the
-English actions and reviews link.
-
+introduction. The home pages share a hero with menu, reservation and Google review links.
 Interaction events distinguish `reviews_click`, `directions_click` and
 `map_profile_click`. These anonymous browser events are not connected to a
 permanent analytics service. They contain only event name, page path and language.
 See `seo/VISIT-ACTIONS-2026-10-29.md` for the measured layout changes and limits.
 
-## Shared breakfast budget comparison
+## Shared home, menu and reservation pages
 
-Four menus now explain portion totals and calculated per-person costs in an
-accessible native disclosure. `scripts/build_menu_budget.py` derives all prices
-from the Turkish menu and runs before font and asset finalization. Calculated
-costs are not separately orderable offers. Keep the shared-breakfast tea wording
-in sync if the actual menu contents change.
+Edit the Turkish home layout in `index.html` and Turkish dish names, ingredients
+and portion prices in `menu/index.html`. The release runs `scripts/lounge_pages.py`
+through the international builder. It uses these inputs for all six languages,
+with translations in `scripts/lounge_copy.json`, `scripts/menu_{en,ko,zh}.json`
+and `scripts/international_copy.json`. Keep dish IDs stable. The booking form is
+shared by all languages in `scripts/build_reservations.py`. Landing page ad
+banners belong to the dedicated breakfast pages. Keep the menu focused on dishes.
 
 ```sh
-python3 scripts/check_menu_budget.py .
-PREVIEW_URL=http://127.0.0.1:8875 node scripts/test_menu_budget.cjs
+PREVIEW_URL=http://127.0.0.1:8875 node scripts/test_lounge.cjs
 ```
-
-Research, external listing discrepancy, query mapping and measurement plan:
-`seo/MENU-BUDGET-AND-LOCAL-DISCOVERY-2026-10-29.md`.
 
 ## Live indexability check
 

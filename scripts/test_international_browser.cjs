@@ -51,20 +51,20 @@ const routes=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(
   const page=await browser.newPage({viewport:{width:390,height:844}});
   await page.route('https://www.googletagmanager.com/gtag/js*', route =>
     route.fulfill({contentType: 'application/javascript', body: '/* isolate test traffic */'}));
-  for(const lang of ['ru','ar']){
+  for(const lang of ['en','ru','ar','ko','zh']){
     await page.goto(base+'/en/menu/');
     await page.locator(`.site-languages a[lang=${lang}]`).click();
     assert.equal(new URL(page.url()).pathname,`/${lang}/menu/`);
-    await page.locator(`main a.visit-button[href="/${lang}/reservation/"]`).first().click();
+    await page.locator(`main a.visit-button[href="/${lang}/reservation/?visit=breakfast"]`).first().click();
     assert.equal(new URL(page.url()).pathname,`/${lang}/reservation/`);
     await page.locator(`header a[href="/${lang}/menu/"]`).click();
     assert.equal(new URL(page.url()).pathname,`/${lang}/menu/`);
   }
   await page.goto(base+'/ar/');await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(()=>document.activeElement.className),'skip');
+  assert.equal(await page.evaluate(()=>document.activeElement.className),'home-skip');
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(()=>location.hash),'#content');
   await browser.close();
   fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({checks:results.length,nativeLanguageJourneys:true,keyboardSkip:true,results},null,2));
-  console.log(`PASS ${results.length} page/viewport checks with CSP, images and fonts; RU/AR menu-booking journeys; keyboard skip.`);
+  console.log(`PASS ${results.length} page/viewport checks with CSP, images and fonts; localized menu-booking journeys; keyboard skip.`);
 })().catch(e=>{console.error(e);process.exit(1);});

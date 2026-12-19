@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build the six static reservation pages. Usage: python3 scripts/build_reservations.py OUTPUT_ROOT."""
 from pathlib import Path
+from lounge_pages import MENUS
 from urllib.parse import quote
 import json, html, hashlib, base64, re, sys
 from business_entity import ADDRESS, MAPS_PROFILE, WALKING_DIRECTIONS, apply_restaurant_location
@@ -105,16 +106,16 @@ for lang,(language,path,locale) in LANGS.items():
     message_copy = {key:c[key] for key in ['date','time','guests','name','phone','note','visitTypeMessage','copied','copyFallback','required','dateError','timeError','guestsError','nameError','phoneError','intro','outro']}
     message_copy.update(name=name_label, guests=guests_label, phone=phone_label, note=note_label, table=table_label)
     direct_url = 'https://wa.me/905078162994?text=' + quote(c['intro'])
-    url=BASE+path; home='/' if lang=='tr' else f'/{lang}/' if lang in ('ru','ar') else '/en/'; menu='/menu/' if lang=='tr' else f'/{lang}/menu/' if lang in ('ru','ar') else '/en/menu/'
+    url=BASE+path; home='/' if lang=='tr' else f'/{lang}/'; menu='/menu/' if lang=='tr' else f'/{lang}/menu/'
     breakfast_hours=e(c['breakfast']).replace('08:00–17:00','<bdi dir="ltr">08:00–17:00</bdi>') if lang=='ar' else e(c['breakfast'])
     location='/konum/' if lang=='tr' else f'/{lang}/location/' if lang in ('ru','ar') else '/en/location/'
-    guide='/kahvalti-rehberi/' if lang=='tr' else '/en/breakfast-guide/'
+    guide = {'tr':'/kahvalti-rehberi/', 'en':'/en/breakfast-guide/', 'ar':'/ar/breakfast/', 'ru':'/ru/breakfast/'}.get(lang, menu+'#kahvalti')
     alternates='\n'.join(f'<link rel="alternate" hreflang="{l}" href="{BASE+p}">' for l,(_,p,_) in LANGS.items())+f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/en/reservation/">'
     switch=''.join(f'<a href="{p}" lang="{l}" hreflang="{l}" dir="auto"'+(' aria-current="page"' if l==lang else '')+f'>{label}</a>' for l,(label,p,_) in LANGS.items())
     restaurant=apply_restaurant_location({'@type':'Restaurant','@id':BASE+'/#restaurant','name':'Pusula Lounge','url':BASE+'/','telephone':'+905078162994','address':{'@type':'PostalAddress','streetAddress':ADDRESS.split(', Beyoğlu')[0],'addressLocality':'Beyoğlu','addressRegion':'İstanbul','addressCountry':'TR'},'hasMap':MAPS_PROFILE,'hasMenu':BASE+menu,'servesCuisine':['Turkish','Van breakfast'],'image':[BASE+'/assets/gallery/pusula-sofrasi-share.jpg'],'logo':BASE+'/assets/pusula-amblem.png','acceptsReservations':url,'contactPoint':{'@type':'ContactPoint','contactType':'reservations','telephone':'+905078162994','url':url},'sameAs':['https://www.google.com/search?kgmid=/g/11m7457wsw']})
     restaurant['hasMenu'] = [
         {'@type':'Menu','@id':BASE+p+'#menu','url':BASE+p,'inLanguage':language}
-        for language,p in [('tr','/menu/'),('en','/en/menu/'),('ru','/ru/menu/'),('ar','/ar/menu/')]
+        for language,p in MENUS.items()
     ]
     restaurant['sameAs'].append('https://www.instagram.com/pusulalounge/')
     graph=[restaurant, {'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':'Pusula Lounge','inLanguage':list(LANGS),'publisher':{'@id':BASE+'/#restaurant'}}, {'@type':'WebPage','@id':url+'#webpage','url':url,'name':c['title'],'description':c['description'],'inLanguage':lang,'about':{'@id':BASE+'/#restaurant'},'isPartOf':{'@id':BASE+'/#website'},'breadcrumb':{'@id':url+'#breadcrumb'},'hasPart':{'@id':url+'#faq'}}, {'@type':'BreadcrumbList','@id':url+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':c['home'],'item':BASE+home},{'@type':'ListItem','position':2,'name':c['reservation'],'item':url}]}, {'@type':'FAQPage','@id':url+'#faq','inLanguage':lang,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in c['questions']]}]
@@ -146,7 +147,7 @@ for lang,(language,path,locale) in LANGS.items():
 {ref('/ads-measurement.js','js') + chr(10) if lang in ('tr','en','ru','ar') else ''}</head>
 <body>
 <a class="skip-link" href="#reservation-form">{e(c['skip'])}</a>
-<header class="reservation-header"><div class="header-inner"><a class="brand" href="{home}" aria-label="Pusula Lounge — {e(c['home'])}"><img src="/assets/pusula-lounges-logo-fast-320.webp" alt="Pusula Lounge" width="80" height="75"></a><nav class="site-nav" aria-label="{e(c['home'])}"><a href="{menu}">{e(c['menu'])}</a><a href="{e(WALKING_DIRECTIONS)}" rel="noreferrer">{e(c['location'])}</a></nav><a class="header-phone" href="tel:+905078162994" dir="ltr">+90 507 816 29 94</a></div></header>
+<header class="reservation-header"><div class="header-inner"><a class="brand" href="{home}" aria-label="Pusula Lounge — {e(c['home'])}"><img src="/assets/pusula-lounges-logo-screen-180.webp?v=897b30b6a45a" alt="Pusula Lounge" width="80" height="75"></a><nav class="site-nav" aria-label="{e(c['home'])}"><a href="{menu}">{e(c['menu'])}</a><a href="{e(WALKING_DIRECTIONS)}" rel="noreferrer">{e(c['location'])}</a></nav><a class="header-phone" href="tel:+905078162994" dir="ltr">+90 507 816 29 94</a></div></header>
 <main class="reservation-layout">
 <section class="reservation-sheet" aria-labelledby="form-title">
 <h1 id="form-title">{e(heading)}</h1>
@@ -179,7 +180,7 @@ for lang,(language,path,locale) in LANGS.items():
 </section>
 <details class="venue-details"><summary>{e(c["visitDetails"])}</summary><figure><img src="/assets/gallery/pusula-sofrasi-600.webp" srcset="/assets/gallery/pusula-sofrasi-600.webp 600w, /assets/gallery/pusula-sofrasi-1200.webp 1200w" sizes="(max-width: 800px) calc(100vw - 40px), 400px" width="1200" height="800" alt="{e(c['alt'])}" loading="lazy" decoding="async"><figcaption>{e(c['photo'])}</figcaption></figure><div class="visit-info"><p>{e(c['visitText'])}</p><p class="breakfast-hours">{breakfast_hours}</p><address dir="auto">{e(ADDRESS)}</address><div class="visit-links"><a href="{menu}">{e(c['menu'])}</a><a href="{e(WALKING_DIRECTIONS)}" rel="noreferrer">{e(c['location'])}</a><a href="{location}">{e(c['visitDetails'])}</a><a href="{guide}">{e(c['guide'])}</a></div></div></details>
 <section class="reservation-faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">{e(c['faqTitle'])}</h2><div>{faq}</div></section>
-<nav class="language-switch" aria-label="{e(c['languages'])}">{switch}</nav>
+<nav class="language-switch site-languages" aria-label="{e(c['languages'])}">{switch}</nav>
 </main>
 <footer class="reservation-footer"><a href="{home}">Pusula Lounge</a><span>İstiklal · Beyoğlu · İstanbul</span><a href="tel:+905078162994" dir="ltr">+90 507 816 29 94</a></footer>
 </body></html>'''

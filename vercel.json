@@ -3,6 +3,26 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/zh/menu/index.html",
+      "destination": "/zh/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/menu/index.html",
+      "destination": "/ko/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/zh/index.html",
+      "destination": "/zh/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/index.html",
+      "destination": "/ko/",
+      "permanent": true
+    },
+    {
       "source": "/blog/taksimde-kahvalti-siparisi-rehberi/index.html",
       "destination": "/blog/taksimde-kahvalti-siparisi-rehberi/",
       "permanent": true
@@ -328,7 +348,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'sha256-3gRldr92AJrqS9NErmCUeXK2Awuy0SNbCnpgwmbofXQ=' 'sha256-6D4qebjxoY6NMU/dTKOX3r6YcddEIY+1LDkLRNv7AvM=' 'sha256-986ZVEPGarzEjDg1P1vd0GSrKzTq0UXvogtBVoLAX+g=' 'sha256-G2ZuzuwV/Xs0XRZ71nvOaTjnW/StXNGne7nl7ZlYSr0=' 'sha256-bCcsrGjyG4eA1b1IgLZ6oz13Haib1hZn3mTVmhPflHo=' 'sha256-eCsTYE6axi+N/krg8lBhOr1/4ZzNlEUInsoyHylpwrg=' 'sha256-j5OAN0Nv6SUpKsnKgIIdhFwvkrgTxde43YcOdC7KGOo=' 'sha256-lNEKRiUV26TVS0bXcD/l4xOyPyeaaFXpzmqIjA580dc=' 'sha256-onED4PNcyyCgSKEGgazssG4ubxOXeWRas7u/uW0IFro=' 'sha256-r9mSU3dR7Lo2yDyYLz1fMnerNSoqeUQoSLNeT+zoYmg=' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr https://ad.doubleclick.net; frame-src https://www.googletagmanager.com; worker-src 'none'; manifest-src 'none'; form-action 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'sha256-986ZVEPGarzEjDg1P1vd0GSrKzTq0UXvogtBVoLAX+g=' 'sha256-G2ZuzuwV/Xs0XRZ71nvOaTjnW/StXNGne7nl7ZlYSr0=' 'sha256-bCcsrGjyG4eA1b1IgLZ6oz13Haib1hZn3mTVmhPflHo=' 'sha256-cHSfWgBXlapEErbyVLVI1u/b5JtZhib/7Wf+6x/hIRY=' 'sha256-gGOMijMjNZeCWBb18tMgaAbtIn7Ni3oy7DiMKWEjMgc=' 'sha256-j5OAN0Nv6SUpKsnKgIIdhFwvkrgTxde43YcOdC7KGOo=' 'sha256-lNEKRiUV26TVS0bXcD/l4xOyPyeaaFXpzmqIjA580dc=' 'sha256-mC4T0HeeM2wSQABo5m+jvX3oH5m3VI65uE/Re+ofnIc=' 'sha256-onED4PNcyyCgSKEGgazssG4ubxOXeWRas7u/uW0IFro=' 'sha256-r9mSU3dR7Lo2yDyYLz1fMnerNSoqeUQoSLNeT+zoYmg=' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.tr https://ad.doubleclick.net; frame-src https://www.googletagmanager.com; worker-src 'none'; manifest-src 'none'; form-action 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",

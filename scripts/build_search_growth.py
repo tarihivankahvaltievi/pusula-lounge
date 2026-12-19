@@ -159,53 +159,24 @@ for en in [False,True]:
         file.write_text(text)
 print('Updated six search previews, two breakfast decision sections and ten article-to-breakfast links.')
 
-# Put the Turkish menu's next actions before the product list, just like the
-# visitor-language menus. Preserve category navigation and the working search.
-file = ROOT/'menu/index.html'
-text = re.sub(r'<!-- MENU-VISIT:START -->.*?<!-- MENU-VISIT:END -->', '', file.read_text(), flags=re.S)
-intro = ('<!-- MENU-VISIT:START --><section class="menu-visit" aria-labelledby="menu-visit-title">'
-         '<h1 id="menu-visit-title">Taksim’de kahvaltı menüsü ve fiyatları</h1>'
-         '<p>Serpme Van kahvaltısı, tek tabak ve sıcak kahvaltılık seçenekleri.</p>'
-         '<div class="menu-visit-actions"><a class="menu-visit-primary" href="/rezervasyon/?visit=breakfast">Kahvaltı için masa isteyin</a>'
-         '<a href="/konum/#arrival-guide">Yol tarifini açın</a></div>'
-         '<p class="menu-visit-note">Masa talebiniz ekibimizin onayıyla kesinleşir. Fiyat ve ürün uygunluğunu sipariş öncesinde teyit edin.</p>'
-         '</section><!-- MENU-VISIT:END -->')
-text, count = re.subn(r'<h1 class="sr-only">.*?</h1>', intro, text, count=1, flags=re.S)
-if not count:
-    # A standalone rerun no longer has the screen-reader-only heading.
-    assert '<nav aria-label="Menü kategorileri"' in text
-    text = text.replace('<nav aria-label="Menü kategorileri"', intro+'<nav aria-label="Menü kategorileri"', 1)
-text = text.replace('<div class="search-empty"', '<div data-nosnippet class="search-empty"') if 'data-nosnippet class="search-empty"' not in text else text
-file.write_text(text)
-
-# Only these three decision surfaces need the extra styles. Integrity and CSP
-# are sealed later by the release's existing visitor-quality step.
-css = '''/* Menu decisions use the existing paper, burgundy and green palette. */
-.menu-visit{max-width:1000px;margin:0 auto;padding:18px 28px 24px}
-.menu-visit h1{font:700 clamp(24px,3vw,34px)/1.2 'Source Sans 3',sans-serif;color:var(--ink);margin:0 0 10px;letter-spacing:normal}
-.menu-visit p{font-size:16px;line-height:1.5;margin:0 0 12px;max-width:70ch}
-.menu-visit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;margin-bottom:10px}
-.menu-visit-actions a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
-.menu-visit-actions .menu-visit-primary{background:#193d27;color:#fff;padding:10px 18px;text-decoration:none}
-.menu-visit-actions a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.menu-visit .menu-visit-note{font-size:14px;margin:0;max-width:72ch}
-.breakfast-options{width:100%;border-collapse:collapse;table-layout:fixed;margin:24px 0;font-size:17px;line-height:1.45}
+# Styles for the breakfast comparison tables.
+css = '''.breakfast-options{width:100%;border-collapse:collapse;table-layout:fixed;margin:24px 0;font-size:17px;line-height:1.45}
 .breakfast-options caption{text-align:start;font-weight:700;margin-bottom:16px}
 .breakfast-options th,.breakfast-options td{text-align:start;padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .breakfast-options thead{background:var(--sun)}
 .breakfast-options th:first-child{width:40%}.breakfast-options th:nth-child(2){width:24%}
 .breakfast-options tbody th{font-weight:600}.breakfast-options td:nth-child(2){font-variant-numeric:tabular-nums}
 .breakfast-options a{display:inline-block;min-height:44px}
-@media(max-width:700px){.menu-visit{padding:14px 20px 20px}.menu-visit h1{max-width:25ch}.breakfast-options{font-size:16px}.breakfast-options th,.breakfast-options td{padding:14px 6px}.breakfast-options th:first-child{width:39%}.breakfast-options th:nth-child(2){width:26%}}
+@media(max-width:700px){.breakfast-options{font-size:16px}.breakfast-options th,.breakfast-options td{padding:14px 6px}.breakfast-options th:first-child{width:39%}.breakfast-options th:nth-child(2){width:26%}}
 '''
 (ROOT/'search-decisions.css').write_text(css)
 digest = hashlib.sha256(css.encode()).digest()
 ref = '<link rel="stylesheet" href="/search-decisions.css?v='+digest.hex()[:12]+'" integrity="sha256-'+base64.b64encode(digest).decode()+'" crossorigin="anonymous">'
-for rel in ['menu/index.html', 'kahvalti/index.html', 'en/breakfast/index.html']:
+for rel in ['kahvalti/index.html', 'en/breakfast/index.html']:
     file = ROOT/rel
     text = re.sub(r'<link\b[^>]*href="/search-decisions.css(?:\?[^\"]*)?"[^>]*>', '', file.read_text())
     file.write_text(text.replace('</head>', ref+'</head>'))
-print('Added early Turkish menu actions and source-derived bilingual dish comparisons.')
+print('Added source-derived bilingual dish comparisons.')
 
 # The published breakfast guides and menu discovery sections all lead to a
 # breakfast request. Keep the clean reservation URL in canonical metadata.

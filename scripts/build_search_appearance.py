@@ -104,8 +104,8 @@ def snippets(f):
             f'İstiklal yakınında 24 saat açık Pusula Lounge: 2 kişilik serpme Van kahvaltısı {t["p2"]} (sınırsız çay, {h}), akşam yemeği, waffle ve kahve.',
             ['24 saat', 'sınırsız çay', h]),
         'menu/index.html': (f'Taksim Kahvaltı Menüsü · 2 Kişi Serpme {t["p2"]} | Pusula',
-            f'Serpme Van kahvaltısı 2 kişi {t["p2"]} (kişi başı {t["pp"]}, sınırsız çay), kahvaltı tabağı {t["plate"]}, gözleme ve menemen {t["hot"]}’den. Her gün {h}.',
-            [f['p2'], f['pp'], f['plate'], f['hot'], 'sınırsız çay', h]),
+            f'Serpme Van kahvaltısı 2 kişi {t["p2"]} (sınırsız çay), kahvaltı tabağı {t["plate"]}, gözleme ve menemen {t["hot"]}’den. Her gün {h}.',
+            [f['p2'], f['plate'], f['hot'], 'sınırsız çay', h]),
         'kahvalti/index.html': (f'Taksim Kahvaltı Mekanları · Serpme {t["p2"]} | Pusula',
             f'Taksim kahvaltı mekanları arasında serpme Van kahvaltısı: 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]}, sınırsız çay. İstiklal yakınında {h}.',
             [f['p2'], f['p3'], f['p4'], 'sınırsız çay', h]),
@@ -122,8 +122,8 @@ def snippets(f):
             f'Read Pusula Lounge reviews on Google and visit us near İstiklal, Taksim. Open 24 hours. Shared Van breakfast {i["p2"]} for two with unlimited tea ({h}).',
             ['24 hours', h, f['p2'], 'unlimited tea']),
         'en/menu/index.html': (f'Taksim Breakfast Menu · {i["p2"]} for Two | Pusula Lounge',
-            f'Van breakfast for two {i["p2"]} with unlimited tea ({i["pp"]}/person), breakfast plate {i["plate"]}, gözleme & menemen from {i["hot"]}. Taksim, daily {h}.',
-            [f['p2'], f['pp'], f['plate'], f['hot'], 'unlimited tea', h]),
+            f'Van breakfast for two {i["p2"]} with unlimited tea, breakfast plate {i["plate"]}, gözleme & menemen from {i["hot"]}. Taksim, daily {h}.',
+            [f['p2'], f['plate'], f['hot'], 'unlimited tea', h]),
         'en/breakfast/index.html': (f'Turkish Breakfast in Taksim · {i["p2"]} for Two | Pusula',
             f'Turkish breakfast near Taksim Square & İstiklal: shared Van breakfast {i["p2"]} for 2, {i["p3"]} for 3, {i["p4"]} for 4, unlimited tea. Daily {h}.',
             [f['p2'], f['p3'], f['p4'], 'unlimited tea', h]),
@@ -140,8 +140,8 @@ def snippets(f):
             f'Ванский завтрак в Pusula Lounge рядом с Истикляль: круглосуточно, завтрак {h}. Меню на русском с ценами в лирах, адрес и запрос столика в WhatsApp.',
             ['круглосуточн', h]),
         'ru/menu/index.html': (f'Меню завтраков Таксим · {i["p2"]} на двоих | Pusula',
-            f'Ванский завтрак на двоих {i["p2"]} (чай без ограничений, {i["pp"]}/чел.), тарелка {i["plate"]}, гёзлеме и менемен от {i["hot"]}. Меню на русском, {h}.',
-            [f['p2'], f['pp'], f['plate'], f['hot'], 'чай без ограничений']),
+            f'Ванский завтрак на двоих {i["p2"]} (чай без ограничений), тарелка {i["plate"]}, гёзлеме и менемен от {i["hot"]}. Меню на русском, {h}.',
+            [f['p2'], f['plate'], f['hot'], 'чай без ограничений']),
         'ru/location/index.html': ('Как пройти от площади Таксим · Sinek Çıkmazı 3 | Pusula',
             f'Пеший маршрут от площади Таксим, метро M2 и фуникулёра F1 до Pusula Lounge (Sinek Çıkmazı No:3, Бейоглу). Круглосуточно, завтраки ежедневно {h}.',
             ['Sinek Çıkmazı No:3', h]),
@@ -324,13 +324,6 @@ def main():
         if '</head>' not in text:
             continue
         text = normalize_icons(text)
-        if name == 'en/index.html':
-            lead = (f'Pusula Lounge is open 24 hours near İstiklal Avenue. We serve Van breakfast daily '
-                    f'from 08:00 to 17:00. The spread for two costs {intl(facts["p2"])} with unlimited tea. '
-                    f'A breakfast plate for one costs {intl(facts["plate"])}.')
-            text, count = re.subn(r'(<div class="visit-intro">.*?<p class="lead">).*?</p>',
-                                  lambda m: m[1] + lead + '</p>', text, count=1, flags=re.S)
-            assert count == 1
         if name in plan:
             title, description, required = plan[name]
             require_visible(name, text, required)

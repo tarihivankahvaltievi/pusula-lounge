@@ -29,16 +29,16 @@ const output = process.argv[2] || '/tmp/pusula-search-decisions';
           if (route === '/menu/') {
             assert.equal(await page.locator('h1').count(), 1);
             assert.equal(await page.locator('h1').isVisible(), true);
-            const cta = page.locator('.menu-visit-primary');
+            const cta = page.locator('.menu-end .visit-button');
             const box = await cta.boundingBox();
-            assert.ok(box.y + box.height < 900 && box.height >= 44, 'Visible early table request');
+            assert.ok(box.height >= 44, 'Accessible table request at the end of the menu');
             await cta.focus();
             assert.equal(await cta.evaluate(el => el === document.activeElement), true);
             if (javaScriptEnabled) {
               await page.evaluate(() => {
                 window.__events = [];
                 window.addEventListener('pusula:interaction', e => window.__events.push(e.detail));
-                document.querySelector('.menu-visit-primary').addEventListener('click', e => e.preventDefault(), { once: true });
+                document.querySelector('.menu-end .visit-button').addEventListener('click', e => e.preventDefault(), { once: true });
               });
               await cta.click();
               const events = await page.evaluate(() => window.__events);

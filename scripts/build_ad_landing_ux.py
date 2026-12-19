@@ -1,6 +1,6 @@
 """Build high-converting mobile above-the-fold heroes and sticky action bars for ad landing pages.
 
-Runs after build_menu_budget.py and before build_visitor_quality.py so asset integrity
+Runs after build_search_growth.py and before build_visitor_quality.py so asset integrity
 and CSP hashes are sealed automatically and metadata/image discovery stays aligned.
 Prices are always derived from the published Turkish menu.
 """
@@ -577,18 +577,14 @@ def main():
     (ROOT / 'landing-cta.css').write_text(css)
     configs = lang_config(two_person_price())
 
-    # Pages where AD-HERO sits after <h1> (breakfast landing pages) vs after <p class="lead"> (menu pages,
-    # keeping <h1>...</h1><p class="lead">...</p> adjacent for build_menu_budget.py standalone repeatability).
     targets = [
-        ('kahvalti/index.html', 'tr', 'after_h1'),
-        ('en/breakfast/index.html', 'en', 'after_h1'),
-        ('ru/breakfast/index.html', 'ru', 'after_h1'),
-        ('ar/breakfast/index.html', 'ar', 'after_h1'),
-        ('ar/menu/index.html', 'ar', 'after_lead'),
-        ('ru/menu/index.html', 'ru', 'after_lead'),
+        ('kahvalti/index.html', 'tr'),
+        ('en/breakfast/index.html', 'en'),
+        ('ru/breakfast/index.html', 'ru'),
+        ('ar/breakfast/index.html', 'ar'),
     ]
 
-    for rel, lang, placement in targets:
+    for rel, lang in targets:
         path = ROOT / rel
         if not path.exists():
             raise FileNotFoundError(f'Missing ad landing page: {rel}')
@@ -601,20 +597,9 @@ def main():
         text = re.sub(r'<link\b[^>]*href="/landing-cta\.css(?:\?[^"]*)?"[^>]*>', '', text)
 
         hero = render_hero_fragment(cfg)
-        if placement == 'after_h1':
-            text, count = re.subn(r'(<div class="visit-intro">.*?</h1>)', lambda m: m.group(1) + hero, text, count=1, flags=re.S)
-            assert count == 1, f'Could not place AD-HERO after h1 in {rel}'
-            text = demote_below_fold_spread_image(text)
-        else:
-            text, count = re.subn(
-                r'(<div class="visit-intro">.*?<p class="lead">.*?</p>)',
-                lambda m: m.group(1) + hero,
-                text,
-                count=1,
-                flags=re.S,
-            )
-            assert count == 1, f'Could not place AD-HERO after lead in {rel}'
-
+        text, count = re.subn(r'(<div class="visit-intro">.*?</h1>)', lambda m: m.group(1) + hero, text, count=1, flags=re.S)
+        assert count == 1, f'Could not place AD-HERO after h1 in {rel}'
+        text = demote_below_fold_spread_image(text)
         # Link stylesheet (SRI & ?v= sealed subsequently by build_visitor_quality.py)
         text = text.replace('</head>', '<link rel="stylesheet" href="/landing-cta.css"></head>', 1)
         text = ensure_body_classes(text, ['has-ad-hero', 'has-sticky-bar'])

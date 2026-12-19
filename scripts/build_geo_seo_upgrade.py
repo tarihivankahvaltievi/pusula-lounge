@@ -13,6 +13,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
+from lounge_pages import MENUS
 from business_entity import ADDRESS, LATITUDE, LONGITUDE, MAPS_PLACE_ID, MAPS_PROFILE, POSTAL_CODE, TAKSIM_SQUARE_DIRECTIONS
 
 ROOT = Path(sys.argv[1]).resolve()
@@ -385,7 +386,7 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
     lang = soup.html.get('lang', 'tr') if soup.html else 'tr'
     main = soup.find('main') or soup.find('article')
     word_count = len(re.findall(r'\w+', main.get_text(' '))) if main else 0
-    if rel_path == 'index.html' and not faq_pairs:
+    if soup.select_one('.hero-title') and not faq_pairs:
         faq_pairs = extract_home_visible_faqs(soup)
     defined_terms = None
     if rel_path in {'kahvalti-rehberi/index.html', 'en/breakfast-guide/index.html'}:
@@ -431,6 +432,11 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                     },
                 }
                 updates = {
+                    'hasMenu': [
+                        {'@type':'Menu', '@id':ORIGIN+path+'#menu', 'url':ORIGIN+path, 'inLanguage':language}
+                        for language,path in MENUS.items()
+                    ],
+                    'menu': ORIGIN+MENUS[lang],
                     'description': desc,
                     'currenciesAccepted': 'TRY',
                     'knowsLanguage': KNOWS_LANGUAGE,
@@ -441,7 +447,7 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                     'amenityFeature': [
                         {'@type': 'LocationFeatureSpecification', 'name': 'Open 24 hours daily', 'value': True},
                         {'@type': 'LocationFeatureSpecification', 'name': 'Unlimited tea with shared Van breakfast', 'value': True},
-                        {'@type': 'LocationFeatureSpecification', 'name': 'Multilingual menus (TR, EN, RU, AR)', 'value': True},
+                        {'@type': 'LocationFeatureSpecification', 'name': 'Multilingual menus (TR, EN, RU, AR, KO, ZH)', 'value': True},
                     ],
                 }
                 if rel_path in {'kahvalti/index.html', 'en/breakfast/index.html',
@@ -538,7 +544,7 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
 
 def optimize_lcp_and_meta(text, rel_path):
     # Ensure RU/AR landing page & TR/EN breakfast-guide hero images get fetchpriority="high" (Modern Web Guidance)
-    if rel_path in {'ru/index.html', 'ar/index.html', 'kahvalti-rehberi/index.html', 'en/breakfast-guide/index.html'}:
+    if rel_path in {'kahvalti-rehberi/index.html', 'en/breakfast-guide/index.html'}:
         text = re.sub(
             r'<img(?![^>]*fetchpriority=)(\s+src="/assets/gallery/pusula-sofrasi-1200\.webp)',
             r'<img fetchpriority="high"\1',
@@ -654,10 +660,11 @@ def write_llms_files(facts):
         f'- Shared Van breakfast (unlimited tea included): 2 people {t["p2"]}, 3 people {t["p3"]}, 4 people {t["p4"]} '
         f'({t["pp"]} per person). Breakfast plate for one: {t["plate"]}. Pişi plate: {t["pisi"]}. Gözleme and menemen from {t["hot"]}.',
         '- Table requests are sent via WhatsApp; the team confirms availability. Confirm current prices before ordering.',
-        '- Menus are published in Turkish, English, Russian and Arabic; reservation pages in 6 languages (TR, EN, RU, AR, KO, ZH). Prices are in Turkish lira (TRY).',
+        '- Home pages, menus and table requests are available in 6 languages (TR, EN, RU, AR, KO, ZH). Prices are in Turkish lira (TRY).',
         '',
         '## Menu and prices',
-        link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'),
+        link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'), link('/ko/menu/'), link('/zh/menu/'),
+        link('/'), link('/en/'), link('/ru/'), link('/ar/'), link('/ko/'), link('/zh/'),
         link('/kahvalti/'), link('/en/breakfast/'), link('/ru/breakfast/'), link('/ar/breakfast/'),
         '',
         '## Visit, directions and reservations',
@@ -723,6 +730,8 @@ def write_llms_files(facts):
         ('Full Menu — Türkçe (TRY)', 'menu/index.html'),
         ('Full Menu — Русский (TRY)', 'ru/menu/index.html'),
         ('Full Menu — العربية (TRY)', 'ar/menu/index.html'),
+        ('Full Menu — 한국어 (TRY)', 'ko/menu/index.html'),
+        ('Full Menu — 中文 (TRY)', 'zh/menu/index.html'),
     ]:
         full_lines.append(f'## {label}')
         full_lines.append(f'Source: {ORIGIN}/{rel.removesuffix("index.html")}')

@@ -5,6 +5,9 @@
         const backdrop = document.querySelector('.menu-backdrop');
         const mobile = matchMedia('(max-width: 760px)');
         const label = toggle.querySelector('.menu-toggle-label');
+        const openText = label.textContent;
+        const openLabel = toggle.getAttribute('aria-label');
+        const close = menu.querySelector('.menu-close');
         const background = [document.querySelector('main'), document.querySelector('.site-footer'), document.querySelector('.brand')];
         let open = false;
         // Keep the anchor-based menu usable when JavaScript is unavailable.
@@ -18,8 +21,8 @@
           menu.classList.toggle('is-open', open);
           document.body.classList.toggle('menu-is-open', open);
           toggle.setAttribute('aria-expanded', String(open));
-          toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
-          label.textContent = open ? 'Kapat' : 'Menü';
+          toggle.setAttribute('aria-label', open ? close.getAttribute('aria-label') : openLabel);
+          label.textContent = open ? close.textContent : openText;
           if (open) menu.scrollTop = 0;
           background.forEach(element => { element.inert = open; });
           if (open) menu.querySelector('nav a').focus({ preventScroll: true });
@@ -32,7 +35,7 @@
           if (!open) return;
           if (event.key === 'Escape') { event.preventDefault(); setOpen(false); }
           if (event.key === 'Tab') {
-            const controls = [...menu.querySelectorAll('a')].filter(link => link.getClientRects().length).concat(toggle);
+            const controls = [...menu.querySelectorAll('a,summary')].filter(link => link.getClientRects().length).concat(toggle);
             const current = controls.indexOf(document.activeElement);
             event.preventDefault();
             const next = (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;

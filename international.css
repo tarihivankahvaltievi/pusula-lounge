@@ -37,3 +37,14 @@ body:not(.visit-page) footer>.site-languages{max-width:1140px;margin-inline:auto
 
 /* Keep language-only fonts off the initial render path; links remain searchable and accessible. */
 .site-languages{font-family:inherit;content-visibility:auto;contain-intrinsic-block-size:auto 44px}
+
+/* Native language picker shared by the lounge and the menu. */
+.locale-picker { position: relative; z-index: 6; color: #18392d; font: 600 16px/1.3 'Source Sans 3',system-ui,sans-serif }
+.locale-picker summary { cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 8px; list-style: none }
+.locale-picker summary::-webkit-details-marker { display: none }
+.locale-picker summary::after { content: ""; width: 7px; height: 7px; border-inline-end: 2px solid; border-bottom: 2px solid; transform: translateY(-2px) rotate(45deg); direction: ltr }
+.locale-picker[open] summary::after { transform: translateY(2px) rotate(225deg) }
+.locale-picker > div { position: absolute; inset-inline-end: 0; width: 150px; background: #fff8e9; padding: 5px; border: 1px solid #dacbb0; box-shadow: 0 8px 25px #2a1b1020; border-radius: 8px }
+.site-menu .locale-picker > div { bottom: 100% }
+.locale-picker > div a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; color: #18392d; text-decoration: none }
+.locale-picker > div a:hover { background: #f3e7d1 }

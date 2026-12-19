@@ -5,8 +5,8 @@ from bs4 import BeautifulSoup
 
 root=Path(sys.argv[1])
 origin='https://www.pusulalounge.com'
-groups=[{'tr':'/','en':'/en/','ru':'/ru/','ar':'/ar/'},
-        {'tr':'/menu/','en':'/en/menu/','ru':'/ru/menu/','ar':'/ar/menu/'},
+groups=[{'tr':'/','en':'/en/','ru':'/ru/','ar':'/ar/','ko':'/ko/','zh':'/zh/'},
+        {'tr':'/menu/','en':'/en/menu/','ru':'/ru/menu/','ar':'/ar/menu/','ko':'/ko/menu/','zh':'/zh/menu/'},
         {'tr':'/konum/','en':'/en/location/','ru':'/ru/location/','ar':'/ar/location/'}]
 def page(route):return BeautifulSoup((root/route.lstrip('/')/'index.html').read_text(),'html.parser')
 def graph(s):return json.loads(s.select_one('script[type="application/ld+json"]').string)['@graph']
@@ -23,14 +23,16 @@ for group in groups:
         assert node(s,'Restaurant')['hasMenu']==[
             {'@type':'Menu','@id':origin+p+'#menu','url':origin+p,'inLanguage':code}
             for code,p in groups[1].items()]
-        if lang in ['ru','ar']:
-            assert s.select_one(f'a[href="/{lang}/reservation/"]')
+        if lang in ['ru','ar','ko','zh']:
+            assert s.select_one(f'a[href^="/{lang}/reservation/"]')
             assert s.select_one(f'a[href="/{lang}/menu/"]')
             assert s.html.get('dir')==('rtl' if lang=='ar' else None)
             assert not s.select_one('.eyebrow')
             if lang=='ar':assert any(b.get_text()=='08:00–17:00' for b in s.select('bdi[dir=ltr]'))
 for lang,route in groups[1].items():
     s=page(route);menu=node(s,'Menu');prices={}
+    assert not s.select('.menu-visit,.menu-budget,.menu-intro-actions,.ad-hero'),route
+    assert len(s.select('.menu-item'))==19 and s.select_one('#menu-query'),route
     for section in menu['hasMenuSection']:
         for item in section['hasMenuItem']:
             item_id=item['@id'].split('#')[-1]
@@ -44,15 +46,15 @@ for lang,route in groups[1].items():
     assert len(prices)==19
     menus[lang]=prices
 assert all(m==menus['tr'] for m in menus.values()),'Menu prices differ between languages'
-for lang in ['ru','ar']:
+for lang in ['ru','ar','ko','zh']:
     s=page(f'/{lang}/reservation/')
     assert s.select_one(f'header a[href="/{lang}/"]')
     assert s.select_one(f'header a[href="/{lang}/menu/"]')
-    assert s.select_one(f'a[href="/{lang}/location/"]')
+    if lang in ['ru','ar']: assert s.select_one(f'a[href="/{lang}/location/"]')
 article=json.loads((root/'scripts/van_breakfast_article.json').read_text())
 for route in ['/blog/'+article['slug']+'/', '/en/blog/'+article['en']+'/']:
     s=page(route)
     assert node(s,'BlogPosting')['datePublished'].startswith(article['date'])
     assert s.select_one('time')['datetime']==article['date']
     assert s.select_one('a[href="'+article['sources'][0][0]+'"]')
-print('PASS: 3 four-language groups, 76 menu items/84 price offers, native RU/AR booking journeys, article dates and sources.')
+print('PASS: six homes and menus, four locations, 114 menu items/126 price offers, localized booking journeys, article dates and sources.')

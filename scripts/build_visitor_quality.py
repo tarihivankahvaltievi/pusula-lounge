@@ -1,4 +1,4 @@
-"""Add researched arrival help and bring menu actions before long product lists.
+"""Add researched arrival help and refresh local resource integrity.
 
 Run after build_international_seo.py. Asset refs and CSP are refreshed atomically.
 """
@@ -67,25 +67,6 @@ for lang,c in COPY.items():
         text=text.replace('</head>',ref(path,is_script)+'</head>')
     file.write_text(text)
 
-# A request/directions link at the top of the visitor menus avoids requiring a
-# tourist to read nineteen dishes before discovering how to visit.
-for lang in ['en','ru','ar']:
-    file=file_for(MENU[lang]);text=re.sub(r'<!-- MENU-ACTIONS:START -->.*?<!-- MENU-ACTIONS:END -->','',file.read_text(),flags=re.S)
-    action='<!-- MENU-ACTIONS:START --><div class="menu-intro-actions">'+link(RESERVATION[lang]+'?visit=breakfast',COPY[lang]['reservation'],'visit-button')+link(LOCATION[lang]+'#arrival-guide',COPY[lang]['directions'])+'</div><!-- MENU-ACTIONS:END -->'
-    # The published menu's introduction is a header in EN and a div in RU/AR.
-    match=re.search(r'<(?:header|div) class="visit-intro">.*?</(?:header|div)>',text,re.S)
-    assert match,lang+' menu introduction missing'
-    text=text[:match.end()]+action+text[match.end():]
-    text=re.sub(r'<link\b[^>]*href="/visit-tools.css(?:\?[^\"]*)?"[^>]*>','',text)
-    file.write_text(text.replace('</head>',ref('/visit-tools.css')+'</head>'))
-
-# No separate promise of unlimited tea exists for the individual plate's text.
-# Remove its decorative unlimited-tea badge instead of keeping a second claim.
-file=ROOT/'menu/index.html'
-text=file.read_text()
-text=re.sub(r'<div\b(?=[^>]*class="tea-badge")[^>]*></div>','',text)
-file.write_text(text)
-
 # Make the new cultural visit article discoverable from relevant visitor pages.
 article=json.loads((Path(__file__).parent/'culture_article.json').read_text())
 for lang in ['tr','en']:
@@ -145,4 +126,4 @@ for item in tree.getroot():
     if before.get(file)!=file.read_bytes():item.find('{'+S+'}lastmod').text=DATE
 ET.indent(tree,space='  ')
 tree.write(ROOT/'sitemap.xml',encoding='unicode',xml_declaration=True)
-print('Added four arrival guides, copy/print visit cards, early menu actions and current asset/CSP hashes.')
+print('Added four arrival guides, copy/print visit cards, and current asset/CSP hashes.')

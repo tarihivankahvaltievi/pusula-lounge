@@ -1,0 +1,115 @@
+{
+  "tr": {
+    "home":"Ana sayfa", "menu":"Menü", "book":"Rezervasyon", "directions":"Yol tarifi", "languages":"Diller", "back":"Başa dön",
+    "menuTitle":"Kahvaltı Menüsü", "daily":"Her gün", "skip":"İçeriğe geç", "search":"Ürün veya içerik ara", "prices":"Sadece fiyatlar", "clear":"Temizle", "results":"Bulunan ürün sayısı", "empty":"Ürün bulunamadı", "reset":"Tüm menüyü göster",
+    "categories":["Kahvaltı","Gözlemeler","Menemenler","Omletler"], "people":["2 kişilik","3 kişilik","4 kişilik"],
+    "dishNotes": {"gozlemeler": "İncecik açılan hamuru seçtiğiniz içle doldurup sacda pişiriyoruz.", "menemenler": "Domates, yeşil biber ve yumurtayı tereyağında pişiriyoruz."},
+    "photo":"Pusula Lounge’da kareli örtü üzerinde serpme Van kahvaltısı", "allergy":"Alerjiniz veya özel bir beslenme tercihiniz varsa sipariş vermeden önce ekibimize danışın.",
+    "open":"24 saat açık", "breakfast":"Van kahvaltısı", "guide":"Taksim’de kahvaltı rehberi"
+  },
+  "en": {
+    "home":"Home", "menu":"Menu", "book":"Reserve", "directions":"Directions", "languages":"Languages", "back":"Back to top",
+    "menuTitle":"Breakfast Menu", "daily":"Daily", "skip":"Skip to content", "search":"Search dishes or ingredients", "prices":"Prices only", "clear":"Clear", "results":"Dishes found", "empty":"No dishes found", "reset":"Show all dishes",
+    "categories":["Breakfast","Gözleme","Menemen","Omelettes"], "people":["For two","For three","For four"],
+    "dishNotes": {"gozlemeler": "Thin Turkish flatbread folded around your choice of filling and cooked on a griddle.", "menemenler": "Eggs cooked in butter with tomatoes and green peppers."},
+    "photo":"Shared Van breakfast on a checked tablecloth at Pusula Lounge", "allergy":"Please tell our team about any allergies or dietary needs before ordering.",
+    "open":"Open 24 hours", "breakfast":"Van breakfast", "guide":"A guide to breakfast in Taksim",
+    "location":"Location", "story":"Our story", "close":"Close", "openMenu":"Open menu", "closeMenu":"Close menu", "reviews":"Read guest reviews", "newTab":"Opens in a new tab",
+    "summary":"Taksim, Beyoğlu · Van breakfast with unlimited tea ({price} for two) · Dinner & coffee",
+    "services":"What’s on our table?", "cards":[
+      ["Breakfast","A Van breakfast to share, menemen and individual plates in Taksim. Daily 08:00–17:00.","Request a breakfast table","Breakfast portions and prices"],
+      ["Dinner","Pizza · Burgers · Fish","Request a dinner table","Dinner guide"],
+      ["Coffee & dessert","Waffles · Desserts · Coffee · Tea","Stop for a waffle","Coffee and dessert guide"],
+      ["Salads & drinks","Salads · A selection of drinks","Tea or coffee break"]
+    ],
+    "paragraphs":["We opened our doors just off İstiklal Avenue for people who love lingering around a table. Here, the generous breakfasts of Van meet the bustle of Istanbul.","A good meal starts with a glass of freshly brewed tea, a plate put together with care and time to talk.","Come by for breakfast or a quick coffee. There’s a place for you in the middle of İstiklal."],
+    "gallery":"Scenes from Pusula Lounge", "hint":"Scroll to explore Pusula", "galleryText":"Colourful corners, tables set with care. All we need is you.", "browse":"Browse photos", "prev":"Previous photo", "next":"Next photo",
+    "captions":["Yellow chairs under a canopy of flowers","A breakfast table to share","A drink between conversations","Sunflowers and woven lights","Breakfast up close","A golden drink","A green corner off İstiklal","Conversation over breakfast","A break together","Sharing breakfast","Colourful drinks","Your place at our table"],
+    "tram":"Red heritage tram on İstiklal Avenue", "meet":"Let’s meet around the table.", "visit":"A break in Beyoğlu", "faqTitle":"Frequently asked questions",
+    "faq":[["How many people can share breakfast?","Choose a spread for two, three or four. Each price covers the whole portion."],["Is tea included?","The shared Van breakfast includes unlimited tea. The individual breakfast plate also comes with tea."],["What if I have food allergies?","Our menu is not a complete allergen list. Ask us about ingredients and cross-contact before ordering."],["Is the menu available in other languages?","Choose Turkish, English, Russian, Arabic, Korean or Chinese from the menu’s language selector."],["Where can I see prices?","The breakfast menu lists each dish and portion in Turkish lira."],["How do I request a table?","Choose a date, time and party size and send the request on WhatsApp. Our team will confirm availability."],["When is breakfast served?","Every day from 08:00 to 17:00. The café is open 24 hours."],["How do I get there?","We’re on Sinek Çıkmazı, just off İstiklal Avenue in Beyoğlu."]]
+  },
+  "ru": {
+    "home":"Главная", "menu":"Меню", "book":"Бронь", "directions":"Маршрут", "languages":"Языки", "back":"Наверх",
+    "menuTitle":"Меню завтраков", "daily":"Ежедневно", "skip":"К содержанию", "search":"Блюдо или ингредиент", "prices":"Только цены", "clear":"Очистить", "results":"Найдено блюд", "empty":"Блюд не найдено", "reset":"Показать всё меню",
+    "categories":["Завтраки","Гёзлеме","Менемен","Омлеты"], "people":["На двоих","На троих","На четверых"],
+    "dishNotes": {"gozlemeler": "Тонкая турецкая лепёшка с начинкой на выбор, приготовленная на садже.", "menemenler": "Яйца с помидорами и зелёным перцем на сливочном масле."},
+    "photo":"Ванский завтрак на клетчатой скатерти в Pusula Lounge", "allergy":"Если у вас аллергия или особые пожелания по питанию, сообщите нам до заказа.",
+    "open":"Открыто круглосуточно", "breakfast":"Ванский завтрак", "guide":"Завтрак на Таксиме",
+    "location":"Адрес", "story":"О нас", "close":"Закрыть", "openMenu":"Открыть меню", "closeMenu":"Закрыть меню", "reviews":"Отзывы гостей", "newTab":"В новой вкладке",
+    "summary":"Таксим, Бейоглу · Ванский завтрак с чаем без ограничений ({price} на двоих) · Ужин и кофе",
+    "services":"Что у нас на столе?", "cards":[
+      ["Завтрак","Ванский завтрак на компанию, менемен и порции на одного. Ежедневно 08:00–17:00.","Столик на завтрак","Порции и цены"],
+      ["Ужин","Пицца · Бургеры · Рыба","Столик на ужин","Об ужине (EN)"],
+      ["Кофе и десерты","Вафли · Десерты · Кофе · Чай","Зайти на вафли","Кофе и сладкое (EN)"],
+      ["Салаты и напитки","Салаты · Выбор напитков","Перерыв на чай или кофе"]
+    ],
+    "paragraphs":["Рядом с улицей Истикляль мы открыли кафе для тех, кто любит подолгу сидеть за общим столом. Здесь щедрый завтрак из Вана встречается с ритмом Стамбула.","За хорошим столом всегда есть место для свежего чая, заботливо приготовленных блюд и неспешных разговоров.","Загляните на завтрак или на чашку кофе, чтобы передохнуть от суеты Истикляль."],
+    "gallery":"Pusula Lounge в фотографиях", "hint":"Листайте, чтобы увидеть кафе", "galleryText":"Яркие уголки и накрытые столы ждут вас.", "browse":"Смотреть фото", "prev":"Предыдущее фото", "next":"Следующее фото",
+    "captions":["Жёлтые стулья под цветами","Завтрак за общим столом","Напиток за беседой","Подсолнухи и плетёные лампы","Завтрак в деталях","Золотистый напиток","Зелёный уголок у Истикляль","Разговор за завтраком","Отдыхаем вместе","Завтрак на компанию","Яркие напитки","Ваше место за столом"],
+    "tram":"Красный ретротрамвай на улице Истикляль", "meet":"Встретимся за столом.", "visit":"Отдых в Бейоглу", "faqTitle":"Частые вопросы",
+    "faq":[["На сколько человек рассчитан завтрак?","Есть варианты на двоих, троих и четверых. Цена указана за всю порцию."],["Чай входит в стоимость?","К общему ванскому завтраку подаётся чай без ограничений. В завтрак на одного также входит чай."],["Как сообщить об аллергии?","До заказа уточните у нас состав блюд и возможность контакта с аллергенами."],["На каких языках есть меню?","На турецком, английском, русском, арабском, корейском и китайском."],["Где посмотреть цены?","В меню завтраков цены указаны в турецких лирах."],["Как заказать столик?","Выберите дату, время и число гостей. Отправьте запрос по WhatsApp и дождитесь подтверждения."],["Когда подают завтрак?","Ежедневно с 08:00 до 17:00. Кафе открыто круглосуточно."],["Как нас найти?","Мы находимся в переулке Sinek Çıkmazı рядом с улицей Истикляль в Бейоглу."]]
+  },
+  "ar": {
+    "home":"الرئيسية", "menu":"القائمة", "book":"الحجز", "directions":"الاتجاهات", "languages":"اللغات", "back":"إلى الأعلى",
+    "menuTitle":"قائمة الفطور", "daily":"يومياً", "skip":"تخطَّ إلى المحتوى", "search":"ابحث عن طبق أو مكوّن", "prices":"الأسعار فقط", "clear":"مسح", "results":"عدد الأطباق", "empty":"لم نجد أطباقاً مطابقة", "reset":"عرض كل الأطباق",
+    "categories":["الفطور","غوزلمة","منيمن","أومليت"], "people":["لشخصين","لثلاثة","لأربعة"],
+    "dishNotes": {"gozlemeler": "فطائر تركية رقيقة تُحشى حسب اختيارك وتُخبز على الصاج.", "menemenler": "بيض مطهو بالزبدة مع الطماطم والفلفل الأخضر."},
+    "photo":"فطور فان على مفرش مربّع في بوصلة لاونج", "allergy":"يرجى إبلاغ فريقنا قبل الطلب بأي حساسية أو احتياجات غذائية خاصة.",
+    "open":"مفتوح 24 ساعة", "breakfast":"فطور فان", "guide":"دليل الفطور في تقسيم",
+    "location":"الموقع", "story":"قصتنا", "close":"إغلاق", "openMenu":"فتح القائمة", "closeMenu":"إغلاق القائمة", "reviews":"اقرأ آراء ضيوفنا", "newTab":"يفتح في علامة تبويب جديدة",
+    "summary":"تقسيم، بيوغلو · فطور فان مع شاي بلا حدود ({price} لشخصين) · عشاء وقهوة",
+    "services":"ماذا نقدّم على مائدتنا؟", "cards":[
+      ["الفطور","فطور فان للمشاركة وأطباق فردية وبيض منيمن في تقسيم. يومياً 08:00–17:00.","اطلب طاولة للفطور","الحصص والأسعار"],
+      ["العشاء","بيتزا · برغر · سمك","اطلب طاولة للعشاء","دليل العشاء بالإنجليزية"],
+      ["القهوة والحلويات","وافل · حلويات · قهوة · شاي","استراحة وافل","دليل الحلويات بالإنجليزية"],
+      ["السلطات والمشروبات","سلطات · مشروبات متنوعة","استراحة شاي أو قهوة"]
+    ],
+    "paragraphs":["فتحنا أبوابنا قرب شارع الاستقلال لكل من يحب الجلوس طويلاً حول مائدة واحدة. هنا يلتقي كرم فطور فان بحيوية إسطنبول.","برأينا تكتمل المائدة بكأس شاي مخمّر وطبق أُعدّ بعناية وحديث على مهل.","سواء بدأت يومك بالفطور أو توقفت لفنجان قهوة، ستجد لك مكاناً بيننا في قلب بيوغلو."],
+    "gallery":"صور من بوصلة لاونج", "hint":"مرّر لاستكشاف المكان", "galleryText":"زوايا ملوّنة وموائد معدّة بعناية تكتمل بوجودكم.", "browse":"تصفّح الصور", "prev":"الصورة السابقة", "next":"الصورة التالية",
+    "captions":["كراسٍ صفراء تحت الزهور","مائدة فطور للمشاركة","مشروب أثناء الحديث","دوار الشمس والمصابيح المنسوجة","تفاصيل الفطور","مشروب ذهبي","ركن أخضر قرب الاستقلال","حديث على الفطور","استراحة معاً","فطور مشترك","مشروبات ملوّنة","مكانكم على مائدتنا"],
+    "tram":"الترام الأحمر التاريخي في شارع الاستقلال", "meet":"نلتقي حول المائدة.", "visit":"استراحة في بيوغلو", "faqTitle":"أسئلة شائعة",
+    "faq":[["لكم شخص يكفي فطور فان؟","توجد وجبات لشخصين أو ثلاثة أو أربعة. السعر للوجبة كاملة."],["هل يشمل الفطور الشاي؟","يشمل فطور فان المشترك شاي بلا حدود. ويأتي طبق الفطور الفردي مع الشاي أيضاً."],["ماذا أفعل إن كانت لديّ حساسية؟","اسأل فريقنا قبل الطلب عن المكوّنات وإمكانية ملامسة مسببات الحساسية."],["بأي لغات تتوفر القائمة؟","بالتركية والإنجليزية والروسية والعربية والكورية والصينية."],["أين أجد الأسعار؟","تضم قائمة الفطور الأطباق والحصص وأسعارها بالليرة التركية."],["كيف أطلب طاولة؟","اختر التاريخ والوقت وعدد الضيوف وأرسل طلبك عبر واتساب. انتظر تأكيد فريقنا."],["متى يُقدّم الفطور؟","يومياً من 08:00 إلى 17:00. المقهى مفتوح على مدار الساعة."],["كيف أصل إلى المكان؟","نحن في زقاق Sinek Çıkmazı قرب شارع الاستقلال في بيوغلو."]]
+  },
+  "ko": {
+    "home":"홈", "menu":"메뉴", "book":"예약", "directions":"길찾기", "languages":"언어", "back":"맨 위로",
+    "menuTitle":"아침 메뉴", "daily":"매일", "skip":"본문으로", "search":"메뉴 또는 재료 검색", "prices":"가격만 보기", "clear":"지우기", "results":"검색 결과", "empty":"검색 결과가 없습니다", "reset":"전체 메뉴 보기",
+    "categories":["아침 식사","괴즐레메","메네멘","오믈렛"], "people":["2인","3인","4인"],
+    "dishNotes": {"gozlemeler": "얇게 민 반죽에 원하는 소를 넣어 철판에 구운 터키식 전병입니다.", "menemenler": "버터에 토마토, 풋고추와 달걀을 함께 익힌 요리입니다."},
+    "photo":"푸술라 라운지의 체크무늬 식탁에 차린 반 지역식 아침 한상", "allergy":"알레르기나 특별한 식단이 있다면 주문 전에 직원에게 알려 주세요.",
+    "open":"24시간 영업", "breakfast":"반 지역식 아침 식사", "guide":"탁심 아침 식사 가이드",
+    "location":"위치", "story":"우리 이야기", "close":"닫기", "openMenu":"메뉴 열기", "closeMenu":"메뉴 닫기", "reviews":"방문 후기 읽기", "newTab":"새 탭에서 열림",
+    "summary":"탁심 베이올루 · 무제한 홍차가 포함된 반 지역식 아침 한상 (2인 {price}) · 저녁 식사와 커피",
+    "services":"어떤 메뉴가 있나요?", "cards":[
+      ["아침 식사","반 지역식 아침 한상, 메네멘, 1인용 아침 식사. 매일 08:00–17:00.","아침 식사 예약 요청","인원별 메뉴와 가격"],
+      ["저녁 식사","피자 · 햄버거 · 생선","저녁 식사 예약 요청","저녁 식사 가이드 (영어)"],
+      ["커피와 디저트","와플 · 디저트 · 커피 · 차","와플 즐기기","디저트 가이드 (영어)"],
+      ["샐러드와 음료","샐러드 · 다양한 음료","차와 커피 한 잔"]
+    ],
+    "paragraphs":["이스티클랄 거리 근처에 함께 둘러앉아 느긋하게 식사하는 분들을 위한 공간을 열었습니다. 반 지역의 풍성한 아침 식사와 이스탄불의 활기를 함께 느껴 보세요.","정성껏 차린 음식에 잘 우린 홍차 한 잔과 여유로운 대화가 더해져야 좋은 식탁이 완성됩니다.","아침 식사든 잠깐의 커피 한 잔이든 이스티클랄 거리에서 편안하게 쉬어 가세요."],
+    "gallery":"푸술라 라운지 사진", "hint":"스크롤하여 둘러보기", "galleryText":"알록달록한 공간과 정성스럽게 차린 식탁이 기다립니다.", "browse":"사진 보기", "prev":"이전 사진", "next":"다음 사진",
+    "captions":["꽃 아래 노란 의자","함께 즐기는 아침 식탁","대화와 음료","해바라기와 라탄 조명","아침 식사 한 접시","황금빛 음료","이스티클랄의 초록빛 공간","아침 식탁에서 나누는 대화","함께 쉬는 시간","나눠 먹는 아침 식사","다채로운 음료","손님을 기다리는 식탁"],
+    "tram":"이스티클랄 거리를 달리는 빨간 트램", "meet":"식탁에서 만나요.", "visit":"베이올루에서 쉬어 가세요", "faqTitle":"자주 묻는 질문",
+    "faq":[["몇 명이 함께 먹을 수 있나요?","2인, 3인, 4인 한상이 있습니다. 표시된 가격은 한상 전체 금액입니다."],["차가 포함되나요?","반 지역식 아침 한상에는 무제한 홍차가 포함됩니다. 1인 아침 식사에도 홍차가 나옵니다."],["알레르기가 있다면 어떻게 하나요?","주문 전에 직원에게 재료와 교차 접촉 가능성을 확인하세요."],["다른 언어로도 볼 수 있나요?","터키어, 영어, 러시아어, 아랍어, 한국어, 중국어로 메뉴를 볼 수 있습니다."],["가격은 어디에 있나요?","아침 메뉴에 각 요리의 가격이 터키 리라로 표시됩니다."],["예약은 어떻게 하나요?","날짜, 시간, 인원수를 선택하고 WhatsApp으로 요청을 보내세요. 직원이 확인하면 예약이 확정됩니다."],["아침 식사 시간은 언제인가요?","매일 08:00부터 17:00까지입니다. 카페는 24시간 영업합니다."],["어디에 있나요?","베이올루 이스티클랄 거리 근처의 Sinek Çıkmazı 골목에 있습니다."]]
+  },
+  "zh": {
+    "home":"首页", "menu":"菜单", "book":"订位", "directions":"路线", "languages":"语言", "back":"返回顶部",
+    "menuTitle":"早餐菜单", "daily":"每天", "skip":"跳至正文", "search":"搜索菜品或食材", "prices":"只看价格", "clear":"清除", "results":"匹配菜品数", "empty":"未找到匹配的菜品", "reset":"查看全部菜单",
+    "categories":["早餐","土耳其薄饼","番茄炒蛋","煎蛋卷"], "people":["双人份","三人份","四人份"],
+    "dishNotes": {"gozlemeler": "土耳其传统薄饼，包入自选馅料后在铁板上烙制。", "menemenler": "用黄油烹制的土耳其风味番茄青椒炒蛋。"},
+    "photo":"Pusula Lounge 格子桌布上的凡城共享早餐", "allergy":"如有食物过敏或特殊饮食需求，请在点餐前告知我们。",
+    "open":"全天24小时营业", "breakfast":"凡城早餐", "guide":"塔克西姆早餐指南",
+    "location":"位置", "story":"我们的故事", "close":"关闭", "openMenu":"打开菜单", "closeMenu":"关闭菜单", "reviews":"查看顾客评价", "newTab":"在新标签页打开",
+    "summary":"塔克西姆，贝伊奥卢 · 凡城早餐含无限续杯红茶（双人份 {price}）· 晚餐和咖啡",
+    "services":"餐桌上有什么？", "cards":[
+      ["早餐","凡城共享早餐、土耳其番茄炒蛋和单人早餐盘。每天 08:00–17:00。","申请早餐订位","早餐份量和价格"],
+      ["晚餐","披萨 · 汉堡 · 鱼","申请晚餐订位","晚餐指南（英文）"],
+      ["咖啡和甜点","华夫饼 · 甜点 · 咖啡 · 茶","来一份华夫饼","甜点指南（英文）"],
+      ["沙拉和饮料","沙拉 · 多种饮料","喝杯茶或咖啡"]
+    ],
+    "paragraphs":["我们在独立大街旁开了一家让人愿意慢慢吃饭、好好聊天的餐厅。在这里，丰盛的凡城早餐遇见了热闹的伊斯坦布尔。","一杯泡得恰到好处的红茶，一盘用心准备的食物，再加上几句不赶时间的闲聊，就是我们喜欢的一餐。","无论是来吃早餐，还是顺路喝杯咖啡，都欢迎您在这里歇歇脚。"],
+    "gallery":"Pusula Lounge 影集", "hint":"滑动浏览餐厅", "galleryText":"缤纷的角落，精心摆好的餐桌，等您来坐。", "browse":"浏览照片", "prev":"上一张照片", "next":"下一张照片",
+    "captions":["花丛下的黄色座椅","共享早餐桌","聊天时的饮品","向日葵和藤编吊灯","早餐特写","金色饮品","独立大街旁的绿意","早餐时的聊天","一起小憩","分享早餐","缤纷饮品","为您准备的餐桌"],
+    "tram":"独立大街上的红色复古电车", "meet":"餐桌旁见。", "visit":"在贝伊奥卢小憩", "faqTitle":"常见问题",
+    "faq":[["凡城早餐适合几人分享？","有双人、三人和四人份可选。标价为整份总价。"],["早餐含茶吗？","凡城共享早餐含无限续杯红茶，单人早餐盘也配茶。"],["食物过敏怎么办？","请在点餐前向店员确认食材及过敏原交叉接触的可能性。"],["有哪些语言的菜单？","可选择土耳其语、英语、俄语、阿拉伯语、韩语或中文。"],["在哪里查看价格？","早餐菜单列出了每道菜的价格，货币为土耳其里拉。"],["如何订位？","选择日期、时间和人数，通过 WhatsApp 发送申请。收到店员确认后，订位才生效。"],["早餐供应时间是几点？","每天 08:00 至 17:00。餐厅全天24小时营业。"],["如何前往餐厅？","我们位于贝伊奥卢独立大街旁的 Sinek Çıkmazı 小巷。"]]
+  }
+}

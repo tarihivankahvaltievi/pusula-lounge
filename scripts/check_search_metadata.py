@@ -18,9 +18,9 @@ for entry in ET.parse(root/'sitemap.xml').getroot():
     assert (map_profile.hostname, map_profile.path) == ('www.google.com', '/maps/search/'), url
     assert parse_qs(map_profile.query)['query_place_id'] == [place_id], url
     route = urlsplit(url).path
-    if route in {'/', '/en/', '/ru/', '/ar/', '/konum/', '/en/location/', '/ru/location/', '/ar/location/'}:
+    if route in {'/', '/en/', '/ru/', '/ar/', '/ko/', '/zh/', '/konum/', '/en/location/', '/ru/location/', '/ar/location/'}:
         assert page['mainEntity']['@id'] == restaurant['@id'], url
-    if route in {'/', '/en/', '/ru/', '/ar/'}:
+    if route in {'/', '/en/', '/ru/', '/ar/', '/ko/', '/zh/'}:
         menu_url = next(item['url'] for item in restaurant['hasMenu'] if item['inLanguage'] == soup.html['lang'])
         assert restaurant['menu'] == menu_url, url
     if route in {'/konum/', '/en/location/', '/ru/location/', '/ar/location/'}:

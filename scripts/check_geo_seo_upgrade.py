@@ -33,7 +33,7 @@ for url in sitemap_urls:
     assert url in llms_full, f'llms-full.txt missing sitemap URL: {url}'
 
 # Dish citations should point to the matching rendered menu item and price.
-for prefix in ('', 'en/', 'ru/', 'ar/'):
+for prefix in ('', 'en/', 'ru/', 'ar/', 'ko/', 'zh/'):
     route = prefix + 'menu/'
     menu = BeautifulSoup((ROOT / route / 'index.html').read_text(), 'html.parser')
     graph = json.loads(menu.select_one('script[type="application/ld+json"]').string)['@graph']
@@ -73,7 +73,7 @@ for url in sitemap_urls:
         assert bp.get('articleSection'), rel
         assert bp.get('speakable', {}).get('@type') == 'SpeakableSpecification', rel
 
-    if rel == 'index.html':
+    if rel in {'index.html','en/index.html','ru/index.html','ar/index.html','zh/index.html','ko/index.html'}:
         faq_nodes = [n for n in graph if n.get('@type') == 'FAQPage']
         assert len(faq_nodes) == 1 and len(faq_nodes[0]['mainEntity']) >= 8, 'Homepage FAQPage missing'
 
@@ -103,7 +103,7 @@ for url in sitemap_urls:
         assert answers == [q['acceptedAnswer']['text'] for q in faq_nodes[0]['mainEntity']], rel
         assert visible_summaries == schema_questions and len(schema_questions) >= 3, (rel, visible_summaries, schema_questions)
 
-    if rel in {'ru/index.html', 'ar/index.html', 'kahvalti-rehberi/index.html', 'en/breakfast-guide/index.html'}:
+    if soup.select_one('.hero-title') or rel in {'kahvalti-rehberi/index.html', 'en/breakfast-guide/index.html'}:
         hero = soup.select_one('main img')
         assert hero and hero.get('fetchpriority') == 'high', f'{rel} missing fetchpriority=high'
 

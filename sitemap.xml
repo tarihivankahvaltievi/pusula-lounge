@@ -7,6 +7,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/hero-mekan-screen-1066.webp</image:loc>
@@ -34,7 +36,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/rezervasyon/</loc>
@@ -78,9 +85,26 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/hero-mekan-screen-1066.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/hero-sofra-fast.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/icecek-molasi-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-icecekler-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -90,7 +114,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/breakfast/</loc>
@@ -482,9 +511,26 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/hero-mekan-screen-1066.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/hero-sofra-fast.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/icecek-molasi-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-icecekler-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -503,9 +549,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -515,9 +563,26 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/hero-mekan-screen-1066.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/hero-sofra-fast.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/icecek-molasi-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-icecekler-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -536,9 +601,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -897,6 +964,92 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/ordering-turkish-breakfast-phrases/" />
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/paylasilan-kahvalti-1200.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/hero-mekan-screen-1066.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/hero-sofra-fast.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/icecek-molasi-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-icecekler-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/zh/menu/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/menu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ko/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/hero-mekan-screen-1066.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/hero-sofra-fast.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/icecek-molasi-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-icecekler-screen-400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-800.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/ko/menu/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/menu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/menu/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/menu/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/menu/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/menu/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/menu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/menu/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
     </image:image>
   </url>
 </urlset>

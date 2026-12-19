@@ -53,7 +53,7 @@
       emitWithNavigation(event, link, 'directions_click');
     } else if (url.hostname === 'share.google' || (google && /^\/maps(?:\/|$)/.test(url.pathname))) {
       emit('map_profile_click');
-    } else if (url.origin === location.origin && /^\/(?:en\/|ru\/|ar\/)?menu\/$/.test(url.pathname)) {
+    } else if (url.origin === location.origin && /^\/(?:en\/|ru\/|ar\/|ko\/|zh\/)?menu\/$/.test(url.pathname)) {
       emit('menu_click');
     } else if (url.origin === location.origin && (url.pathname === '/rezervasyon/' || /^\/(?:en|ru|ar|ko|zh)\/reservation\/$/.test(url.pathname))) {
       emit('reservation_page_click');

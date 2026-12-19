@@ -14,7 +14,7 @@ INSTAGRAM_PROFILE = 'https://www.instagram.com/pusulalounge/'
 S = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 I = 'http://www.google.com/schemas/sitemap-image/1.1'
 X = 'http://www.w3.org/1999/xhtml'
-HOME_PATHS = {'/', '/en/', '/ru/', '/ar/'}
+HOME_PATHS = {'/', '/en/', '/ru/', '/ar/', '/ko/', '/zh/'}
 LOCATION_PATHS = {'/konum/', '/en/location/', '/ru/location/', '/ar/location/'}
 for prefix, uri in [('', S), ('image', I), ('xhtml', X)]:
     ET.register_namespace(prefix, uri)
@@ -62,7 +62,7 @@ for entry in tree.getroot():
         return str(tag).removesuffix('</a>')
     text = re.sub(r'<a\b[^>]*>', map_link, text)
     route = urlsplit(url).path
-    if route in BREAKFAST_PATHS or route == '/en/':
+    if route in BREAKFAST_PATHS:
         text = improve_breakfast_image(text)
     soup = BeautifulSoup(text, 'html.parser')
     social = soup.select_one('meta[property="og:image"]')

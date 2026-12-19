@@ -1,0 +1,78 @@
+{
+  "serpme-van-kahvaltisi": [
+    "Van breakfast to share",
+    "Van herb cheese, white cheese, braided cheese, village cheese, fresh kaşar cheese, honey, clotted cream, olive salad, black and green olives, tahini with grape molasses, jam, tomato, cucumber, menemen, pan-fried eggs and unlimited tea."
+  ],
+  "kahvalti-tabagi": [
+    "Breakfast plate",
+    "White cheese, herb cheese, braided cheese, fresh kaşar cheese, honey, clotted cream, butter, black and green olives, jam, Nutella, boiled egg, tomato, cucumber and tea."
+  ],
+  "pisi-tabagi": [
+    "Pişi plate",
+    "Three pieces of fried dough, tulum cheese, jam and olives."
+  ],
+  "peynirli-gozleme": [
+    "Cheese gözleme",
+    "White cheese and parsley in a Turkish flatbread."
+  ],
+  "ispanakli-gozleme": [
+    "Spinach gözleme",
+    "Spinach and cheese."
+  ],
+  "patatesli-gozleme": [
+    "Potato gözleme",
+    "Spiced potato filling."
+  ],
+  "sucuklu-gozleme": [
+    "Sucuk gözleme",
+    "Turkish sausage and kaşar cheese."
+  ],
+  "mantarli-gozleme": [
+    "Mushroom gözleme",
+    "Sautéed mushrooms and kaşar cheese."
+  ],
+  "pastirmali-gozleme": [
+    "Pastırma gözleme",
+    "Thinly sliced cured beef and melted kaşar cheese."
+  ],
+  "kavurmali-gozleme": [
+    "Kavurma gözleme",
+    "Seasoned braised meat filling."
+  ],
+  "sosisli-gozleme": [
+    "Sausage gözleme",
+    "Sausage and kaşar cheese."
+  ],
+  "peynirli-menemen": [
+    "Cheese menemen",
+    "Menemen with white cheese and parsley."
+  ],
+  "sade-menemen": [
+    "Plain menemen",
+    "Tomato, green pepper and eggs."
+  ],
+  "sucuklu-menemen": [
+    "Sucuk menemen",
+    "Menemen with Turkish sausage and kaşar cheese."
+  ],
+  "mantarli-menemen": [
+    "Mushroom menemen",
+    "Menemen with sautéed mushrooms and kaşar cheese."
+  ],
+  "pastirmali-menemen": [
+    "Pastırma menemen",
+    "Menemen with cured beef and kaşar cheese."
+  ],
+  "kavurmali-menemen": [
+    "Kavurma menemen",
+    "Menemen with seasoned braised meat."
+  ],
+  "sosisli-menemen": [
+    "Sausage menemen",
+    "Menemen with sausage and kaşar cheese."
+  ],
+  "kasarli-omlet": [
+    "Kaşar omelette",
+    "Omelette with melted kaşar cheese."
+  ]
+}

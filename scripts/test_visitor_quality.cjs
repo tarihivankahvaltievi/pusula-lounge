@@ -52,9 +52,9 @@ const address='Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sin
       await page.emulateMedia({media:'screen'});
       if(lang!=='tr'){
         await page.goto(base+`/${lang}/menu/`);
-        const button=page.locator('.menu-intro-actions .visit-button');
+        const button=page.locator('.menu-end .visit-button');
         assert.equal(await button.getAttribute('href'),`/${lang}/reservation/?visit=breakfast`);
-        const box=await button.boundingBox();assert.ok(box.y<900,JSON.stringify({width,lang,box}));
+        const box=await button.boundingBox();assert.ok(box.height>=44,JSON.stringify({width,lang,box}));
         await button.click();
         await page.waitForURL(base+`/${lang}/reservation/?visit=breakfast`,{waitUntil:"load",timeout:5000});
         assert.equal(await page.locator('[name="visitType"]').inputValue(),'breakfast');
@@ -77,8 +77,8 @@ const address='Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sin
     assert.deepEqual(routes, [null, 'Taksim Meydanı, Beyoğlu, İstanbul']);
   }
   await page.goto(base+'/en/');
-  assert.equal(await page.locator('.visit-intro a[href="/en/reservation/?visit=breakfast"]').isVisible(),true);
-  assert.equal(await page.locator('.visit-intro a[href="/en/location/#arrival-guide"]').isVisible(),true);
+  assert.equal(await page.locator('.hero-actions a[href="/en/reservation/"]').isVisible(),true);
+  assert.equal(await page.locator('.footer-contact a[href="/en/location/"]').isVisible(),true);
   await browser.close();
-  console.log(`PASS ${results.length} arrival/viewport combinations: address copy/fallback, print, directions, early menu actions and privacy; four languages also work without JavaScript.`);
+  console.log(`PASS ${results.length} arrival/viewport combinations: address copy/fallback, print, directions, menu actions and privacy; four languages also work without JavaScript.`);
 })().catch(e=>{console.error(e);process.exit(1)});

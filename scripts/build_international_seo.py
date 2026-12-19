@@ -13,6 +13,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
+from lounge_pages import HOME, MENUS, LABELS, COPY as LOUNGE, build_pages
 from business_entity import WALKING_DIRECTIONS, apply_restaurant_location
 
 ROOT = Path(sys.argv[1]).resolve()
@@ -22,12 +23,10 @@ MAP = 'https://share.google/l1BSBLDwv6suQkW7Y'
 ADDRESS = 'Katip Mustafa Çelebi Mahallesi, Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu / İstanbul'
 COPY = json.loads((Path(__file__).parent / 'international_copy.json').read_text())
 GROUPS = [
-    {'tr': '/', 'en': '/en/', 'ru': '/ru/', 'ar': '/ar/'},
-    {'tr': '/menu/', 'en': '/en/menu/', 'ru': '/ru/menu/', 'ar': '/ar/menu/'},
+    HOME, MENUS,
     {'tr': '/konum/', 'en': '/en/location/', 'ru': '/ru/location/', 'ar': '/ar/location/'}
 ]
 BREAKFAST_GROUP = {'tr': '/kahvalti/', 'en': '/en/breakfast/', 'ru': '/ru/breakfast/', 'ar': '/ar/breakfast/'}
-LABELS = {'tr': 'Türkçe', 'en': 'English', 'ru': 'Русский', 'ar': 'العربية'}
 S = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 X = 'http://www.w3.org/1999/xhtml'
 I = 'http://www.google.com/schemas/sitemap-image/1.1'
@@ -69,21 +68,11 @@ def section(title, text):
     return f'<section class="visit-section"><h2>{e(title)}</h2><p>{e(text)}</p></section>'
 
 
-source = BeautifulSoup((ROOT / 'en/menu/index.html').read_text(), 'html.parser')
-identity = [n for n in json.loads(source.select_one('script[type="application/ld+json"]').string)['@graph']
-            if n['@type'] in ['Restaurant', 'WebSite']]
-source_sections = source.select('main > section[id]')
-assert [s['id'] for s in source_sections] == ['kahvalti', 'gozlemeler', 'menemenler', 'omletler']
-source_ids = [row['id'] for s in source_sections for row in s.select('.menu-row')]
+build_pages(ROOT, COPY, asset_url)
 turkish_menu = BeautifulSoup((ROOT/'menu/index.html').read_text(), 'html.parser')
-for item_id in source_ids:
-    tr_row, en_row = turkish_menu.find(id=item_id), source.find(id=item_id)
-    assert tr_row, f'Turkish menu item missing: {item_id}'
-    tr_prices = tr_row.select('.portion-prices b') or tr_row.select('.price')
-    en_prices = en_row.select('.portion-list strong') or en_row.select('.menu-row-price')
-    digits = lambda values:[re.sub(r'[^0-9]','',v.get_text()) for v in values]
-    assert digits(tr_prices) == digits(en_prices), f'TR/EN menu price mismatch: {item_id}'
-new_routes = []
+identity = [n for n in json.loads(turkish_menu.select_one('script[type="application/ld+json"]').string)['@graph']
+            if n['@type'] in ['Restaurant', 'WebSite']]
+new_routes = list(HOME.values()) + list(MENUS.values())
 
 # Keep the visitor-facing HTML site maps useful as the site grows.
 article_copy = json.loads((Path(__file__).parent/'van_breakfast_article.json').read_text())
@@ -103,6 +92,9 @@ for lang,path in [('tr','/site-haritasi/'),('en','/en/site-map/')]:
         extra = [(f'/{code}/breakfast/', COPY[code]['breakfastHeading'])]
         for route, label in [(f'/{code}/', COPY[code]['heading']), *extra, (f'/{code}/menu/', COPY[code]['menu']), (f'/{code}/location/', COPY[code]['location'])]:
             links += f'<li><a href="{route}" lang="{code}" dir="auto">{e(label)}</a></li>'
+    for code in ['ko','zh']:
+        for route, label in [(HOME[code],LOUNGE[code]['home']), (MENUS[code],LOUNGE[code]['menuTitle'])]:
+            links += f'<li><a href="{route}" lang="{code}">Pusula Lounge · {e(label)}</a></li>'
     for en in [False,True]:
         route = '/en/blog/'+article_copy['en']+'/' if en else '/blog/'+article_copy['slug']+'/'
         links += '<li>'+a(route,article_copy['title'][int(en)])+'</li>'
@@ -110,7 +102,6 @@ for lang,path in [('tr','/site-haritasi/'),('en','/en/site-map/')]:
     file.write_text(text.replace('</main>',links+'</main>'))
 
 for lang, c in COPY.items():
-    assert set(source_ids) == set(c['items']), f'{lang}: translation missing or menu structure changed'
     home, menu, location = f'/{lang}/', f'/{lang}/menu/', f'/{lang}/location/'
     breakfast = f'/{lang}/breakfast/'
     reservation = f'/{lang}/reservation/'
@@ -128,7 +119,7 @@ for lang, c in COPY.items():
              f'alt="{e(c["photoAlt"])}" width="1200" height="800" decoding="async"></picture>'
              f'<figcaption>{e(c["photoCaption"])}</figcaption></figure>')
 
-    kinds = ['home', 'menu', 'location', 'breakfast']
+    kinds = ['location', 'breakfast']
     for kind in kinds:
         route = {'home': home, 'menu': menu, 'location': location, 'breakfast': breakfast}[kind]
         url = ORIGIN + route
@@ -138,6 +129,7 @@ for lang, c in COPY.items():
         lead = c['lead'] if kind == 'home' else c[kind + 'Lead']
         graph = json.loads(json.dumps(identity))
         restaurant = graph[0]
+        restaurant['menu'] = ORIGIN + menu
         restaurant['acceptsReservations'] = ORIGIN + reservation
         restaurant['contactPoint']['url'] = ORIGIN + reservation
         tr_source = BREAKFAST_GROUP['tr'] if kind == 'breakfast' else GROUPS[['home', 'menu', 'location'].index(kind)]['tr']
@@ -153,39 +145,7 @@ for lang, c in COPY.items():
             web['breadcrumb'] = {'@id': url + '#breadcrumb'}
             crumb = f'<nav class="seo-breadcrumb" aria-label="{e(c["breadcrumb"])}"><ol><li>{a(home,c["home"])}</li><li><span aria-current="page">{e(heading)}</span></li></ol></nav>'
         body = crumb + f'<div class="visit-intro"><h1>{e(heading)}</h1><p class="lead">{e(lead)}</p></div>'
-        if kind == 'home':
-            web['mainEntity'] = {'@id': ORIGIN + '/#restaurant'}
-            web['primaryImageOfPage'] = {'@type': 'ImageObject', 'url': ORIGIN + '/assets/gallery/pusula-sofrasi-1200.webp', 'width': 1200, 'height': 800, 'caption': c['photoAlt']}
-            body += actions + f'<div class="visit-spread"><div><h2>{e(c["spreadTitle"])}</h2><p>{e(c["spreadText"])}</p>{a(menu,c["menu"])}</div>{photo}</div>'
-            body += section(c['hotTitle'], c['hotText']) + section(c['hoursTitle'], c['hoursText']) + section(c['bookingTitle'], c['bookingText']) + actions
-        elif kind == 'menu':
-            body += f'<nav class="menu-jump" aria-label="{e(c["menu"])}">' + ''.join(a('#' + s['id'], label) for s, label in zip(source_sections, c['categories'])) + '</nav>'
-            menu_node = {'@type': 'Menu', '@id': url + '#menu', 'url': url, 'name': heading, 'inLanguage': lang, 'hasMenuSection': []}
-            for s, label in zip(source_sections, c['categories']):
-                ms = {'@type': 'MenuSection', '@id': url + '#' + s['id'], 'name': label, 'hasMenuItem': []}
-                body += f'<section class="visit-section" id="{s["id"]}"><h2>{e(label)}</h2>'
-                for row in s.select('.menu-row'):
-                    item_id = row['id']
-                    name, description = c['items'][item_id]
-                    body += f'<article class="menu-row" id="{item_id}"><h3>{e(name)}</h3><p>{e(description)}</p>'
-                    if row.select('.portion-list li'):
-                        body += '<ul class="portion-list">'
-                        for index, price in enumerate(row.select('.portion-list strong'), start=2):
-                            people = c['people'].format(n=index)
-                            if lang == 'ar' and index == 2:
-                                people = 'لشخصين'
-                            body += f'<li>{e(people)} <strong dir="ltr">{e(price.get_text())}</strong></li>'
-                        body += '</ul>'
-                    else:
-                        body += f'<p class="menu-row-price"><bdi dir="ltr">{e(row.select_one(".menu-row-price").get_text())}</bdi></p>'
-                    body += '</article>'
-                    ms['hasMenuItem'].append({'@type': 'MenuItem', '@id': url + '#' + item_id, 'url': url + '#' + item_id, 'name': name, 'description': description})
-                menu_node['hasMenuSection'].append(ms)
-                body += '</section>'
-            graph.append(menu_node)
-            web['mainEntity'] = {'@id': url + '#menu'}
-            body += f'<p>{e(c["priceNote"])}</p><p class="note">{e(c["dietary"])}</p>' + section(c['bookingTitle'],c['bookingText']) + actions
-        elif kind == 'breakfast':
+        if kind == 'breakfast':
             web['primaryImageOfPage'] = {'@type': 'ImageObject', 'url': ORIGIN + '/assets/gallery/pusula-sofrasi-1200.webp', 'width': 1200, 'height': 800, 'caption': c['photoAlt']}
             shared_portions = [
                 (int(row.small.get_text().split()[0]), int(re.sub(r'\D', '', row.b.get_text())))
@@ -308,12 +268,14 @@ for file in ROOT.rglob('index.html'):
     canonical = s.select_one('link[rel=canonical]')
     path = urlsplit(canonical['href']).path
     group = next((g for g in [*GROUPS, BREAKFAST_GROUP, *TRAVELLER_GROUPS] if path in g.values()), GROUPS[0])
-    nav = '<!-- LANGUAGES:START --><nav class="site-languages" aria-label="' + e(COPY.get(lang,{}).get('languages', 'Diller' if lang == 'tr' else 'Languages')) + '">'
-    for code,label in LABELS.items():
+    nav = '<!-- LANGUAGES:START --><nav class="site-languages" aria-label="' + e(LOUNGE[lang]['languages']) + '">'
+    for code in group:
+        label = LABELS[code]
         nav += f'<a href="{group[code]}" lang="{code}" hreflang="{code}" dir="auto"' + (' aria-current="page"' if group[code] == path else '') + f'>{label}</a>'
     nav += '</nav><!-- LANGUAGES:END -->'
     text = re.sub(r'<!-- LANGUAGES:START -->.*?<!-- LANGUAGES:END -->','',text,flags=re.S)
-    text = text.replace('</footer>',nav+'</footer>')
+    if not s.select_one('.language-switch'):
+        text = text.replace('</footer>',nav+'</footer>')
     if not s.select_one('link[href^="/international.css"]'):
         text = text.replace('</head>',ref('/international.css')+'</head>')
     # Price offers match the visible values, including the shared portion basis.
@@ -407,4 +369,4 @@ for group in config['headers']:
         if header['key'] == 'Content-Security-Policy':
             header['value'] = re.sub(r'script-src [^;]+;', 'script-src '+' '.join("'"+h+"'" for h in sorted(hashes))+';', header['value'])
 (ROOT/'vercel.json').write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n')
-print('Built eight RU/AR pages; synchronized four-language menus, prices, hreflang, discovery and sitemap.')
+print('Built shared home and menu layouts; synchronized six-language menus, prices, hreflang, discovery and sitemap.')

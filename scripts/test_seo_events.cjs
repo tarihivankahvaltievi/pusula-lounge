@@ -7,8 +7,8 @@ const home=new JSDOM(fs.readFileSync(require('node:path').join(process.argv[2],'
 assert.equal(home.querySelector('.hero-rating').dataset.interaction,'reviews');
 assert.equal(new URL(home.querySelector('.menu-directions').href).pathname,'/maps/dir/');
 const english=new JSDOM(fs.readFileSync(require('node:path').join(process.argv[2],'en/index.html'),'utf8')).window.document;
-assert.equal(english.querySelector('.visit-intro a[data-interaction=reviews]').hostname,'share.google');
-assert.equal(english.querySelectorAll('[data-home-visit]').length,1);
+assert.equal(english.querySelector('.hero-rating[data-interaction=reviews]').hostname,'www.google.com');
+assert.equal(english.querySelectorAll('.hero-actions').length,1);
 for(const lang of ['tr','en','ru','ar','ko','zh']){
   const dom=new JSDOM(`<html lang="${lang}"><body></body></html>`,{url:`https://www.pusulalounge.com/${lang}/`});
   const {window}=dom,events=[];
@@ -18,10 +18,8 @@ for(const lang of ['tr','en','ru','ar','ko','zh']){
   const reservation=lang==='tr'?'/rezervasyon/':`/${lang}/reservation/`;
   click(reservation);
   assert.equal(events.at(-1).name,'reservation_page_click');
-  if(!['ko','zh'].includes(lang)){
-    click(lang==='tr'?'/menu/':`/${lang}/menu/`);
-    assert.equal(events.at(-1).name,'menu_click');
-  }
+  click(lang==='tr'?'/menu/':`/${lang}/menu/`);
+  assert.equal(events.at(-1).name,'menu_click');
   click('https://wa.me/905078162994?text=Private+guest+information');
   assert.equal(events.at(-1).name,'reservation_whatsapp_open');
   click('https://www.google.com/maps/dir/?api=1&destination=Private+starting+point');
@@ -39,4 +37,4 @@ for(const lang of ['tr','en','ru','ar','ko','zh']){
   click('https://www.google.com/maps-misleading');
   assert.equal(events.length,count);
 }
-console.log('PASS: all six reservation languages, four menus and private interaction events.');
+console.log('PASS: all six reservation languages, six menus and private interaction events.');

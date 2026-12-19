@@ -35,11 +35,10 @@ def check(base):
         assert s.select_one('meta[property="og:title"]')['content']==s.title.text
         graph=json.loads(s.select_one('script[type="application/ld+json"]').string)['@graph']
         assert next(n for n in graph if n['@type']=='WebPage')['name']==s.title.text
-    intro = menu.select_one('.menu-visit')
-    assert intro and len(menu.select('h1')) == 1 and 'sr-only' not in intro.h1.get('class', [])
-    assert intro.select_one('a[href="/rezervasyon/?visit=breakfast"]')
-    assert intro.select_one('a[href="/konum/#arrival-guide"]')
-    assert str(menu).index('class="menu-visit"') < str(menu).index('class="category-nav"')
+    assert not menu.select('.menu-visit,.menu-budget') and len(menu.select('h1')) == 1
+    assert menu.select_one('.menu-end a[href="/rezervasyon/?visit=breakfast"]')
+    assert menu.select_one('.menu-end a[href="/konum/"]')
+    assert menu.select_one('main > .category-nav:first-child')
 check(root)
 with tempfile.TemporaryDirectory(prefix='pusula-prices-') as tmp:
     target=Path(tmp)
