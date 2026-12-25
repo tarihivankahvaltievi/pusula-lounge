@@ -17,6 +17,8 @@ SUBJECTS=[
  ('istiklal-kahvalti-ulasim-gezi','istiklal-breakfast-walk-directions','city','tram',('Bir sabah, İstiklal’de.','A morning on İstiklal.'),('İstiklal Caddesi’nin nostaljik tramvayı.','The nostalgic tram on İstiklal Avenue.')),
  ('van-kahvaltisi-nedir-pusula-sofrasi','what-is-van-breakfast','breakfast','kahvalti-detay',('Van’dan gelen sofra kültürü.','A breakfast tradition from Van.'),('Pusula kahvaltısından peynirler, sıcaklar ve sofradaki diğer lezzetler.','Cheese, hot dishes and other flavours from a Pusula breakfast.')),
  ('taksimde-aksam-yemegi-waffle-kahve','dinner-waffle-coffee-taksim','evening','birlikte-mola',('Akşama da yer var.','Stay a little longer.'),('Pusula’da masada paylaşılan bir içecek molası.','Sharing a drink around a table at Pusula.')),
+ ('taksim-24-saat-acik-kafe','24-hour-cafe-taksim-istiklal','evening','cicekli-mekan',('7/24 açık sofra.','Open 24/7 near İstiklal.'),('Pusula Lounge’un 24 saat açık çiçekli iç mekânı.','Pusula Lounge’s 24-hour indoor seating area near İstiklal.')),
+ ('pusula-lounge-yorumlar-taksim','pusula-lounge-reviews-taksim','breakfast','sofrada-sohbet',('Misafir gözünden Pusula.','Pusula through guest eyes.'),('Pusula Lounge’da serpme kahvaltı sofrasında sohbet eden misafirler.','Guests sharing Van Turkish breakfast at Pusula Lounge.')),
  ('kahvaltidan-sonra-beyoglu-sanat-muze','beyoglu-breakfast-museums','city','yesil-kose',('Sofradan sonra, Beyoğlu.','After breakfast, Beyoğlu awaits.'),('Beyoğlu gezisine başlamadan önce Pusula’nın yeşil köşesi.','Pusula’s green corner before exploring Beyoğlu.')),
 ]
 for article in json.loads((HERE/'visit_articles.json').read_text()):

@@ -149,7 +149,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/location/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/konum/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/location/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/location/" />
@@ -168,7 +168,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/breakfast-guide/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti-rehberi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/kahvalti-rehberi/" />
@@ -185,7 +185,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/faq/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/sik-sorulan-sorular/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/faq/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/sik-sorulan-sorular/" />
@@ -199,7 +199,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/site-map/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/site-haritasi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/site-map/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/site-haritasi/" />
@@ -376,16 +376,16 @@
       <image:loc>https://www.pusulalounge.com/assets/gallery/birlikte-mola-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/yesil-kose-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/sofrada-sohbet-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/yesil-kose-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-detay-600.webp</image:loc>
@@ -479,16 +479,16 @@
       <image:loc>https://www.pusulalounge.com/assets/gallery/birlikte-mola-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/yesil-kose-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/sofrada-sohbet-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/yesil-kose-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-detay-600.webp</image:loc>
@@ -662,13 +662,13 @@
       <image:loc>https://www.pusulalounge.com/assets/gallery/birlikte-mola-1200.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/paylasilan-kahvalti-1200.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-1280.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -700,13 +700,13 @@
       <image:loc>https://www.pusulalounge.com/assets/gallery/birlikte-mola-1200.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/paylasilan-kahvalti-1200.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/istiklal-tram-calm-screen-1280.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1559,6 +1559,15 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/birlikte-mola-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/paylasilan-kahvalti-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/24-hour-cafe-taksim-istiklal/</loc>
@@ -1568,6 +1577,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/24-hour-cafe-taksim-istiklal/" />
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/birlikte-mola-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/paylasilan-kahvalti-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1579,6 +1597,15 @@
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/sofrada-sohbet-1200.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/paylasilan-kahvalti-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-detay-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/</loc>
@@ -1588,6 +1615,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/sofrada-sohbet-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/paylasilan-kahvalti-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-detay-1200.webp</image:loc>
     </image:image>
   </url>
 </urlset>
