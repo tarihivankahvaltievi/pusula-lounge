@@ -69,11 +69,13 @@ CRISP_BLOG_TITLES = {
     'blog/taksimde-erken-kahvalti-otel-cikisi/index.html': 'Otel Çıkışı Öncesi Taksim’de Kahvaltı · Pusula Lounge',
     'blog/taksimde-kahvalti-plani/index.html': 'Taksim’de Kahvaltı: Ziyaret Planı · Pusula Lounge',
     'blog/taksim-24-saat-acik-kafe/index.html': 'Taksim 24 Saat Açık Kafe & Kahvaltı · İstiklal | Pusula',
+    'blog/pusula-lounge-yorumlar-taksim/index.html': 'Pusula Lounge Yorumlar · Taksim Van Kahvaltısı & 7/24 Kafe',
     'en/blog/beyoglu-breakfast-museums/index.html': 'After Breakfast in Beyoğlu: Museums · Pusula Lounge',
     'en/blog/early-breakfast-before-checkout-taksim/index.html': 'Early Breakfast Before Checkout Taksim · Pusula',
     'en/blog/istiklal-breakfast-walk-directions/index.html': 'Breakfast & Walk on İstiklal, Taksim · Pusula Lounge',
     'en/blog/turkish-breakfast-taksim/index.html': 'Turkish Breakfast in Taksim: Visit Guide · Pusula',
     'en/blog/24-hour-cafe-taksim-istiklal/index.html': '24-Hour Cafe Near Taksim & İstiklal · Open 24/7 | Pusula',
+    'en/blog/pusula-lounge-reviews-taksim/index.html': 'Pusula Lounge Reviews · Taksim Van Breakfast & 24/7 Cafe',
 }
 
 SPECULATION_RULES = (
@@ -260,6 +262,74 @@ def landing_faqs(facts):
                 (
                     'Do I need prepayment to reserve a table?',
                     'No prepayment is required. Use the 1-tap WhatsApp link on this page or call +90 507 816 29 94 so our team can confirm table availability directly.',
+                ),
+            ],
+        ),
+        'blog/taksimde-aksam-yemegi-waffle-kahve/index.html': (
+            'Taksim’de waffle, kahve ve akşam yemeği hakkında sık sorulan sorular',
+            [
+                (
+                    'Taksim’de Pusula Lounge’da sadece waffle ve kahve için oturabilir miyim?',
+                    'Evet. Yemek siparişi vermeden yalnızca taze waffle, tatlı, çay veya kahve molası için Sinek Çıkmazı No:3’teki oturma alanımıza gelebilirsiniz.',
+                ),
+                (
+                    'Waffle ve akşam yemeği saat kaça kadar servis ediliyor?',
+                    f'Pusula Lounge haftanın 7 günü 24 saat açıktır. Kahvaltı servisi {BREAKFAST_HOURS} arasındadır; waffle, kahve ve akşam yemeklerinin o günkü güncel çeşitleri ile fiyatlarını tek tıkla WhatsApp’tan ekibimize sorabilirsiniz.',
+                ),
+                (
+                    'Waffle veya akşam yemeği için rezervasyon gerekir mi?',
+                    'Ön ödeme gerekmez; özellikle akşam ve hafta sonu grupları için tek tık WhatsApp bağlantısıyla masa uygunluğunu teyit edebilirsiniz.',
+                ),
+            ],
+        ),
+        'en/blog/dinner-waffle-coffee-taksim/index.html': (
+            'Quick answers about waffles, coffee and dinner in Taksim',
+            [
+                (
+                    'Can I visit Pusula Lounge just for waffles and coffee near İstiklal?',
+                    'Yes. You are welcome to stop by Sinek Çıkmazı No:3 just for freshly made waffles, desserts, Turkish tea or coffee without ordering a full meal.',
+                ),
+                (
+                    'What hours are waffles, coffee and dinner served?',
+                    f'Pusula Lounge is open 24 hours daily (breakfast is served {BREAKFAST_HOURS}). Tap our WhatsApp link to confirm today’s waffle toppings, dinner items and prices.',
+                ),
+                (
+                    'Do I need a reservation for waffles or dinner?',
+                    'Walk-ins are welcome, and for evenings or groups you can check table availability in 1 tap on WhatsApp with no prepayment.',
+                ),
+            ],
+        ),
+        'blog/pusula-lounge-yorumlar-taksim/index.html': (
+            'Pusula Lounge yorumları ve ziyaret hakkında sık sorulan sorular',
+            [
+                (
+                    'Pusula Lounge güncel misafir yorumlarını nereden okuyabilirim?',
+                    'Tüm doğrulanmış güncel misafir yorumları, puanlar ve gerçek masa fotoğrafları Google Haritalar’daki Pusula Lounge kaydında yayınlanır.',
+                ),
+                (
+                    'Pusula Lounge saat kaçta açılıyor ve kahvaltı saatleri nedir?',
+                    f'Pusula Lounge haftanın 7 günü 24 saat açıktır. Sınırsız çaylı serpme Van kahvaltısı (2 kişi {t["p2"]}) ve tek kişilik kahvaltı tabağı ({t["plate"]}) her gün {BREAKFAST_HOURS} arasında servis edilir.',
+                ),
+                (
+                    'Masa ayırtmak için ön ödeme gerekiyor mu?',
+                    'Hayır, ön ödeme alınmaz. Sayfadaki tek tık WhatsApp bağlantısıyla veya +90 507 816 29 94 numarasından masa uygunluğunu teyit edebilirsiniz.',
+                ),
+            ],
+        ),
+        'en/blog/pusula-lounge-reviews-taksim/index.html': (
+            'Frequently asked questions about Pusula Lounge reviews',
+            [
+                (
+                    'Where can I read verified Pusula Lounge reviews?',
+                    'All live, verified guest reviews, ratings and visitor photos are published directly on our official Google Maps listing near Taksim Square.',
+                ),
+                (
+                    'What are Pusula Lounge’s opening hours and breakfast prices?',
+                    f'Pusula Lounge is open 24 hours daily. Shared Van Turkish breakfast with unlimited tea is {i["p2"]} for 2 guests (solo plate {i["plate"]}), served daily {BREAKFAST_HOURS}.',
+                ),
+                (
+                    'How can I reserve a table without prepayment?',
+                    'Tap the 1-tap WhatsApp link on this page or call +90 507 816 29 94 so our team can confirm table availability directly.',
                 ),
             ],
         ),
@@ -735,6 +805,8 @@ def write_llms_files(facts):
         link('/sik-sorulan-sorular/'), link('/en/faq/'),
         '',
         '## Guides',
+        link('/blog/taksim-24-saat-acik-kafe/'), link('/en/blog/24-hour-cafe-taksim-istiklal/'),
+        link('/blog/pusula-lounge-yorumlar-taksim/'), link('/en/blog/pusula-lounge-reviews-taksim/'),
         link('/blog/van-kahvaltisi-nedir-pusula-sofrasi/'), link('/en/blog/what-is-van-breakfast/'),
         link('/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/'), link('/en/blog/shared-breakfast-portions-prices/'),
         link('/blog/taksimde-kahvalti-plani/'), link('/en/blog/turkish-breakfast-taksim/'),

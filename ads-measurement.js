@@ -187,4 +187,26 @@
     }
     gtag('event', 'conversion', parameters);
   });
+
+  // Track 1-tap WhatsApp clicks from sticky bars, menu inline CTAs, and blog guides site-wide.
+  // Reservation pages already dispatch reservation_whatsapp_open via reservation.js.
+  if (!document.getElementById('reservation-form')) {
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="https://wa.me/"]');
+      if (!link || event.defaultPrevented) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') {
+        window.dispatchEvent(new CustomEvent('pusula:interaction', {
+          detail: { name: 'reservation_whatsapp_open', path: location.pathname, language: document.documentElement.lang }
+        }));
+        return;
+      }
+      const custom = new CustomEvent('pusula:interaction', {
+        cancelable: true,
+        detail: { name: 'reservation_whatsapp_open', path: location.pathname, language: document.documentElement.lang }
+      });
+      custom.continueNavigation = () => window.location.assign(link.href);
+      window.dispatchEvent(custom);
+      if (custom.defaultPrevented) event.preventDefault();
+    });
+  }
 })();

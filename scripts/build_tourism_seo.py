@@ -91,6 +91,7 @@ def menu_inquiry_link(article,en):
 ARTICLES.append(json.loads((Path(__file__).parent/'van_breakfast_article.json').read_text()))
 ARTICLES.append(json.loads((Path(__file__).parent/'taksim-evening-article.json').read_text()))
 ARTICLES.append(json.loads((Path(__file__).parent/'taksim-24-hour-article.json').read_text()))
+ARTICLES.append(json.loads((Path(__file__).parent/'pusula-reviews-article.json').read_text()))
 ARTICLES.append(json.loads((Path(__file__).parent/'culture_article.json').read_text()))
 VISIT_ARTICLES=json.loads(Path(__file__).with_name('visit_articles.json').read_text())
 ARTICLES.extend(VISIT_ARTICLES)

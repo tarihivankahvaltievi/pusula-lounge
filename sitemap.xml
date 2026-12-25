@@ -1570,4 +1570,24 @@
       <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-mekan-1200.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.pusulalounge.com/blog/pusula-lounge-yorumlar-taksim/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/pusula-lounge-yorumlar-taksim/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/sofrada-sohbet-1200.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/pusula-lounge-yorumlar-taksim/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/sofrada-sohbet-1200.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>
