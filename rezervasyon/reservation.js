@@ -8,6 +8,12 @@
   const requestedVisit = new URLSearchParams(location.search).get('visit');
   if (Array.from(visitType.options).some(option => option.value === requestedVisit && option.value)) {
     visitType.value = requestedVisit;
+    const visitLabel = visitType.options[visitType.selectedIndex].text;
+    const heroWa = document.getElementById('direct-whatsapp-hero');
+    if (heroWa) {
+      const customIntro = `${text.intro}\n${text.visitTypeMessage}: ${visitLabel}`;
+      heroWa.href = `https://wa.me/905078162994?text=${encodeURIComponent(customIntro)}`;
+    }
     for (const link of document.querySelectorAll('.language-switch a')) {
       const destination = new URL(link.href);
       destination.searchParams.set('visit', requestedVisit);
@@ -129,8 +135,11 @@
     const openWhatsApp = () => window.location.assign(url);
     if (!trackWhatsApp(openWhatsApp)) openWhatsApp();
   });
-  for (const id of ['whatsapp-request', 'direct-whatsapp']) {
-    const link = document.getElementById(id);
+  const waLinks = [
+    ...['whatsapp-request', 'direct-whatsapp', 'direct-whatsapp-hero'].map(id => document.getElementById(id)).filter(Boolean),
+    ...document.querySelectorAll('.quick-wa-pill')
+  ];
+  for (const link of waLinks) {
     let resuming = false;
     link.addEventListener('click', event => {
       if (resuming || event.defaultPrevented) return;

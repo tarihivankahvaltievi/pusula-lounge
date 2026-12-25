@@ -90,6 +90,7 @@ def menu_inquiry_link(article,en):
 # This researched article has its own real publication date.
 ARTICLES.append(json.loads((Path(__file__).parent/'van_breakfast_article.json').read_text()))
 ARTICLES.append(json.loads((Path(__file__).parent/'taksim-evening-article.json').read_text()))
+ARTICLES.append(json.loads((Path(__file__).parent/'taksim-24-hour-article.json').read_text()))
 ARTICLES.append(json.loads((Path(__file__).parent/'culture_article.json').read_text()))
 VISIT_ARTICLES=json.loads(Path(__file__).with_name('visit_articles.json').read_text())
 ARTICLES.extend(VISIT_ARTICLES)
@@ -152,15 +153,21 @@ for en in [False,True]:
  i=int(en);prefix='/en/' if en else '/';index=prefix+'blog/';reservation='/en/reservation/' if en else '/rezervasyon/'
  for a in ARTICLES:
   publication=a.get('date',DATE); date_label=a.get('dateLabel',['27 Ekim 2026','27 October 2026'])[i]
-  intent='dinner' if a['en']=='dinner-waffle-coffee-taksim' else 'breakfast'
+  intent='dinner' if a['en'] in ('dinner-waffle-coffee-taksim','24-hour-cafe-taksim-istiklal') else 'breakfast'
   intent_reservation=reservation+'?visit='+intent
+  wa_direct_msg = (
+      'Hello, I would like to book a table at Pusula Lounge.' if en
+      else 'Merhaba, Pusula Lounge için masa ayırtmak istiyorum.'
+  )
+  wa_direct_href = 'https://wa.me/905078162994?text=' + quote(wa_direct_msg, safe='')
+  wa_direct_btn = '<a class="visit-button" href="'+wa_direct_href+'" rel="noreferrer">'+('1-Tap WhatsApp Table' if en else 'WhatsApp’tan Tek Tık Masa')+'</a>'
   toc='<nav class="article-toc" aria-label="'+('On this page' if en else 'Bu yazıda')+'"><strong>'+('On this page' if en else 'Bu yazıda')+'</strong><ul>'+''.join('<li>'+link('#section-'+str(k+1),s[i])+'</li>' for k,s in enumerate(a['sections']))+'</ul></nav>'
   body='<article><header class="visit-intro"><h1>'+e(a['title'][i])+'</h1><p class="lead">'+e(a['lead'][i])+'</p></header><p class="article-meta">Pusula Lounge · <time datetime="'+publication+'">'+e(date_label)+'</time>'
   if a.get('dateModified') and a['dateModified']!=publication:body+=' · '+('Updated ' if en else 'Güncellendi: ')+e(a['dateModifiedLabel'][i])
   body+='</p>'
-  evening=a['en']=='dinner-waffle-coffee-taksim'
+  evening=a['en'] in ('dinner-waffle-coffee-taksim','24-hour-cafe-taksim-istiklal')
   menu_label='Breakfast menu & prices' if en else 'Kahvaltı menüsü ve fiyatları'
-  body+='<div class="article-actions"><a class="visit-button" href="'+intent_reservation+'">'+('Request a table' if en else 'Masa talebi gönder')+'</a>'
+  body+='<div class="article-actions">'+wa_direct_btn+link(intent_reservation, 'Reservation page' if en else 'Rezervasyon sayfası')
   if evening:body+=menu_inquiry_link(a,en)
   if evening:
    body+=link('/en/location/#arrival-guide' if en else '/konum/#arrival-guide',
@@ -179,7 +186,7 @@ for en in [False,True]:
    assert len(portions)==3
   for k,s in enumerate(a['sections']):body+='<section class="visit-section" id="section-'+str(k+1)+'"><h2>'+e(s[i])+'</h2><p>'+e(s[2+i])+'</p></section>'
   visit_title=('Plan your evening at Pusula' if en else 'Pusula’da akşam ziyaretinizi planlayın') if evening else ('Plan your breakfast at Pusula' if en else 'Pusula’da kahvaltınızı planlayın')
-  body+='<section class="visit-section"><h2>'+visit_title+'</h2><div class="article-actions"><a class="visit-button" href="'+intent_reservation+'">'+('Request a table' if en else 'Masa talebi gönder')+'</a>'
+  body+='<section class="visit-section"><h2>'+visit_title+'</h2><div class="article-actions">'+wa_direct_btn+link(intent_reservation, 'Reservation page' if en else 'Rezervasyon sayfası')
   if evening:body+=menu_inquiry_link(a,en)
   body+=link(prefix+'menu/' if en else '/menu/',menu_label)+link(MAP,'Open business map' if en else 'Haritada konumu aç')+'</div>'
   if evening:body+='<p>'+e(a['menuInquiryNote'][i])+'</p>'

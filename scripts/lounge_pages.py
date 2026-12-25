@@ -49,6 +49,16 @@ def localize_home(s, lang, price):
     if one('.footer-bottom a[hreflang]'):
         one('.footer-bottom a[hreflang]').decompose()
     one('.hero-title')['dir'] = one('.footer-brand h2')['dir'] = 'ltr'
+    h1_sr = one('.hero-title .visually-hidden')
+    if h1_sr:
+        h1_sr.string = {
+            'tr': 'Pusula Lounge — Taksim 7/24 Serpme Van Kahvaltısı, Waffle ve Kafe',
+            'en': 'Pusula Lounge — 24/7 Van Turkish Breakfast, Waffles & Cafe in Taksim',
+            'ru': 'Pusula Lounge — Круглосуточное кафе и ванский завтрак в Таксиме',
+            'ar': 'Pusula Lounge — فطور فان التركي ومقهى مفتوح 24 ساعة في تقسيم',
+            'ko': 'Pusula Lounge — 탁심 24시간 반 지역식 터키 조식·와플 카페',
+            'zh': 'Pusula Lounge — 塔克西姆24小时凡城土耳其早餐与咖啡餐厅',
+        }.get(lang, 'Pusula Lounge — Taksim 24/7 Cafe & Van Breakfast')
     one('.footer-phone')['dir'] = 'ltr'
     one('.footer-contact address')['dir'] = 'ltr'
     one('.footer-contact address')['lang'] = 'tr'

@@ -55,17 +55,86 @@ for language, additions in SEO_COPY.items():
 
 BOOKING_COPY = {
     'tr': ('Telefon (isteğe bağlı)', 'Doğrudan WhatsApp’tan yazın',
-           'Taksim, Beyoğlu’ndaki Pusula Lounge’a Van kahvaltısı veya akşam yemeği için WhatsApp’tan masa talebi gönderin. Ekibimiz masa uygunluğunu teyit eder.'),
+           'Taksim, Beyoğlu’nda 7/24 açık Pusula Lounge’a ön ödemesiz, tek tıkla WhatsApp’tan masa ayırtın. Serpme Van kahvaltısı (08:00–17:00), waffle ve akşam yemeği.'),
     'en': ('Phone (optional)', 'Message us directly on WhatsApp',
-           'Request a table on WhatsApp for Van breakfast or dinner at Pusula Lounge in Taksim, Istanbul. Our team confirms table availability.'),
+           'Book a table in 1 tap on WhatsApp at Pusula Lounge in Taksim, Istanbul. Open 24/7 with no prepayment — Van breakfast (08:00–17:00), waffles & dinner.'),
     'ru': ('Телефон (необязательно)', 'Написать напрямую в WhatsApp',
-           'Запросите столик в WhatsApp на ванский завтрак или ужин в Pusula Lounge в Таксиме, Стамбул. Наша команда подтвердит наличие мест.'),
+           'Забронируйте столик в 1 клик через WhatsApp в Pusula Lounge в Таксиме, Стамбул. Круглосуточно, без предоплаты: ванский завтрак, вафли и ужин.'),
     'ko': ('전화번호 (선택)', 'WhatsApp으로 바로 문의',
-           '이스탄불 탁심의 Pusula Lounge에서 반 지역식 아침 식사나 저녁 식사를 즐겨 보세요. WhatsApp으로 문의하면 직원이 좌석 가능 여부를 확인해 드립니다.'),
+           '이스탄불 탁심 24시간 운영 Pusula Lounge에서 WhatsApp 원터치로 테이블을 예약하세요. 선결제 없음 · 반 지역식 아침 식사, 와플, 저녁 식사.'),
     'ar': ('رقم الهاتف (اختياري)', 'راسلنا مباشرةً عبر واتساب',
-           'اطلب طاولة عبر واتساب لفطور فان أو العشاء في Pusula Lounge في تقسيم، إسطنبول. يؤكد فريقنا توفر الطاولة.'),
+           'احجز طاولة بنقرة واحدة عبر واتساب في Pusula Lounge بتقسيم، إسطنبول. مفتوح 24 ساعة بدون دفع مسبق: فطور فان، وافل وعشاء.'),
     'zh': ('电话号码（选填）', '直接通过 WhatsApp 联系',
-           '想在伊斯坦布尔塔克西姆的 Pusula Lounge 享用凡城早餐或晚餐？通过 WhatsApp 发送订位请求，工作人员会确认是否有空位。'),
+           '在伊斯坦布尔塔克西姆24小时营业的 Pusula Lounge，一键通过 WhatsApp 预约餐桌。无需预付，提供凡城早餐、华夫饼与晚餐。'),
+}
+
+INSTANT_WA_COPY = {
+    'tr': dict(
+        title='Pusula Lounge Rezervasyon · Tek Tık WhatsApp Masa (7/24)',
+        cta='WhatsApp’tan Tek Tıkla Masa Ayırt',
+        trust='Form doldurmadan anında yazın · Ön ödeme yok · 7/24 açık',
+        divider='Veya tarih, saat ve kişi sayısıyla hazır mesaj oluşturun:',
+        pills=[
+            ('Van Kahvaltısı (08:00–17:00)', 'Merhaba, Pusula Lounge’da serpme Van kahvaltısı için masa ayırtmak istiyorum.'),
+            ('Waffle & Kahve', 'Merhaba, Pusula Lounge’da waffle ve kahve için masa ayırtmak istiyorum.'),
+            ('Akşam Yemeği', 'Merhaba, Pusula Lounge’da akşam yemeği için masa ayırtmak istiyorum.'),
+        ],
+    ),
+    'en': dict(
+        title='Reserve a Table in Taksim · 1-Tap WhatsApp | Pusula 24/7',
+        cta='Book a Table on WhatsApp (1-Tap)',
+        trust='No form required · No prepayment · Open 24/7 near İstiklal',
+        divider='Or prepare a pre-filled message with date, time and guests:',
+        pills=[
+            ('Van Breakfast (08:00–17:00)', 'Hello, I would like to book a table for Van Turkish breakfast at Pusula Lounge.'),
+            ('Waffles & Coffee', 'Hello, I would like to book a table for waffles and coffee at Pusula Lounge.'),
+            ('Dinner', 'Hello, I would like to book a table for dinner at Pusula Lounge.'),
+        ],
+    ),
+    'ru': dict(
+        title='Бронь столика в Таксиме · WhatsApp в 1 клик | Pusula 24/7',
+        cta='Забронировать в WhatsApp в 1 клик',
+        trust='Без заполнения формы · Без предоплаты · Открыто 24/7',
+        divider='Или подготовьте сообщение с датой, временем и числом гостей:',
+        pills=[
+            ('Ванский завтрак (08:00–17:00)', 'Здравствуйте! Хочу забронировать столик на ванский завтрак в Pusula Lounge.'),
+            ('Вафли и кофе', 'Здравствуйте! Хочу забронировать столик на вафли и кофе в Pusula Lounge.'),
+            ('Ужин', 'Здравствуйте! Хочу забронировать столик на ужин в Pusula Lounge.'),
+        ],
+    ),
+    'ko': dict(
+        title='탁심 테이블 예약 · WhatsApp 원터치 | Pusula Lounge 24시',
+        cta='WhatsApp 원터치로 바로 예약하기',
+        trust='양식 작성 불필요 · 선결제 없음 · 24시간 영업',
+        divider='또는 날짜, 시간, 인원을 입력해 메시지를 준비하세요:',
+        pills=[
+            ('반 지역식 아침 식사', '안녕하세요. Pusula Lounge 아침 식사 테이블을 예약하고 싶습니다.'),
+            ('와플 & 커피', '안녕하세요. Pusula Lounge 와플과 커피 테이블을 예약하고 싶습니다.'),
+            ('저녁 식사', '안녕하세요. Pusula Lounge 저녁 식사 테이블을 예약하고 싶습니다.'),
+        ],
+    ),
+    'ar': dict(
+        title='حجز طاولة في تقسيم · واتساب بنقرة واحدة | Pusula 24/7',
+        cta='احجز طاولة عبر واتساب بنقرة واحدة',
+        trust='بدون تعبئة نموذج · بدون دفع مسبق · مفتوح 24 ساعة',
+        divider='أو جهّز رسالة بالتاريخ والوقت وعدد الضيوف:',
+        pills=[
+            ('فطور فان (08:00–17:00)', 'مرحباً، أود حجز طاولة لفطور فان في Pusula Lounge.'),
+            ('وافل وقهوة', 'مرحباً، أود حجز طاولة للوافل والقهوة في Pusula Lounge.'),
+            ('عشاء', 'مرحباً، أود حجز طاولة للعشاء في Pusula Lounge.'),
+        ],
+    ),
+    'zh': dict(
+        title='塔克西姆订位 · WhatsApp 一键预约 | Pusula Lounge 24小时',
+        cta='一键通过 WhatsApp 预约餐桌',
+        trust='无需填写表单 · 无需预付 · 24小时营业',
+        divider='或填写日期、时间和人数生成预约消息：',
+        pills=[
+            ('凡城早餐 (08:00–17:00)', '您好，我想在 Pusula Lounge 预订凡城早餐餐桌。'),
+            ('华夫饼与咖啡', '您好，我想在 Pusula Lounge 预订华夫饼和咖啡餐桌。'),
+            ('晚餐', '您好，我想在 Pusula Lounge 预订晚餐餐桌。'),
+        ],
+    ),
 }
 
 
@@ -100,12 +169,18 @@ ARROW='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="curre
 for lang,(language,path,locale) in LANGS.items():
     c=COPY[lang]
     _, direct_label, c['description'] = BOOKING_COPY[lang]
+    wa = INSTANT_WA_COPY[lang]
+    c['title'] = wa['title']
     (heading, name_label, name_example, phone_label, phone_example, time_label, guests_label,
      guest_unit, table_label, indoor, no_preference, note_label, optional, note_example,
      submit_label, confirmation) = FORM_COPY[lang]
     message_copy = {key:c[key] for key in ['date','time','guests','name','phone','note','visitTypeMessage','copied','copyFallback','required','dateError','timeError','guestsError','nameError','phoneError','intro','outro']}
     message_copy.update(name=name_label, guests=guests_label, phone=phone_label, note=note_label, table=table_label)
     direct_url = 'https://wa.me/905078162994?text=' + quote(c['intro'])
+    quick_pills_html = ''.join(
+        f'<a class="quick-wa-pill" href="https://wa.me/905078162994?text={quote(msg)}" rel="noreferrer">{e(label)}</a>'
+        for label, msg in wa['pills']
+    )
     url=BASE+path; home='/' if lang=='tr' else f'/{lang}/'; menu='/menu/' if lang=='tr' else f'/{lang}/menu/'
     breakfast_hours=e(c['breakfast']).replace('08:00–17:00','<bdi dir="ltr">08:00–17:00</bdi>') if lang=='ar' else e(c['breakfast'])
     location='/konum/' if lang=='tr' else f'/{lang}/location/' if lang in ('ru','ar') else '/en/location/'
@@ -151,6 +226,12 @@ for lang,(language,path,locale) in LANGS.items():
 <main class="reservation-layout">
 <section class="reservation-sheet" aria-labelledby="form-title">
 <h1 id="form-title">{e(heading)}</h1>
+<div class="instant-whatsapp-card" role="region" aria-label="{e(wa['cta'])}">
+<a class="instant-wa-btn" id="direct-whatsapp-hero" href="{e(direct_url)}" rel="noreferrer">{CHAT}<span>{e(wa['cta'])}</span>{ARROW}</a>
+<p class="instant-wa-trust">{SHIELD}<span>{e(wa['trust'])}</span></p>
+<div class="quick-wa-pills">{quick_pills_html}</div>
+</div>
+<p class="form-divider">{e(wa['divider'])}</p>
 <div id="reservation-ad-preferences"></div>
 <form id="reservation-form" novalidate aria-labelledby="form-title" aria-describedby="request-note">
 {field('name',name_label,extra=f'autocomplete="name" maxlength="100" placeholder="{e(name_example)}"')}

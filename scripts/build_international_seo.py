@@ -265,6 +265,8 @@ for file in ROOT.rglob('index.html'):
     if s.html is None or s.select_one('main') is None or s.footer is None:
         continue
     lang = s.html.get('lang','tr')
+    if lang not in LOUNGE:
+        continue
     canonical = s.select_one('link[rel=canonical]')
     path = urlsplit(canonical['href']).path
     group = next((g for g in [*GROUPS, BREAKFAST_GROUP, *TRAVELLER_GROUPS] if path in g.values()), GROUPS[0])

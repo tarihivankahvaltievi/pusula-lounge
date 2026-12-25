@@ -58,6 +58,78 @@ button:disabled { cursor: default; opacity: .55; }
   line-height: 1.12;
   font-weight: 750;
 }
+.instant-whatsapp-card {
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1.5px solid #166e3840;
+  border-radius: 12px;
+  background: #f3fbf6;
+}
+.instant-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #166e38;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #166e3838;
+}
+.instant-wa-btn:hover { background: #11582c; }
+.instant-wa-btn svg { flex: none; }
+[dir=rtl] .instant-wa-btn svg:last-child { transform: scaleX(-1); }
+.instant-wa-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 9px 0 0;
+  color: #1c4a2e;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+}
+.instant-wa-trust svg { flex: none; color: #166e38; }
+.quick-wa-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.quick-wa-pill {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #166e3848;
+  border-radius: 999px;
+  background: #fff;
+  color: #165930;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.quick-wa-pill:hover {
+  background: #e5f5eb;
+  border-color: #166e38;
+}
+.form-divider {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
 #reservation-form {
   display: grid;
   gap: 13px;

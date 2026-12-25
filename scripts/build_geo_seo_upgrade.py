@@ -68,10 +68,12 @@ CRISP_BLOG_TITLES = {
     'blog/van-kahvaltisi-nedir-pusula-sofrasi/index.html': 'Van Kahvaltısı Nedir? Pusula Sofrası · Pusula Lounge',
     'blog/taksimde-erken-kahvalti-otel-cikisi/index.html': 'Otel Çıkışı Öncesi Taksim’de Kahvaltı · Pusula Lounge',
     'blog/taksimde-kahvalti-plani/index.html': 'Taksim’de Kahvaltı: Ziyaret Planı · Pusula Lounge',
+    'blog/taksim-24-saat-acik-kafe/index.html': 'Taksim 24 Saat Açık Kafe & Kahvaltı · İstiklal | Pusula',
     'en/blog/beyoglu-breakfast-museums/index.html': 'After Breakfast in Beyoğlu: Museums · Pusula Lounge',
     'en/blog/early-breakfast-before-checkout-taksim/index.html': 'Early Breakfast Before Checkout Taksim · Pusula',
     'en/blog/istiklal-breakfast-walk-directions/index.html': 'Breakfast & Walk on İstiklal, Taksim · Pusula Lounge',
     'en/blog/turkish-breakfast-taksim/index.html': 'Turkish Breakfast in Taksim: Visit Guide · Pusula',
+    'en/blog/24-hour-cafe-taksim-istiklal/index.html': '24-Hour Cafe Near Taksim & İstiklal · Open 24/7 | Pusula',
 }
 
 SPECULATION_RULES = (
@@ -224,6 +226,40 @@ def landing_faqs(facts):
                 (
                     'كيف أصل من ميدان تقسيم وشارع الاستقلال وأطلب طاولة؟',
                     'امشِ في شارع الاستقلال من ميدان تقسيم ثم انعطف إلى Küçük Parmak Kapı Sokak حتى Sinek Çıkmazı No:3 في بيوغلو. يمكنك إرسال طلب طاولة عبر واتساب بالعربية ليؤكد الفريق توفر الطاولة.',
+                ),
+            ],
+        ),
+        'blog/taksim-24-saat-acik-kafe/index.html': (
+            'Taksim’de 24 saat açık kafe hakkında sık sorulan sorular',
+            [
+                (
+                    'Taksim ve İstiklal yakınında 7/24 açık oturmalı kafe var mı?',
+                    f'Evet. Pusula Lounge ({ADDRESS}) haftanın 7 günü 24 saat açıktır. Gece kahve, çay, waffle, tatlı ve yemek; her gün {BREAKFAST_HOURS} arasında ise serpme Van kahvaltısı servis edilir.',
+                ),
+                (
+                    'Gece saatlerinde serpme kahvaltı veriliyor mu?',
+                    f'Hayır. Mekân 24 saat açıktır ancak serpme Van kahvaltısı her gün {BREAKFAST_HOURS} saatleri arasında sunulur. Gece saatlerindeki kahve, waffle ve yemek seçenekleri için tek tıkla WhatsApp’tan bilgi alabilirsiniz.',
+                ),
+                (
+                    'Gece veya erken sabah için nasıl masa ayırtabilirim?',
+                    'Ön ödeme gerekmez. Sayfadaki tek tık WhatsApp bağlantısıyla ya da +90 507 816 29 94 numarasından doğrudan masa uygunluğunu teyit edebilirsiniz.',
+                ),
+            ],
+        ),
+        'en/blog/24-hour-cafe-taksim-istiklal/index.html': (
+            'Frequently asked questions about our 24-hour cafe in Taksim',
+            [
+                (
+                    'Is Pusula Lounge a true 24-hour sit-down cafe near Taksim Square and İstiklal?',
+                    f'Yes. Pusula Lounge ({ADDRESS}) is open 24 hours a day, 7 days a week for indoor seating, coffee, tea, waffles, desserts and dinner, with Van Turkish breakfast served daily {BREAKFAST_HOURS}.',
+                ),
+                (
+                    'Can I order Turkish breakfast late at night?',
+                    f'The cafe is open 24/7, while the shared Van Turkish breakfast is served daily from {BREAKFAST_HOURS} (Istanbul time). Message us in one tap on WhatsApp for overnight coffee, waffle and dinner availability.',
+                ),
+                (
+                    'Do I need prepayment to reserve a table?',
+                    'No prepayment is required. Use the 1-tap WhatsApp link on this page or call +90 507 816 29 94 so our team can confirm table availability directly.',
                 ),
             ],
         ),
@@ -436,7 +472,7 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                         {'@type':'Menu', '@id':ORIGIN+path+'#menu', 'url':ORIGIN+path, 'inLanguage':language}
                         for language,path in MENUS.items()
                     ],
-                    'menu': ORIGIN+MENUS[lang],
+                    'menu': ORIGIN + MENUS.get(lang, f'/{lang.lower()}/menu/'),
                     'description': desc,
                     'currenciesAccepted': 'TRY',
                     'knowsLanguage': KNOWS_LANGUAGE,
@@ -506,8 +542,9 @@ def enrich_page_schema(text, rel_path, faq_pairs=None):
                     '@type': 'SpeakableSpecification',
                     'cssSelector': ['h1', '.lead'],
                 }
+                lead_el = main.select_one('.lead') or main.select_one('p')
                 for key, value in {
-                    'abstract': ' '.join(main.select_one('.lead').stripped_strings),
+                    **({'abstract': ' '.join(lead_el.stripped_strings)} if lead_el else {}),
                     'wordCount': word_count,
                     'articleSection': section,
                     'speakable': speakable,
@@ -839,6 +876,80 @@ def update_vercel_headers():
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + '\n')
 
 
+STICKY_CTA_COPY = {
+    'tr': ('WhatsApp Masa', 'Rezervasyon', 'Menü', 'Hızlı masa ve menü çubuğu', 'Merhaba, Pusula Lounge için masa ayırtmak istiyorum.'),
+    'en': ('WhatsApp Table', 'Reserve', 'Menu', 'Quick reservation and menu bar', 'Hello, I would like to book a table at Pusula Lounge.'),
+    'ru': ('WhatsApp бронь', 'Бронь', 'Меню', 'Быстрая бронь и меню', 'Здравствуйте! Хочу забронировать столик в Pusula Lounge.'),
+    'ar': ('واتساب حجز', 'الحجز', 'القائمة', 'شريط الحجز السريع والقائمة', 'مرحباً، أود حجز طاولة في Pusula Lounge.'),
+    'ko': ('WhatsApp 예약', '예약', '메뉴', '빠른 예약 및 메뉴 바', '안녕하세요. Pusula Lounge 테이블을 예약하고 싶습니다.'),
+    'zh': ('WhatsApp 订位', '订位', '菜单', '快速订位与菜单栏', '您好，我想在 Pusula Lounge 预订餐桌。'),
+    'fr': ('WhatsApp Table', 'Réserver', 'Menu', 'Barre de réservation rapide', 'Bonjour, je souhaite réserver une table au Pusula Lounge.'),
+    'id': ('WhatsApp Meja', 'Reservasi', 'Menu', 'Bilah reservasi cepat', 'Halo, saya ingin memesan meja di Pusula Lounge.'),
+    'fil': ('WhatsApp Table', 'Mag-book', 'Menu', 'Mabilis na reservation bar', 'Hello, gusto ko pong magpa-reserve ng table sa Pusula Lounge.'),
+    'zh-TW': ('WhatsApp 訂位', '訂位', '菜單', '快速訂位與菜單列', '您好，我想在 Pusula Lounge 預訂餐桌。'),
+}
+
+
+def inject_sticky_wa_bar(text, rel):
+    if rel == '404.html' or 'rezervasyon/' in rel or '/reservation/' in rel or 'mobile-sticky-bar' in text:
+        text = re.sub(r'<link\b[^>]*href="/sticky-cta\.css[^"]*"[^>]*>', '', text)
+        text = re.sub(r'<!-- STICKY-CTA:START -->.*?<!-- STICKY-CTA:END -->', '', text, flags=re.S)
+        text = text.replace(' has-sticky-wa', '')
+        return text
+    import base64, hashlib
+    from urllib.parse import quote
+    m_lang = re.search(r'<html\b[^>]*\blang="([^"]+)"', text)
+    lang = m_lang.group(1) if m_lang else 'tr'
+    wa_label, rez_label, menu_label, aria_label, wa_msg = STICKY_CTA_COPY.get(lang, STICKY_CTA_COPY['en'])
+    css_bytes = (ROOT / 'sticky-cta.css').read_bytes()
+    css_ver = hashlib.sha256(css_bytes).hexdigest()[:12]
+    css_sri = 'sha256-' + base64.b64encode(hashlib.sha256(css_bytes).digest()).decode()
+    css_link = f'<link rel="stylesheet" href="/sticky-cta.css?v={css_ver}" integrity="{css_sri}" crossorigin="anonymous">'
+    text = re.sub(r'<link\b[^>]*href="/sticky-cta\.css[^"]*"[^>]*>', '', text)
+    text = text.replace('</head>', css_link + '\n</head>', 1)
+    # Remove any previous sticky bar before reinjecting
+    text = re.sub(r'<!-- STICKY-CTA:START -->.*?<!-- STICKY-CTA:END -->', '', text, flags=re.S)
+    prefix = '' if lang == 'tr' else f'/{lang.lower()}'
+    rez_href = '/rezervasyon/' if lang == 'tr' else f'{prefix}/reservation/'
+    menu_href = '/menu/' if lang == 'tr' else f'{prefix}/menu/'
+    is_menu = rel.endswith('menu/index.html') or rel.endswith('kahvalti/index.html') or rel.endswith('breakfast/index.html')
+    sec_href, sec_label = (rez_href, rez_label) if is_menu else (menu_href, menu_label)
+    wa_href = f'https://wa.me/905078162994?text={quote(wa_msg)}'
+    chat_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-12.9 8.1L3 21l1.4-5.1A9 9 0 1 1 21 11.5Z"/></svg>'
+    bar = (
+        f'<!-- STICKY-CTA:START -->'
+        f'<div class="sticky-wa-bar" role="region" aria-label="{html.escape(aria_label, quote=True)}">'
+        f'<a class="sticky-wa-primary" href="{html.escape(wa_href, quote=True)}" rel="noreferrer">{chat_svg}<span>{html.escape(wa_label)}</span></a>'
+        f'<a class="sticky-wa-secondary" href="{sec_href}"><span>{html.escape(sec_label)}</span></a>'
+        f'</div>'
+        f'<!-- STICKY-CTA:END -->'
+    )
+    if '<body' in text and 'has-sticky-wa' not in re.search(r'<body\b[^>]*>', text).group(0):
+        text = re.sub(r'<body\b([^>]*)class="([^"]*)"', r'<body\1class="\2 has-sticky-wa"', text, count=1)
+        if 'has-sticky-wa' not in re.search(r'<body\b[^>]*>', text).group(0):
+            text = re.sub(r'<body\b([^>]*)>', r'<body\1 class="has-sticky-wa">', text, count=1)
+    text = text.replace('</body>', bar + '\n</body>', 1)
+    # Also inject a compact 1-tap WhatsApp booking button inside the flagship breakfast card on menu pages.
+    if rel.endswith('menu/index.html') and 'id="serpme-van-kahvaltisi"' in text:
+        text = re.sub(r'<!-- MENU-INLINE-WA:START -->.*?<!-- MENU-INLINE-WA:END -->', '', text, flags=re.S)
+        inline_cta = (
+            f'<!-- MENU-INLINE-WA:START -->'
+            f'<div class="menu-inline-wa">'
+            f'<a class="menu-inline-wa-btn" href="{html.escape(wa_href, quote=True)}" rel="noreferrer">{chat_svg}<span>{html.escape(wa_label)}</span></a>'
+            f'<a class="menu-inline-wa-link" href="{rez_href}">{html.escape(rez_label)} →</a>'
+            f'</div>'
+            f'<!-- MENU-INLINE-WA:END -->'
+        )
+        text = re.sub(
+            r'(<li\b[^>]*id="serpme-van-kahvaltisi"[^>]*>.*?)(</li>)',
+            lambda m: m.group(1) + inline_cta + m.group(2),
+            text,
+            count=1,
+            flags=re.S,
+        )
+    return text
+
+
 def main():
     facts = menu_facts()
     faqs = landing_faqs(facts)
@@ -864,6 +975,7 @@ def main():
             text = enrich_page_schema(text, rel, faq_pairs=faq_pairs)
 
         text = optimize_lcp_and_meta(text, rel)
+        text = inject_sticky_wa_bar(text, rel)
 
         if text != original:
             path.write_text(text)
