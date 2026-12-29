@@ -81,7 +81,7 @@ def menu_facts():
         'plate': int(items['kahvalti-tabagi']['offers'][0]['price']), 'hot': min(hot),
     }
     facts['pp'] = facts['p2'] // 2
-    assert facts['p3'] == facts['pp'] * 3 and facts['p4'] == facts['pp'] * 4, 'per-person copy assumes linear portions'
+    assert facts['pp'] * 2 == facts['p2'] and facts['p4'] == facts['pp'] * 4 and facts['p2'] < facts['p3'] < facts['p4'], 'check portion totals and two/four guest rates'
     prices = sorted(int(offer['price']) for item in items.values() for offer in item['offers'])
     facts['range'] = (prices[0], prices[-1])
     return facts
@@ -100,38 +100,38 @@ def snippets(f):
     i = {k: intl(v) for k, v in f.items() if isinstance(v, int)}
     h = BREAKFAST_HOURS
     return {
-        'index.html': ('Pusula Lounge Taksim · 7/24 Açık Van Kahvaltısı & Waffle',
+        'index.html': ('Pusula Lounge Taksim | Van Kahvaltısı, Menü ve Rezervasyon',
             f'İstiklal yakınında 24 saat açık Pusula Lounge: 2 kişi serpme Van kahvaltısı {t["p2"]} (sınırsız çay, {h}), waffle, kahve ve tek tık WhatsApp masa.',
             ['24 saat', 'sınırsız çay', h]),
         'menu/index.html': (f'Taksim Kahvaltı Menüsü · Sınırsız Çaylı Serpme | Pusula',
             f'Serpme Van kahvaltısı 2 kişi {t["p2"]} (sınırsız çay), kahvaltı tabağı {t["plate"]}, gözleme ve menemen {t["hot"]}’den. Her gün {h}, tek tık WhatsApp masa.',
             [f['p2'], f['plate'], f['hot'], 'sınırsız çay', h]),
-        'kahvalti/index.html': ('Taksim Serpme Van Kahvaltısı · Sınırsız Çay | Pusula 7/24',
-            f'Taksim kahvaltı mekanları arasında serpme Van kahvaltısı: 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]}, sınırsız çay. İstiklal yakınında {h}.',
+        'kahvalti/index.html': ('Taksim Serpme Van Kahvaltısı · Fiyat ve Masa | Pusula',
+            f'Taksim’de serpme Van kahvaltısı ve sınırsız çay. 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]}. Her gün {h}. WhatsApp’tan masa isteyin.',
             [f['p2'], f['p3'], f['p4'], 'sınırsız çay', h]),
         'konum/index.html': ('Pusula Lounge Konum & Yol Tarifi · Taksim İstiklal (7/24)',
             f'Taksim Meydanı, M2 metro ve F1 fünikülerden İstiklal ve Küçük Parmak Kapı Sk. üzerinden Sinek Çıkmazı No:3’e yaya rotası. 24 saat açık, kahvaltı {h}.',
             ['Sinek Çıkmazı No:3', '24 saat', h]),
         'blog/serpme-kahvalti-porsiyon-fiyat-rehberi/index.html': (f'Serpme Van Kahvaltısı Kişi Başı {t["pp"]} | Pusula Lounge',
-            f'Serpme Van kahvaltısı 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]} (kişi başı {t["pp"]}). Porsiyon, çay ve tek tabak farkıyla bütçenizi planlayın.',
+            f'Serpme Van kahvaltısı 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]} (2 ve 4 kişide kişi başı {t["pp"]}). Sınırsız çay dahildir.',
             [f['p2'], f['p3'], f['p4'], f['pp']]),
         'blog/taksimde-aksam-yemegi-waffle-kahve/index.html': ('Taksim Waffle & Kahve · 7/24 Açık İstiklal | Pusula Lounge',
             'Taksim ve İstiklal yakınında 7/24 açık waffle, kahve ve akşam yemeği: Sinek Çıkmazı No:3 yol tarifi ve tek tık WhatsApp’tan güncel waffle fiyatı sorma.',
             ['Sinek Çıkmazı No:3', 'waffle']),
-        'en/index.html': ('Pusula Lounge Taksim · 24/7 Van Breakfast, Waffle & Cafe',
+        'en/index.html': ('Pusula Lounge Taksim | Reviews, Van Breakfast & Menu',
             f'Read Pusula Lounge reviews on Google and visit us near İstiklal, Taksim. Open 24 hours. Shared Van breakfast {i["p2"]} for two with unlimited tea ({h}).',
             ['24 hours', h, f['p2'], 'unlimited tea']),
         'en/menu/index.html': ('Taksim Breakfast Menu · Unlimited Tea & Prices | Pusula',
             f'Van breakfast for two {i["p2"]} with unlimited tea, breakfast plate {i["plate"]}, gözleme & menemen from {i["hot"]}. Taksim, daily {h}.',
             [f['p2'], f['plate'], f['hot'], 'unlimited tea', h]),
-        'en/breakfast/index.html': ('Turkish Breakfast in Taksim · Unlimited Tea | Pusula 24/7',
+        'en/breakfast/index.html': ('Turkish Breakfast in Taksim | Van Breakfast & Prices',
             f'Turkish breakfast near Taksim Square & İstiklal: shared Van breakfast {i["p2"]} for 2, {i["p3"]} for 3, {i["p4"]} for 4, unlimited tea. Daily {h}.',
             [f['p2'], f['p3'], f['p4'], 'unlimited tea', h]),
         'en/location/index.html': ('Taksim Square Directions · Sinek Çıkmazı No:3 | Pusula',
             f'Walk from Taksim Square, M2 metro or F1 funicular to Pusula Lounge, Sinek Çıkmazı No:3, Beyoğlu. Open 24 hours; Turkish breakfast served daily {h}.',
             ['Sinek Çıkmazı No:3', '24 hours', h]),
         'en/blog/shared-breakfast-portions-prices/index.html': (f'Shared Breakfast Prices Taksim · {i["pp"]}/Guest | Pusula',
-            f'Shared Van breakfast totals: {i["p2"]} for 2, {i["p3"]} for 3, {i["p4"]} for 4 ({i["pp"]} per guest). Compare portions, tea and solo plates for Taksim.',
+            f'Shared Van breakfast totals: {i["p2"]} for 2, {i["p3"]} for 3, {i["p4"]} for 4 ({i["pp"]} each for 2 or 4). Includes unlimited tea.',
             [f['p2'], f['p3'], f['p4'], f['pp']]),
         'en/blog/dinner-waffle-coffee-taksim/index.html': ('Taksim Waffles & Coffee · Open 24/7 Near İstiklal | Pusula',
             'Open 24/7 for waffles, coffee or dinner near İstiklal Avenue in Taksim (Sinek Çıkmazı No:3). Walking directions and 1-tap WhatsApp table & waffle prices.',
@@ -145,8 +145,8 @@ def snippets(f):
         'ru/location/index.html': ('Как пройти от площади Таксим · Sinek Çıkmazı 3 | Pusula',
             f'Пеший маршрут от площади Таксим, метро M2 и фуникулёра F1 до Pusula Lounge (Sinek Çıkmazı No:3, Бейоглу). Круглосуточно, завтраки ежедневно {h}.',
             ['Sinek Çıkmazı No:3', h]),
-        'ar/index.html': (f'فطور تركي في تقسيم · لشخصين {i["p2"]} | Pusula Lounge',
-            f'مقهى ومطعم مفتوح 24 ساعة قرب شارع الاستقلال في تقسيم: فطور فان التركي مع شاي بلا حدود يومياً {h}، وقائمة بالعربية وطلب طاولة عبر واتساب.',
+        'ar/index.html': (f'فطور تركي قرب ميدان تقسيم | قائمة وحجز Pusula Lounge',
+            f'فطور فان لشخصين بسعر {i["p2"]} مع شاي بلا حدود قرب شارع الاستقلال. الفطور يومياً {h}. شاهد قائمة الطعام بالعربية واطلب طاولة عبر واتساب.',
             ['شاي بلا حدود', h]),
         'ar/menu/index.html': (f'قائمة فطور تقسيم والأسعار · لشخصين {i["p2"]} | Pusula',
             f'فطور فان لشخصين مع شاي بلا حدود بسعر {i["p2"]}، وطبق الفطور {i["plate"]}، والغوزلمة والمنيمن من {i["hot"]}. قائمة بالعربية في تقسيم، يومياً {h}.',
@@ -157,8 +157,8 @@ def snippets(f):
         'ru/breakfast/index.html': (f'Ванский завтрак на Таксиме · {i["p2"]} на двоих | Pusula',
             f'Завтрак с чаем без ограничений на двоих за {i["p2"]}, на троих за {i["p3"]}, на четверых за {i["p4"]}. Рядом с Истикляль, ежедневно {h}.',
             [f['p2'], f['p3'], f['p4'], h]),
-        'ar/breakfast/index.html': (f'مطعم فطور تركي في تقسيم · لشخصين {i["p2"]} | Pusula',
-            f'مطعم فطور تركي وريوق قريب من الاستقلال في تقسيم: فطور فان لشخصين {i["p2"]}، لـ 3 أشخاص {i["p3"]}، لـ 4 أشخاص {i["p4"]} مع شاي بلا حدود يومياً {h}.',
+        'ar/breakfast/index.html': (f'فطور فان في تقسيم | {i["pp"]} للشخص عند طلب فطور لشخصين',
+            f'مطعم فطور تركي قرب شارع الاستقلال. لشخصين {i["p2"]}، لثلاثة {i["p3"]}، لأربعة {i["p4"]} مع شاي بلا حدود. يومياً {h}. اطلب طاولة عبر واتساب.',
             [f['p2'], f['p3'], f['p4'], 'شاي بلا حدود', h]),
     }
 
@@ -282,7 +282,7 @@ def write_llms(facts, titles):
         '- Phone / WhatsApp: +90 507 816 29 94',
         f'- Google Maps: {MAPS_PROFILE}',
         f'- Shared Van breakfast (unlimited tea included): 2 people {t["p2"]}, 3 people {t["p3"]}, 4 people {t["p4"]} '
-        f'({t["pp"]} per person). Breakfast plate for one: {t["plate"]}. Gözleme and menemen from {t["hot"]}.',
+        f'({t["pp"]} per person for 2 or 4). Breakfast plate for one: {t["plate"]}. Gözleme and menemen from {t["hot"]}.',
         '- Table requests are sent via WhatsApp; the team confirms availability. Confirm current prices before ordering.',
         '- Menus are published in Turkish, English, Russian and Arabic. Prices are in Turkish lira (TRY).',
         '',
@@ -341,4 +341,5 @@ def main():
     print(f'Search appearance: favicons, site name, {len(plan)} price-led snippets, priceRange {price_range}, llms.txt.')
 
 
-main()
+if __name__ == "__main__":
+    main()

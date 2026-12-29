@@ -275,3 +275,9 @@ details p { margin: 0 0 12px; }
   .header-phone { display: none; }
   .site-nav { font-size: 14px; }
 }
+
+/* The three-person total is set by the restaurant, not a multiple of two. */
+.breakfast-cost { margin: .8rem auto; text-align: center; font-size: .88rem; line-height: 1.45; }
+.breakfast-cost > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.4rem; margin-block-start: .3rem; }
+.breakfast-cost span { display: grid; font-size: .8rem; }
+.breakfast-cost span bdi { font-size: .93rem; font-weight: 700; white-space: nowrap; }

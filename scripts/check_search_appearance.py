@@ -52,7 +52,7 @@ for page in pages:
         data = json.loads(block.string)
         for node in data.get('@graph', [data]):
             if node.get('@type') == 'Restaurant' and node.get('@id') == ORIGIN + '/#restaurant':
-                assert node.get('priceRange') == '₺250–₺3000', (page, node.get('priceRange'))
+                assert node.get('priceRange') == '₺250–₺3400', (page, node.get('priceRange'))
                 logo = node.get('logo')
                 logo_url = logo['url'] if isinstance(logo, dict) else logo
                 assert logo_url == ORIGIN + '/assets/pusula-lounge-logo-512.png', (page, logo_url)
@@ -66,7 +66,7 @@ home_h1 = BeautifulSoup((ROOT / 'index.html').read_text(), 'html.parser').find('
 assert 'PUSULA LOUNGE' in home_h1, repr(home_h1)
 
 llms = (ROOT / 'llms.txt').read_text()
-for required in ['Pusula Lounge', 'Sinek Çıkmazı No:3', '+90 507 816 29 94', '08:00–17:00', '1.500 TL', '500 TL']:
+for required in ['Pusula Lounge', 'Sinek Çıkmazı No:3', '+90 507 816 29 94', '08:00–17:00', '1.700 TL', '500 TL']:
     assert required in llms, f'llms.txt missing {required}'
 llms_urls = re.findall(r'\((https://www\.pusulalounge\.com/[^)]*)\)', llms)
 assert len(llms_urls) >= 15, len(llms_urls)

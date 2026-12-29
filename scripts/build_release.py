@@ -29,8 +29,19 @@ old_dates = {u.find(namespace+'loc').text: u.findtext(namespace+'lastmod')
 for name in ['build_tourism_seo.py', 'build_reservations.py', 'build_international_seo.py',
              'build_blog_design.py', 'build_search_growth.py', 'build_ad_landing_ux.py',
              'build_traveller_guides.py', 'optimize_home_fonts.py', 'build_visitor_quality.py',
-             'finalize_search_metadata.py', 'build_search_appearance.py', 'build_geo_seo_upgrade.py', 'build_ads_measurement.py', 'build_visitor_languages.py']:
+             'finalize_search_metadata.py', 'build_search_appearance.py', 'build_geo_seo_upgrade.py', 'build_ads_measurement.py', 'build_visitor_languages.py',
+             'finalize_locales.py', 'finalize_search_metadata.py']:
     subprocess.run([sys.executable, str(Path(__file__).parent/name), str(root)], check=True)
+# Localized pages are built last. Refresh the reference from this release,
+# preserving the localized guide directory appended by the visitor builder.
+from build_geo_seo_upgrade import write_llms_files, menu_facts
+refs = [root/'llms.txt', root/'llms-full.txt']
+marker = '## Localized visitor guides'
+directories = [p.read_text().partition(marker)[2] for p in refs]
+write_llms_files(menu_facts())
+for p, directory in zip(refs, directories):
+    if directory:
+        p.write_text(p.read_text().rstrip() + '\n\n' + marker + directory)
 tree = ET.parse(root/'sitemap.xml')
 for prefix, uri in [('', namespace[1:-1]), ('xhtml', 'http://www.w3.org/1999/xhtml'),
                     ('image', 'http://www.google.com/schemas/sitemap-image/1.1')]:

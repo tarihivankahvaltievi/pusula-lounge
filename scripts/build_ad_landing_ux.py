@@ -447,12 +447,13 @@ def lang_config(p2):
         'tr': {
             'photoAlt': 'Pusula Lounge’da kırmızı kareli örtülü serpme Van kahvaltısı sofrası',
             'pills': [
-                ('', f'2 Kişi {tr_price} · Sınırsız Çay'),
+                ('', f'Kişi başı {p2//2} TL'),
+                ('', f'2 kişi {tr_price} · Sınırsız çay'),
                 ('', '08:00–17:00'),
                 ('', 'İstiklal yakınında'),
             ],
             'addressNote': 'Sinek Çıkmazı No:3, Küçük Parmakkapı Sk. · Taksim Meydanı & İstiklal’e yürüyüş mesafesinde',
-            'waMessage': "Merhaba, Pusula Lounge'da kahvaltı için masa bilgisi almak istiyorum.",
+            'waMessage': "Merhaba, serpme Van kahvaltısı için masanız müsait mi?\nTarih: …\nSaat: …\nKişi sayısı: …",
             'waHeroLabel': 'WhatsApp ile Masa İste',
             'dirHeroLabel': 'Yürüyüş Yol Tarifi',
             'barAria': 'Hızlı iletişim çubuğu',
@@ -463,12 +464,13 @@ def lang_config(p2):
         'en': {
             'photoAlt': 'Shared Van-style Turkish breakfast table with red checked tablecloth at Pusula Lounge',
             'pills': [
-                ('', f'{intl_price} for 2 · Unlimited Tea'),
+                ('', f'{p2//2} TL per guest'),
+                ('', f'{intl_price} for 2 · Unlimited tea'),
                 ('', '08:00–17:00'),
                 ('', 'Near İstiklal'),
             ],
             'addressNote': 'Sinek Çıkmazı No:3, Küçük Parmakkapı St. · Walking distance from Taksim Square & İstiklal St.',
-            'waMessage': 'Hi, I would like a table for Turkish breakfast at Pusula Lounge in Taksim.',
+            'waMessage': 'Hello, is a table available for Van breakfast in Taksim?\nDate: …\nTime: …\nGuests: …',
             'waHeroLabel': 'Book Table on WhatsApp',
             'dirHeroLabel': 'Walking Directions',
             'barAria': 'Quick actions',
@@ -479,13 +481,14 @@ def lang_config(p2):
         'ar': {
             'photoAlt': 'مائدة فطور فان التركي على مفرش أحمر مربّع في Pusula Lounge تقسيم',
             'pills': [
-                ('', f'شخصان <bdi dir="ltr">{intl_price}</bdi> · شاي بلا حدود'),
+                ('', f'<span><bdi dir="ltr">{p2//2} TL</bdi> للشخص</span>'),
+                ('', f'<span><bdi dir="ltr">{intl_price}</bdi> لشخصين</span>'),
                 ('', '<bdi dir="ltr">08:00–17:00</bdi>'),
                 ('', 'قرب شارع الاستقلال'),
             ],
             'addressNote': 'Sinek Çıkmazı No:3، بيوغلو · خطوات من ميدان تقسيم وشارع الاستقلال',
-            'waMessage': 'مرحباً، أود الاستفسار عن طاولة للفطور التركي في بوصله لاونج تقسيم.',
-            'waHeroLabel': 'احجز طاولة عبر واتساب',
+            'waMessage': 'مرحباً، أود حجز طاولة لفطور فان في تقسيم. هل الطاولة متاحة؟\nالتاريخ: …\nالساعة: …\nعدد الأشخاص: …',
+            'waHeroLabel': 'اطلب طاولة عبر واتساب',
             'dirHeroLabel': 'اتجاهات المشي',
             'barAria': 'إجراءات سريعة',
             'barWa': 'واتساب',
@@ -526,8 +529,8 @@ def render_hero_fragment(cfg):
         + f'<ul class="ad-trust-pills">{pills_html}</ul>'
         + f'<p class="ad-hero-address">{escape(cfg["addressNote"])}</p>'
         + '<p class="ad-hero-ctas">'
-        + f'<a class="ad-cta-directions" href="{dir_href}">{PIN_SVG}<span>{escape(cfg["dirHeroLabel"])}</span></a>'
         + f'<a class="ad-cta-whatsapp" href="{wa_href}">{WHATSAPP_SVG}<span>{escape(cfg["waHeroLabel"])}</span></a>'
+        + f'<a class="ad-cta-directions" href="{dir_href}">{PIN_SVG}<span>{escape(cfg["dirHeroLabel"])}</span></a>'
         + '</p>'
         + '<!-- AD-HERO:END -->'
     )

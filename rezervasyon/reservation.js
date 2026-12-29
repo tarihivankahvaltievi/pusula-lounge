@@ -11,7 +11,7 @@
     const visitLabel = visitType.options[visitType.selectedIndex].text;
     const heroWa = document.getElementById('direct-whatsapp-hero');
     if (heroWa) {
-      const customIntro = `${text.intro}\n${text.visitTypeMessage}: ${visitLabel}`;
+      const customIntro = `${text.intro}\n${text.visitTypeMessage}: ${visitLabel}\n${text.date}: …\n${text.time}: …\n${text.guests}: …`;
       heroWa.href = `https://wa.me/905078162994?text=${encodeURIComponent(customIntro)}`;
     }
     for (const link of document.querySelectorAll('.language-switch a')) {
@@ -55,10 +55,34 @@
     date.value = nextSlot.date;
     time.value = nextSlot.time;
   }
+  // Only breakfast has a limited service window. Use venue dates throughout.
+  const isBreakfast = () => visitType.value === 'breakfast';
+  const breakfastSlot = v => v >= '08:00' && v < '17:00';
+  function serviceWindow(initial = false) {
+    const onlyBreakfast = isBreakfast();
+    for (const option of time.options) {
+      option.disabled = onlyBreakfast && !breakfastSlot(option.value);
+    }
+    if (onlyBreakfast && !breakfastSlot(time.value)) {
+      if (initial) {
+        const day = new Date(nextSlot.date + 'T12:00:00Z');
+        if (nextSlot.time >= '17:00') day.setUTCDate(day.getUTCDate() + 1);
+        date.value = day.toISOString().slice(0, 10);
+        time.value = '08:00';
+      } else {
+        // Ask the guest to choose again. Never move a user-selected date.
+        time.selectedIndex = -1;
+      }
+    }
+    if (!initial) validate(time);
+  }
+  serviceWindow(true);
+  visitType.addEventListener('change', () => serviceWindow());
   date.addEventListener('focus', refreshDate);
   window.addEventListener('pageshow', refreshDate);
   function errorFor(field) {
     const value = field.value.trim();
+    if (field === time && isBreakfast() && !breakfastSlot(value)) return text.time + ' · 08:00–17:00';
     if (!value) return field.required ? text.required : '';
     const now = venueDateTime();
     if (field === date && (!field.validity.valid || value < now.date)) return text.dateError;

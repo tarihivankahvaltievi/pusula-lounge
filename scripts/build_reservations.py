@@ -70,7 +70,7 @@ BOOKING_COPY = {
 
 INSTANT_WA_COPY = {
     'tr': dict(
-        title='Pusula Lounge Rezervasyon · Tek Tık WhatsApp Masa (7/24)',
+        title='Taksim Kahvaltı ve Masa Rezervasyonu | Pusula Lounge',
         cta='WhatsApp’tan Tek Tıkla Masa Ayırt',
         trust='Form doldurmadan anında yazın · Ön ödeme yok · 7/24 açık',
         divider='Veya tarih, saat ve kişi sayısıyla hazır mesaj oluşturun:',
@@ -114,12 +114,12 @@ INSTANT_WA_COPY = {
         ],
     ),
     'ar': dict(
-        title='حجز طاولة في تقسيم · واتساب بنقرة واحدة | Pusula 24/7',
-        cta='احجز طاولة عبر واتساب بنقرة واحدة',
-        trust='بدون تعبئة نموذج · بدون دفع مسبق · مفتوح 24 ساعة',
+        title='حجز طاولة فطور في تقسيم عبر واتساب | Pusula Lounge',
+        cta='اطلب طاولة عبر واتساب',
+        trust='أرسل طلبك وانتظر تأكيد المطعم · بدون دفع مسبق',
         divider='أو جهّز رسالة بالتاريخ والوقت وعدد الضيوف:',
         pills=[
-            ('فطور فان (08:00–17:00)', 'مرحباً، أود حجز طاولة لفطور فان في Pusula Lounge.'),
+            ('طلب فطور فان', 'مرحباً، أود حجز طاولة لفطور فان في Pusula Lounge.'),
             ('وافل وقهوة', 'مرحباً، أود حجز طاولة للوافل والقهوة في Pusula Lounge.'),
             ('عشاء', 'مرحباً، أود حجز طاولة للعشاء في Pusula Lounge.'),
         ],
@@ -171,14 +171,20 @@ for lang,(language,path,locale) in LANGS.items():
     _, direct_label, c['description'] = BOOKING_COPY[lang]
     wa = INSTANT_WA_COPY[lang]
     c['title'] = wa['title']
+    if lang == 'ar':
+        c['description'] = 'اطلب طاولة في بوصلة لاونج قرب شارع الاستقلال في تقسيم. فطور فان من 08:00 إلى 17:00. أرسل التاريخ والوقت وعدد الأشخاص عبر واتساب وانتظر تأكيد المطعم.'
+    elif lang == 'tr':
+        c['title'] = 'Taksim Kahvaltı ve Masa Rezervasyonu | Pusula Lounge'
+        c['description'] = 'İstiklal yakınında Van kahvaltısı için 08.00–17.00 arasında bir saat seçin. Tarihi ve kişi sayısını WhatsApp üzerinden iletin, ekipten yanıt bekleyin.'
     (heading, name_label, name_example, phone_label, phone_example, time_label, guests_label,
      guest_unit, table_label, indoor, no_preference, note_label, optional, note_example,
      submit_label, confirmation) = FORM_COPY[lang]
     message_copy = {key:c[key] for key in ['date','time','guests','name','phone','note','visitTypeMessage','copied','copyFallback','required','dateError','timeError','guestsError','nameError','phoneError','intro','outro']}
     message_copy.update(name=name_label, guests=guests_label, phone=phone_label, note=note_label, table=table_label)
     direct_url = 'https://wa.me/905078162994?text=' + quote(c['intro'])
+    prompts = ''.join('\n' + message_copy[k] + ': …' for k in ('date','time','guests'))
     quick_pills_html = ''.join(
-        f'<a class="quick-wa-pill" href="https://wa.me/905078162994?text={quote(msg)}" rel="noreferrer">{e(label)}</a>'
+        f'<a class="quick-wa-pill" href="https://wa.me/905078162994?text={quote(msg + prompts)}" rel="noreferrer">{e(label)}</a>'
         for label, msg in wa['pills']
     )
     url=BASE+path; home='/' if lang=='tr' else f'/{lang}/'; menu='/menu/' if lang=='tr' else f'/{lang}/menu/'

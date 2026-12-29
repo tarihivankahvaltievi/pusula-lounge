@@ -160,7 +160,7 @@ def landing_faqs(facts):
             [
                 (
                     'Taksim’de Pusula Lounge serpme Van kahvaltısı kişi başı ve toplam ne kadar?',
-                    f'Serpme Van kahvaltısı 2 kişi için {t["p2"]}, 3 kişi için {t["p3"]}, 4 kişi için {t["p4"]}’dir (kişi başı {t["pp"]}). Sınırsız çay serpme kahvaltıya dahildir; güncel fiyatları sipariş öncesinde ekibimizle teyit edebilirsiniz.',
+                    f'Serpme Van kahvaltısı 2 kişi için {t["p2"]}, 3 kişi için {t["p3"]}, 4 kişi için {t["p4"]}’dir (2 ve 4 kişide kişi başı {t["pp"]}). Sınırsız çay serpme kahvaltıya dahildir; güncel fiyatları sipariş öncesinde ekibimizle teyit edebilirsiniz.',
                 ),
                 (
                     'Tek kişilik kahvaltı veya sıcak seçenekler var mı?',
@@ -181,7 +181,7 @@ def landing_faqs(facts):
             [
                 (
                     'How much is the shared Van-style Turkish breakfast at Pusula Lounge?',
-                    f'Shared Van breakfast with unlimited tea is {i["p2"]} for 2 guests, {i["p3"]} for 3 guests, and {i["p4"]} for 4 guests ({i["pp"]} per person). Please confirm current prices with our team before ordering.',
+                    f'Shared Van breakfast with unlimited tea is {i["p2"]} for 2 guests, {i["p3"]} for 3 guests, and {i["p4"]} for 4 guests ({i["pp"]} per person for 2 or 4). Please confirm current prices with our team before ordering.',
                 ),
                 (
                     'Can solo guests order breakfast without a shared spread?',
@@ -215,7 +215,11 @@ def landing_faqs(facts):
             [
                 (
                     'كم سعر فطور فان التركي للمشاركة في Pusula Lounge؟',
-                    f'فطور فان للمشاركة مع شاي بلا حدود بسعر {i["p2"]} لشخصين، و{i["p3"]} لـ 3 أشخاص، و{i["p4"]} لـ 4 أشخاص ({i["pp"]} للشخص). يرجى تأكيد الأسعار الحالية مع الفريق قبل الطلب.',
+                    f'فطور فان للمشاركة مع شاي بلا حدود بسعر {i["p2"]} لشخصين، و{i["p3"]} لـ 3 أشخاص، و{i["p4"]} لـ 4 أشخاص ({i["pp"]} للفرد عند طلب وجبة لشخصين أو لأربعة). يرجى تأكيد الأسعار الحالية مع الفريق قبل الطلب.',
+                ),
+                (
+                    'كيف أطلب طاولة فطور قرب شارع الاستقلال في تقسيم؟',
+                    'افتح نموذج الحجز بالعربية واختر الفطور. حدّد التاريخ والساعة بتوقيت إسطنبول وعدد الأشخاص، ثم أرسل الطلب في واتساب. يصبح الحجز مؤكداً بعد ردّ المطعم بالموافقة.',
                 ),
                 (
                     'هل تتوفر وجبة فطور لشخص واحد أو أطباق ساخنة؟',
@@ -789,9 +793,16 @@ def write_llms_files(facts):
         f'- Google Maps: {MAPS_PROFILE}',
         f'- Walking directions from Taksim Square: {TAKSIM_SQUARE_DIRECTIONS}',
         f'- Shared Van breakfast (unlimited tea included): 2 people {t["p2"]}, 3 people {t["p3"]}, 4 people {t["p4"]} '
-        f'({t["pp"]} per person). Breakfast plate for one: {t["plate"]}. Pişi plate: {t["pisi"]}. Gözleme and menemen from {t["hot"]}.',
+        f'({t["pp"]} per person for 2 or 4). Breakfast plate for one: {t["plate"]}. Pişi plate: {t["pisi"]}. Gözleme and menemen from {t["hot"]}.',
         '- Table requests are sent via WhatsApp; the team confirms availability. Confirm current prices before ordering.',
-        '- Home pages, menus and table requests are available in 6 languages (TR, EN, RU, AR, KO, ZH). Prices are in Turkish lira (TRY).',
+        '- Prices are in Turkish lira (TRY). Breakfast hours are separate from café opening hours.',
+        '',
+        '## فطور تركي في تقسيم | Pusula Lounge',
+        f'فطور فان مع شاي بلا حدود من 08:00 إلى 17:00 بتوقيت إسطنبول. المجموع لشخصين {i["p2"]}، لثلاثة {i["p3"]}، ولأربعة {i["p4"]}.',
+        'لطلب طاولة أرسل التاريخ والوقت وعدد الأشخاص عبر واتساب وانتظر تأكيد المطعم.',
+        f'- القائمة: {ORIGIN}/ar/menu/',
+        f'- الحجز: {ORIGIN}/ar/reservation/',
+        f'- العنوان: {ORIGIN}/ar/location/',
         '',
         '## Menu and prices',
         link('/menu/'), link('/en/menu/'), link('/ru/menu/'), link('/ar/menu/'), link('/ko/menu/'), link('/zh/menu/'),
@@ -850,7 +861,7 @@ def write_llms_files(facts):
         f'Source: {ORIGIN}/en/menu/',
         'These prices cover breakfast only. Ask the team for waffle, coffee and dinner prices and serving times.',
         f'- Shared Van Breakfast (2 people, unlimited tea): {i["p2"]} ({i["pp"]}/person)',
-        f'- Shared Van Breakfast (3 people, unlimited tea): {i["p3"]} ({i["pp"]}/person)',
+        f'- Shared Van Breakfast (3 people, unlimited tea): {i["p3"]} total',
         f'- Shared Van Breakfast (4 people, unlimited tea): {i["p4"]} ({i["pp"]}/person)',
         f'- Single Breakfast Plate (with tea): {i["plate"]}',
         f'- Pişi Plate: {i["pisi"]}',
@@ -985,7 +996,14 @@ def inject_sticky_wa_bar(text, rel):
     rez_href = '/rezervasyon/' if lang == 'tr' else f'{prefix}/reservation/'
     menu_href = '/menu/' if lang == 'tr' else f'{prefix}/menu/'
     is_menu = rel.endswith('menu/index.html') or rel.endswith('kahvalti/index.html') or rel.endswith('breakfast/index.html')
-    sec_href, sec_label = (rez_href, rez_label) if is_menu else (menu_href, menu_label)
+    sec_href, sec_label = (rez_href + '?visit=breakfast', rez_label) if is_menu else (menu_href, menu_label)
+    if is_menu:
+        wa_msg = {
+            'ar': 'مرحباً، أود حجز طاولة لفطور فان في تقسيم. هل الطاولة متاحة؟\nالتاريخ: …\nالساعة: …\nعدد الأشخاص: …',
+            'en': 'Hello, is a table available for Van breakfast in Taksim?\nDate: …\nTime: …\nGuests: …',
+            'tr': 'Merhaba, serpme Van kahvaltısı için masanız müsait mi?\nTarih: …\nSaat: …\nKişi sayısı: …',
+            'ru': 'Здравствуйте! Есть ли свободный столик на ванский завтрак?\nДата: …\nВремя: …\nГостей: …',
+        }.get(lang, wa_msg)
     wa_href = f'https://wa.me/905078162994?text={quote(wa_msg)}'
     chat_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-12.9 8.1L3 21l1.4-5.1A9 9 0 1 1 21 11.5Z"/></svg>'
     bar = (

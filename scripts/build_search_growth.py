@@ -78,8 +78,8 @@ def visit_answers(en):
 metadata = {
  'menu/index.html': ('Taksim Kahvaltı Menüsü ve Fiyatları | Pusula Lounge', 'Pusula Lounge Taksim kahvaltı menüsü: 2, 3 ve 4 kişilik serpme Van kahvaltısı, kahvaltı tabağı, pişi, menemen ve gözleme fiyatlarını karşılaştırın.'),
  'en/menu/index.html': ('Taksim Breakfast Menu & Prices in TRY | Pusula Lounge', 'Read Pusula Lounge’s English breakfast menu in Taksim: shared Van breakfast for 2, 3 or 4, individual plates, menemen and gözleme. Prices in Turkish lira.'),
- 'kahvalti/index.html': ('Taksim Kahvaltı Mekanları · Serpme 1.500 TL | Pusula', 'Taksim kahvaltı mekanları arasında serpme Van kahvaltısı: 2 kişi 1.500 TL, 3 kişi 2.250 TL, 4 kişi 3.000 TL, sınırsız çay. İstiklal yakınında 08:00–17:00.'),
- 'en/breakfast/index.html': ('Turkish Breakfast in Taksim · 1,500 TL for Two | Pusula', 'Turkish breakfast near Taksim Square & İstiklal: shared Van breakfast 1,500 TL for 2, 2,250 TL for 3, 3,000 TL for 4, unlimited tea. Daily 08:00–17:00.'),
+ 'kahvalti/index.html': ('Taksim Kahvaltı Mekanları · Serpme 1.700 TL | Pusula', 'Taksim kahvaltı mekanları arasında serpme Van kahvaltısı: 2 kişi 1.700 TL, 3 kişi 2.500 TL, 4 kişi 3.400 TL, sınırsız çay. İstiklal yakınında 08:00–17:00.'),
+ 'en/breakfast/index.html': ('Turkish Breakfast in Taksim · 1,700 TL for Two | Pusula', 'Turkish breakfast near Taksim Square & İstiklal: shared Van breakfast 1,700 TL for 2, 2,500 TL for 3, 3,400 TL for 4, unlimited tea. Daily 08:00–17:00.'),
  'konum/index.html': ('Taksim’den Pusula Lounge’a Yol Tarifi ve Adres', 'Pusula Lounge adresi: Sinek Çıkmazı No:3, Beyoğlu. Taksim Meydanı’ndan yürüyüş rotası, metro ve fünikülerle ulaşım, telefon ve kahvaltı saatleri.'),
  'en/location/index.html': ('Walk from Taksim Square to Pusula Lounge | Directions', 'Follow walking directions from Taksim Square to Pusula Lounge, Sinek Çıkmazı No:3, Beyoğlu. Find the entrance, transit connections and breakfast hours.'),
 }

@@ -30,7 +30,8 @@ for entry in ET.parse(root/'sitemap.xml').getroot():
     if route in {'/kahvalti/', '/en/breakfast/'}:
         assert soup.select_one('.visit-section a[href*="destination_place_id="]'), url
     if route == '/rezervasyon/' or route.endswith('/reservation/'):
-        assert len(soup.select('a[href*="destination_place_id="]')) == 2, url
+        expected_maps = 2 if soup.html['lang'] in {'tr','en','ar','ru'} else 4
+        assert len(soup.select('a[href*="destination_place_id="]')) == expected_maps, url
     for link in soup.select('a[href^="https://www.google.com/maps/dir/"]'):
         params = parse_qs(urlsplit(link['href']).query)
         assert params['destination_place_id'] == [place_id], (url, link['href'])

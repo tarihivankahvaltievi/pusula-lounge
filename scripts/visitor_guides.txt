@@ -1,6 +1,6 @@
 fr|Accueil|Carte|Réserver|Itinéraire|Guides de Taksim
 Que commander au petit-déjeuner à Taksim ?
-À deux, la formule de Van revient à 750 TL par personne si vous divisez les 1 500 TL à parts égales. Deux assiettes individuelles coûtent 1 000 TL en tout. Qu’obtient-on pour la différence ?
+À Taksim, comptez 1 700 TL à deux pour le petit-déjeuner de Van, soit 850 TL par personne. Deux assiettes individuelles coûtent 1 000 TL. Que choisir ?
 Une table de petits plats ou chacun son assiette ?
 La formule réunit notamment le fromage aux herbes de Van, le miel et le kaymak, des œufs au plat et un menemen. Le thé est à volonté. Avant de commander un second plat d’œufs, regardez ce qui arrive au centre de la table. L’assiette à 500 TL comprend un œuf dur, du fromage, des olives et du thé.
 Menemen ou gözleme ?
@@ -12,8 +12,8 @@ Ouvrez l’itinéraire piéton depuis votre position. Si certains viennent dîne
 Une envie de sucré après la promenade ?
 Demandez quelles gaufres sont disponibles, avec quelles garnitures et à quel prix. Pour dîner, vérifiez aussi les options de pizza, burger ou poisson. Le café reste ouvert 24 h/24, mais le petit-déjeuner se termine à 17 h. Pour une arrivée tardive, faites confirmer le plat souhaité sur WhatsApp.
 id|Beranda|Menu|Reservasi|Petunjuk arah|Panduan Taksim
-Sarapan di Taksim, pilih paket Van atau porsi sendiri?
-Paket Van untuk dua orang harganya 1.500 TL. Jika dibagi rata, masing-masing membayar 750 TL. Dua porsi sarapan satuan totalnya 1.000 TL. Apa bedanya?
+Sarapan di Taksim, paket Van atau satu porsi?
+Paket Van untuk dua orang harganya 1.700 TL. Jika dibagi rata, masing-masing membayar 850 TL. Dua porsi sarapan satuan totalnya 1.000 TL. Apa bedanya?
 Lihat dulu isi paket
 Paket untuk berbagi sudah berisi menemen dan telur ceplok. Coba keju rempah khas Van terlebih dahulu, lalu padukan madu dengan kaymak yang lembut. Teh bisa diisi ulang sepuasnya. Porsi satuan seharga 500 TL berisi antara lain telur rebus, keju, zaitun dan teh.
 Menemen atau gözleme?
@@ -26,7 +26,7 @@ Ingin yang manis setelah jalan-jalan?
 Tanyakan pilihan wafel, topping dan harga hari itu. Untuk makan malam, cek juga pilihan piza, burger atau ikan. Kafe buka 24 jam, sedangkan sarapan selesai pukul 17.00. Jika datang larut malam, tanyakan lewat WhatsApp apakah hidangan yang Anda inginkan masih tersedia.
 fil|Simula|Menu|Magpareserba|Direksiyon|Gabay sa Taksim
 Almusal sa Taksim, panghatian o tig-isang plato?
-Ang almusal ng Van para sa dalawa ay 1,500 TL, kaya 750 TL bawat isa kung hati kayo sa bayad. Kung tig-isang solong plato, 1,000 TL ang kabuuan para sa dalawa. Ano ang kaibahan?
+Ang almusal ng Van ay 1,700 TL para sa dalawa, o 850 TL bawat isa. Dalawang solong plato naman ay 1,000 TL. Ano ang kaibahan?
 Ano ang kasama sa panghatian?
 Kasama na ang menemen at pritong itlog kaya tingnan muna ang mga nakahain bago umorder pa ng itlog. Tikman ang keso ng Van na may herbs, saka ipares ang pulot sa malapot na kaymak. Walang limitasyon ang tsaa. Sa solong plato na 500 TL, may nilagang itlog, keso, olibo at tsaa.
 Menemen o gözleme?
@@ -39,7 +39,7 @@ Panghimagas pagkatapos maglakad
 Itanong kung anong waffle at mga topping ang mayroon at magkano ang mga ito. Para sa hapunan, alamin din kung may pizza, burger o isda. Bukas ang café nang 24 oras pero hanggang 17:00 ang almusal. Kung gabi na kayo darating, itanong sa WhatsApp kung maihahain pa ang gusto ninyong pagkain.
 ko|홈|메뉴|예약|길찾기|탁심 여행 가이드
 탁심에서 아침 식사, 반 지역식 한상과 1인 접시 중 뭘 고를까?
-반 지역식 2인 한상은 총 1,500 TL로 둘이 나누면 한 명당 750 TL입니다. 1인 접시를 두 개 주문하면 총 1,000 TL입니다. 어떤 차이가 있을까요?
+반 지역식 2인 한상은 총 1,700 TL로 둘이 나누면 한 명당 850 TL입니다. 1인 접시를 두 개 주문하면 총 1,000 TL입니다. 어떤 차이가 있을까요?
 달걀 요리를 추가하기 전에
 한상에는 메네멘과 달걀 프라이가 이미 들어 있습니다. 반 지역 허브 치즈를 먼저 맛보고 진한 카이막에 꿀을 곁들여 보세요. 홍차는 계속 리필됩니다. 500 TL짜리 1인 접시에는 삶은 달걀, 치즈, 올리브와 홍차 등이 나옵니다.
 메네멘과 괴즐레메
@@ -52,7 +52,7 @@ ko|홈|메뉴|예약|길찾기|탁심 여행 가이드
 당일 주문 가능한 와플 종류와 토핑, 가격을 물어보세요. 저녁 식사는 피자, 버거, 생선 요리 중 어떤 메뉴가 가능한지도 확인하세요. 카페는 24시간 운영하지만 아침 식사는 17시에 끝납니다. 늦게 방문한다면 원하는 요리를 주문할 수 있는지 WhatsApp으로 미리 문의하세요.
 zh|首页|菜单|订位|路线|塔克西姆美食指南
 在塔克西姆吃早餐，选凡城双人套餐还是单人餐盘？
-凡城双人早餐整套 1,500 TL，平摊后每人 750 TL。两份单人早餐一共 1,000 TL。多出的 500 TL 能吃到什么？
+凡城双人早餐整套 1,700 TL，平摊后每人 850 TL。两份单人早餐一共 1,000 TL。多出的 700 TL 能吃到什么？
 先看看桌上有哪些蛋料理
 共享套餐已经包含土耳其番茄炒蛋和煎蛋。可以先尝尝凡城香草奶酪，再把蜂蜜淋在浓郁的 kaymak 奶油上。红茶可以无限续杯。500 TL 的单人餐盘则有水煮蛋、奶酪、橄榄和红茶等。
 选 menemen 还是 gözleme？

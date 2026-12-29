@@ -22,7 +22,7 @@ for bot in ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Perplexity
 llms = (ROOT / 'llms.txt').read_text()
 llms_full = (ROOT / 'llms-full.txt').read_text()
 assert ORIGIN + '/llms-full.txt' in llms
-for token in ['Pusula Lounge', 'Sinek Çıkmazı No:3', '+90 507 816 29 94', '08:00–17:00', '1.500 TL', '500 TL']:
+for token in ['Pusula Lounge', 'Sinek Çıkmazı No:3', '+90 507 816 29 94', '08:00–17:00', '1.700 TL', '500 TL']:
     assert token in llms, f'llms.txt missing {token}'
 for token in ['ChIJX5ROthe3yhQRBy7KQJoHBQY', 'Full Menu — English', 'Full Menu — Türkçe', 'Full Menu — Русский', 'Full Menu — العربية', 'Frequently Asked Questions']:
     assert token in llms_full, f'llms-full.txt missing {token}'
@@ -77,7 +77,11 @@ for url in sitemap_urls:
     assert rest['potentialAction']['@type'] == 'ReserveAction'
 
     for bp in [n for n in graph if n.get('@type') == 'BlogPosting']:
-        assert isinstance(bp.get('wordCount'), int) and bp['wordCount'] > 100, (rel, bp.get('wordCount'))
+        if soup.select_one('body.guide'):
+            assert bp['articleBody'] and len(soup.select('article h2')) == 2, rel
+            assert all(n.get_text(strip=True) in bp['articleBody'] for n in soup.select('article p, article h2')), rel
+        else:
+            assert isinstance(bp.get('wordCount'), int) and bp['wordCount'] > 100, (rel, bp.get('wordCount'))
         assert bp['abstract'] == ' '.join(soup.select_one('article .lead').stripped_strings), rel
         assert bp.get('articleSection'), rel
         assert bp.get('speakable', {}).get('@type') == 'SpeakableSpecification', rel

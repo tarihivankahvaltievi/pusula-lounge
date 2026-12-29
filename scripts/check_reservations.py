@@ -18,6 +18,7 @@ class Page(HTMLParser):
  def all(self,tag):return [a for t,a in self.tags if t==tag]
 config=json.loads((root/'vercel.json').read_text());csp=next(h['value'] for group in config['headers'] for h in group['headers'] if h['key']=='Content-Security-Policy')
 sitemap=ET.fromstring((root/'sitemap.xml').read_text());ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
+all_routes = {**routes, **{l:'/'+l.lower()+'/reservation/' for l in ['fr','id','fil','zh-TW']}}
 for lang,route in routes.items():
  p=root/route.lstrip('/')/'index.html';text=p.read_text();page=Page(text)
  assert page.all('html')[0]['lang']==lang
@@ -25,7 +26,7 @@ for lang,route in routes.items():
  assert len(page.all('h1'))==1
  canonical=[a for a in page.all('link') if a.get('rel')=='canonical'];assert len(canonical)==1 and canonical[0]['href']==base+route
  links={a['hreflang']:a['href'] for a in page.all('link') if a.get('rel')=='alternate'}
- assert links=={**{l:base+r for l,r in routes.items()},'x-default':base+'/en/reservation/'}
+ assert links=={**{l:base+r for l,r in all_routes.items()},'x-default':base+'/en/reservation/'}
  metas={a.get('property',a.get('name')):a.get('content') for a in page.all('meta')}
  for key in ['description','og:title','og:description','og:locale','og:url','og:image','og:image:alt','twitter:title','twitter:description','twitter:image:alt']:assert metas.get(key), (lang,key)
  ids=[a['id'] for _,a in page.tags if 'id' in a];assert len(ids)==len(set(ids))
@@ -54,7 +55,7 @@ for lang,route in routes.items():
  webpage=next(x for x in graph if x['@type']=='WebPage')
  assert webpage['mainEntity']['@id']==restaurant['@id']
  assert len(webpage['relatedLink'])==3
- assert len(webpage.get('workTranslation',[]))==5 if lang=='tr' else webpage['translationOfWork']['@id']==base+'/rezervasyon/#webpage'
+ assert len(webpage.get('workTranslation',[]))==len(all_routes)-1 if lang=='tr' else webpage['translationOfWork']['@id']==base+'/rezervasyon/#webpage'
  heading=''.join(page.h1)
  assert {'tr':'Rezervasyon Formu','en':'Reservation Form','ru':'Форма бронирования',
          'ko':'예약 양식','ar':'نموذج الحجز','zh':'订位表单'}[lang] == heading
@@ -91,7 +92,7 @@ for p in root.rglob('*.html'):
  for payload in re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.read_text(),re.S):
   for node in json.loads(payload).get('@graph',[]):
    if node.get('@type')=='Restaurant':
-    assert node['acceptsReservations'] in [base+r for r in routes.values()]
+    assert node['acceptsReservations'] in [base+r for r in all_routes.values()]
     assert node['contactPoint']['telephone']==node['telephone']=='+905078162994'
-   if node.get('@type')=='WebSite':assert node['inLanguage']==list(routes)
+   if node.get('@type')=='WebSite':assert set(node['inLanguage'])==set(all_routes)
 print('PASS site-wide business reservation identity and language consistency')

@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup, Comment
 from opencc import OpenCC
 from business_entity import WALKING_DIRECTIONS
+from build_geo_seo_upgrade import KNOWS_LANGUAGE
 
 root = Path(sys.argv[1]).resolve()
 here = Path(__file__).parent
@@ -82,6 +83,7 @@ for i in range(0, len(lines), 13):
     l, *nav = lines[i].split("|")
     guides[l] = [nav, lines[i + 1 : i + 7], lines[i + 7 : i + 13]]
 guides["zh-TW"] = walk(guides["zh"], taiwan)
+guides["zh-TW"][0][-1] = "塔克西姆餐飲指南"
 slugs = ["blog/", "blog/van-breakfast/", "blog/istiklal-evening/"]
 groups = {}
 
@@ -180,11 +182,19 @@ def translate_page(l, p):
         tag.decompose()
     for tag in s.select(f'.site-languages a[lang="{l}"]'):
         tag["aria-current"] = "page"
+    if l == "zh-TW" and not p:
+        s.title.string = "Pusula Lounge 塔克西姆｜土耳其早餐與訂位"
+        for t in s.select('meta[property="og:title"],meta[name="twitter:title"]'):
+            t["content"] = s.title.string
     for tag in s.select("#reservation-copy"):
         copy = walk(json.loads(tag.string), tr)
         tag.string = js(copy)
         for a in s.select('a[href^="https://wa.me/"][href*="?text="]'):
-            a["href"] = a["href"].split("?")[0] + "?text=" + quote(copy["intro"])
+            message = copy["intro"]
+            if 'quick-wa-pill' in a.get('class', []):
+                message += '\n' + a.get_text(strip=True)
+                message += ''.join('\n' + copy[k] + ': …' for k in ('date','time','guests'))
+            a["href"] = a["href"].split("?")[0] + "?text=" + quote(message)
     for tag in s.select('script[type="application/ld+json"]'):
         graph = json.loads(tag.string)
         for item in graph["@graph"]:
@@ -211,7 +221,8 @@ def translate_page(l, p):
                     }
                     for k in list(group)[:-1]
                 ]
-                item.pop("knowsLanguage", None)
+                # Keep the restaurant identity consistent regardless of page language.
+                item["knowsLanguage"] = KNOWS_LANGUAGE
             if item["@type"] == "FAQPage":
                 questions = s.select(".faq-item, .reservation-faq details")
                 assert len(questions) == len(item["mainEntity"])
@@ -377,8 +388,11 @@ for i, slug in enumerate(slugs):
                     "url": origin + "/",
                 },
                 mainEntityOfPage=origin + url,
+                datePublished="2026-12-20",
+                articleSection=index,
+                speakable={"@type":"SpeakableSpecification","cssSelector":["h1","article .lead"]},
             )
-            body = f'<p>{desc}</p><img src="{photo}" alt=""><h2>{h}</h2><p>{p}</p><h2>{j}</h2><p>{q}</p>'
+            body = f'<article><p class="lead">{escape(desc)}</p><img src="{photo}" alt="{escape(title)}"><h2>{h}</h2><p>{p}</p><h2>{j}</h2><p>{q}</p><time datetime="2026-12-20">20.12.2026</time></article>'
             related = link(slugs[3 - i], guides[l][3 - i][0])
         else:
             body = "".join(
@@ -404,7 +418,7 @@ for i, slug in enumerate(slugs):
 <link rel="stylesheet" href="/visitor-guides.css"><script type="application/ld+json">{js(schema)}</script>
 {tracking}</head>
 <body class="guide"><header><nav><strong>{link('','Pusula Lounge')}</strong>{link('',home)}{link('menu/',menu)}{link('reservation/',book)}</nav></header>
-<main>{link(slugs[0],index) if i else 'İstiklal · Beyoğlu · İstanbul'}<h1>{title}</h1>{body}
+<main><nav class="seo-breadcrumb">{link('',home)} / {link(slugs[0],index) if i else 'İstiklal'} / <span aria-current="page">{escape(title)}</span></nav><h1>{escape(title)}</h1>{body}
 <nav>{link('reservation/'+('?visit=breakfast' if i==1 else '?visit=dinner' if i==2 else ''),book)}{link('menu/',menu)}<a href="{escape(WALKING_DIRECTIONS)}">{directions}</a></nav>{related}</main>
 <footer>Pusula Lounge · Sinek Çıkmazı No:3, Beyoğlu, İstanbul · <a href="tel:+905078162994">+90 507 816 29 94</a><nav>{switch}</nav></footer></body></html>
 """,

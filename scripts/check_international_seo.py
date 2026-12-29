@@ -8,6 +8,9 @@ origin='https://www.pusulalounge.com'
 groups=[{'tr':'/','en':'/en/','ru':'/ru/','ar':'/ar/','ko':'/ko/','zh':'/zh/'},
         {'tr':'/menu/','en':'/en/menu/','ru':'/ru/menu/','ar':'/ar/menu/','ko':'/ko/menu/','zh':'/zh/menu/'},
         {'tr':'/konum/','en':'/en/location/','ru':'/ru/location/','ar':'/ar/location/'}]
+for lang in ['fr','id','fil','zh-TW']:
+    groups[0][lang] = f'/{lang.lower()}/'
+    groups[1][lang] = f'/{lang.lower()}/menu/'
 def page(route):return BeautifulSoup((root/route.lstrip('/')/'index.html').read_text(),'html.parser')
 def graph(s):return json.loads(s.select_one('script[type="application/ld+json"]').string)['@graph']
 def node(s,kind):return next(n for n in graph(s) if n['@type']==kind)
@@ -57,4 +60,4 @@ for route in ['/blog/'+article['slug']+'/', '/en/blog/'+article['en']+'/']:
     assert node(s,'BlogPosting')['datePublished'].startswith(article['date'])
     assert s.select_one('time')['datetime']==article['date']
     assert s.select_one('a[href="'+article['sources'][0][0]+'"]')
-print('PASS: six homes and menus, four locations, 114 menu items/126 price offers, localized booking journeys, article dates and sources.')
+print('PASS: ten homes and menus, four locations, 190 menu items/210 price offers, localized booking journeys, article dates and sources.')
