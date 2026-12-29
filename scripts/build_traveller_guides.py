@@ -12,6 +12,7 @@ and complete discovery links on TR/EN blog indexes, breakfast hubs, and site map
 """
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 import copy
 import hashlib
 import json
@@ -23,6 +24,8 @@ from bs4 import BeautifulSoup
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path('.').resolve()
 ORIGIN = 'https://www.pusulalounge.com'
 DATE = '2026-12-12'
+NEW_DATE = '2026-12-29'
+WHATSAPP_NUMBER = '905078162994'
 
 GUIDE_GROUPS = [
     {
@@ -89,6 +92,78 @@ GUIDE_GROUPS = [
             'en': 'How to Order Breakfast in Turkish in Istanbul | Pusula',
             'ar': 'كيف تطلب الفطور بالتركية في إسطنبول؟ | Pusula Lounge',
             'ru': 'Как заказать завтрак по-турецки в Стамбуле | Pusula',
+        },
+    },
+    {
+        'photo': 'sofrada-sohbet',
+        'category': 'breakfast',
+        'date': NEW_DATE,
+        'date_labels': {'tr': '29 Aralık 2026', 'en': '29 December 2026', 'ar': '29.12.2026', 'ru': '29.12.2026'},
+        'slugs': {
+            'tr': 'taksimde-aile-ve-grup-kahvaltisi-rezervasyon',
+            'en': 'family-breakfast-taksim-istanbul',
+            'ar': 'family-group-breakfast-taksim',
+            'ru': 'family-breakfast-taksim-istanbul',
+        },
+        'alts': {
+            'tr': 'Pusula Lounge’da aile ve arkadaş grupları için serpme Van kahvaltısı sofrası',
+            'en': 'Family and group sharing a Van Turkish breakfast table at Pusula Lounge in Taksim',
+            'ar': 'مائدة فطور فان العائلي للمجموعات والعائلات في Pusula Lounge تقسيم',
+            'ru': 'Семейный и групповой турецкий завтрак за большим столом в Pusula Lounge на Таксиме',
+        },
+        'crisp_titles': {
+            'tr': 'Taksim Aile & Grup Kahvaltısı · WhatsApp Masa | Pusula',
+            'en': 'Family Turkish Breakfast in Taksim · Reserve | Pusula',
+            'ar': 'فطور عائلي ومجموعات في تقسيم · حجز واتساب | Pusula',
+            'ru': 'Семейный турецкий завтрак в Таксиме | Pusula',
+        },
+    },
+    {
+        'photo': 'kahvalti-sofrasi',
+        'category': 'breakfast',
+        'date': NEW_DATE,
+        'date_labels': {'tr': '29 Aralık 2026', 'en': '29 December 2026', 'ar': '29.12.2026', 'ru': '29.12.2026'},
+        'slugs': {
+            'tr': 'taksim-serpme-kahvalti-fiyatlari-2026',
+            'en': 'turkish-breakfast-prices-taksim',
+            'ar': 'turkish-breakfast-prices-taksim',
+            'ru': 'turkish-breakfast-prices-taksim',
+        },
+        'alts': {
+            'tr': 'Pusula Lounge serpme Van kahvaltısı tabakları, bal-kaymak ve sınırsız çay',
+            'en': 'Full Van Turkish breakfast spread with cheeses, honey-kaymak and tea at Pusula Lounge',
+            'ar': 'سفرة فطور فان التركي الكاملة مع الأجبان والعسل والقشطة والشاي في تقسيم',
+            'ru': 'Полный ванский турецкий завтрак с сырами, мёдом, каймаком и чаем в Pusula Lounge',
+        },
+        'crisp_titles': {
+            'tr': 'Taksim Serpme Kahvaltı Fiyatları 2026 · 850 TL | Pusula',
+            'en': 'Turkish Breakfast Prices in Taksim · 850 TL | Pusula',
+            'ar': 'أسعار الفطور التركي في تقسيم 2026 · 850 TL | Pusula',
+            'ru': 'Цены на турецкий завтрак в Таксиме · 850 TL | Pusula',
+        },
+    },
+    {
+        'photo': 'yesil-kose',
+        'category': 'city',
+        'date': NEW_DATE,
+        'date_labels': {'tr': '29 Aralık 2026', 'en': '29 December 2026', 'ar': '29.12.2026', 'ru': '29.12.2026'},
+        'slugs': {
+            'tr': 'taksimde-gec-kahvalti-waffle-ve-24-saat-kafe',
+            'en': 'late-breakfast-24-hour-cafe-taksim',
+            'ar': 'late-breakfast-24-hour-cafe-taksim',
+            'ru': 'late-breakfast-24-hour-cafe-taksim',
+        },
+        'alts': {
+            'tr': 'Pusula Lounge’da 24 saat açık oturma alanı, kahve ve geç kahvaltı köşesi',
+            'en': 'Cozy 24-hour seating corner for late breakfast, waffles and coffee at Pusula Lounge',
+            'ar': 'جلسات Pusula Lounge الدافئة المفتوحة 24 ساعة للفطور المتأخر والوافل والقهوة',
+            'ru': 'Уютный круглосуточный зал Pusula Lounge для позднего завтрака, вафель и кофе',
+        },
+        'crisp_titles': {
+            'tr': 'Taksim Geç Kahvaltı (17:00), Waffle & 7/24 Kafe | Pusula',
+            'en': 'Late Breakfast Until 17:00 & 24h Cafe Taksim | Pusula',
+            'ar': 'فطور متأخر وكافيه 24 ساعة في تقسيم | Pusula Lounge',
+            'ru': 'Поздний завтрак до 17:00 и кафе 24/7 в Таксиме | Pusula',
         },
     },
 ]
@@ -288,6 +363,8 @@ def main():
             page_title = grp['crisp_titles'][lang]
             alt_text = grp['alts'][lang]
             img_path = f'/assets/gallery/{grp["photo"]}-1200.webp'
+            pub_date = grp.get('date', DATE)
+            pub_date_label = grp.get('date_labels', {}).get(lang, lbl['date_label'])
 
             s = clean_template_for_article(lang)
             if s.body:
@@ -303,8 +380,8 @@ def main():
                 tag.decompose()
             for hlang, href in alts.items():
                 s.head.append(s.new_tag('link', rel='alternate', hreflang=hlang, href=href))
-            s.head.append(s.new_tag('meta', property='article:published_time', content=f'{DATE}T00:00:00+03:00'))
-            s.head.append(s.new_tag('meta', property='article:modified_time', content=f'{DATE}T00:00:00+03:00'))
+            s.head.append(s.new_tag('meta', property='article:published_time', content=f'{pub_date}T00:00:00+03:00'))
+            s.head.append(s.new_tag('meta', property='article:modified_time', content=f'{pub_date}T00:00:00+03:00'))
 
             for m in s.select('meta'):
                 key = m.get('property') or m.get('name') or ''
@@ -356,10 +433,24 @@ def main():
                 'ar': 'اطلب طاولة للفطور',
                 'ru': 'Запросить столик на завтрак',
             }[lang]
+            wa_label = {
+                'tr': 'WhatsApp’tan hemen rezervasyon',
+                'en': 'Book instantly on WhatsApp',
+                'ar': 'احجز طاولتك فوراً عبر واتساب',
+                'ru': 'Забронировать в WhatsApp',
+            }[lang]
+            wa_text = {
+                'tr': 'Merhaba, Pusula Lounge Taksim’de kahvaltı için masa ayırtmak istiyorum.\nTarih: …\nSaat: …\nKişi sayısı: …',
+                'en': 'Hello, I would like to reserve a table for Turkish breakfast at Pusula Lounge Taksim.\nDate: …\nTime: …\nGuests: …',
+                'ar': 'مرحباً، أود حجز طاولة لفطور فان التركي في بوصلة لاونج تقسيم.\nالتاريخ: …\nالساعة: …\nعدد الأشخاص: …',
+                'ru': 'Здравствуйте, хочу забронировать столик на турецкий завтрак в Pusula Lounge Таксим.\nДата: …\nВремя: …\nГостей: …',
+            }[lang]
+            wa_href = f'https://wa.me/{WHATSAPP_NUMBER}?text={quote(wa_text)}'
 
             actions_html = (
                 f'<div class="visit-actions">'
-                f'<a class="visit-button" href="{lbl["reserve_path"]}">{escape(req_label)}</a>'
+                f'<a class="visit-button" rel="noreferrer" href="{escape(wa_href, quote=True)}">{escape(wa_label)}</a>'
+                f'<a href="{lbl["reserve_path"]}">{escape(req_label)}</a>'
                 f'<a href="{lbl["menu_path"]}">{escape(lbl["menu_cta"])}</a>'
                 f'<a href="{escape(WALKING_DIRECTIONS, quote=True)}">{escape(dir_label)}</a>'
                 f'</div>'
@@ -378,7 +469,7 @@ def main():
                 f'<div class="visit-intro">'
                 f'<h1>{escape(headline)}</h1>'
                 f'<p class="lead">{intro}</p>'
-                f'<p class="business-source">Pusula Lounge · <time datetime="{DATE}">{escape(lbl["date_label"])}</time></p>'
+                f'<p class="business-source">Pusula Lounge · <time datetime="{pub_date}">{escape(pub_date_label)}</time></p>'
                 f'{actions_html}'
                 f'</div>'
                 f'{hero_img_html(grp["photo"], alt_text)}'
@@ -471,8 +562,8 @@ def main():
                 'headline': headline,
                 'description': desc,
                 'inLanguage': lang,
-                'datePublished': f'{DATE}T00:00:00+03:00',
-                'dateModified': f'{DATE}T00:00:00+03:00',
+                'datePublished': f'{pub_date}T00:00:00+03:00',
+                'dateModified': f'{pub_date}T00:00:00+03:00',
                 'image': image_obj,
                 'author': {'@id': ORIGIN + '/#restaurant'},
                 'publisher': {'@id': ORIGIN + '/#restaurant'},
@@ -494,7 +585,7 @@ def main():
             if entry is None:
                 entry = ET.SubElement(urlset, f'{{{S}}}url')
                 ET.SubElement(entry, f'{{{S}}}loc').text = url
-                ET.SubElement(entry, f'{{{S}}}lastmod').text = DATE
+                ET.SubElement(entry, f'{{{S}}}lastmod').text = pub_date
                 existing_entries[url] = entry
             for child in list(entry):
                 if child.tag == f'{{{X}}}link':
@@ -502,13 +593,15 @@ def main():
             for hlang, href in alts.items():
                 ET.SubElement(entry, f'{{{X}}}link', {'rel': 'alternate', 'hreflang': hlang, 'href': href})
 
-    # Link all 3 localized guides on all 4 breakfast hubs + TR/EN HTML site maps
+    # Link all 6 localized guides on all 4 breakfast hubs + Arabic home + TR/EN HTML site maps
     for lang in ('tr', 'en', 'ar', 'ru'):
         targets = [LABELS[lang]['hub_path']]
         if lang == 'tr':
             targets.append('/site-haritasi/')
         elif lang == 'en':
             targets.append('/en/site-map/')
+        elif lang == 'ar':
+            targets.append('/ar/')
         for target in targets:
             f = ROOT / target.strip('/') / 'index.html'
             raw = re.sub(r'<section class="visit-section" id="traveller-guides">.*?</section>', '', f.read_text(), flags=re.S)

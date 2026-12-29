@@ -3,6 +3,66 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/ru/blog/late-breakfast-24-hour-cafe-taksim/index.html",
+      "destination": "/ru/blog/late-breakfast-24-hour-cafe-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/late-breakfast-24-hour-cafe-taksim/index.html",
+      "destination": "/ar/blog/late-breakfast-24-hour-cafe-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/late-breakfast-24-hour-cafe-taksim/index.html",
+      "destination": "/en/blog/late-breakfast-24-hour-cafe-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taksimde-gec-kahvalti-waffle-ve-24-saat-kafe/index.html",
+      "destination": "/blog/taksimde-gec-kahvalti-waffle-ve-24-saat-kafe/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/turkish-breakfast-prices-taksim/index.html",
+      "destination": "/ru/blog/turkish-breakfast-prices-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/turkish-breakfast-prices-taksim/index.html",
+      "destination": "/ar/blog/turkish-breakfast-prices-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/turkish-breakfast-prices-taksim/index.html",
+      "destination": "/en/blog/turkish-breakfast-prices-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taksim-serpme-kahvalti-fiyatlari-2026/index.html",
+      "destination": "/blog/taksim-serpme-kahvalti-fiyatlari-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/family-breakfast-taksim-istanbul/index.html",
+      "destination": "/ru/blog/family-breakfast-taksim-istanbul/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/family-group-breakfast-taksim/index.html",
+      "destination": "/ar/blog/family-group-breakfast-taksim/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog/family-breakfast-taksim-istanbul/index.html",
+      "destination": "/en/blog/family-breakfast-taksim-istanbul/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taksimde-aile-ve-grup-kahvaltisi-rezervasyon/index.html",
+      "destination": "/blog/taksimde-aile-ve-grup-kahvaltisi-rezervasyon/",
+      "permanent": true
+    },
+    {
       "source": "/en/blog/pusula-lounge-reviews-taksim/index.html",
       "destination": "/en/blog/pusula-lounge-reviews-taksim/",
       "permanent": true

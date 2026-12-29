@@ -16,8 +16,8 @@
       "output": "assets/fonts/optimized/0786443707517311.woff2",
       "originalFamily": "Bodoni Moda SC",
       "originalBytes": 17664,
-      "optimizedBytes": 3140,
-      "supportedCharacters": 5,
+      "optimizedBytes": 3508,
+      "supportedCharacters": 6,
       "metricsPreserved": true
     },
     {
@@ -25,8 +25,8 @@
       "output": "assets/fonts/optimized/1a5a139ac94855fb.woff2",
       "originalFamily": "Noto Sans",
       "originalBytes": 78344,
-      "optimizedBytes": 3980,
-      "supportedCharacters": 4,
+      "optimizedBytes": 4660,
+      "supportedCharacters": 5,
       "metricsPreserved": true
     },
     {
@@ -34,8 +34,8 @@
       "output": "assets/fonts/optimized/1c85e676902fc697.woff2",
       "originalFamily": "DM Serif Display",
       "originalBytes": 10804,
-      "optimizedBytes": 3496,
-      "supportedCharacters": 5,
+      "optimizedBytes": 3692,
+      "supportedCharacters": 6,
       "metricsPreserved": true
     },
     {
@@ -61,8 +61,8 @@
       "output": "assets/fonts/optimized/456ecf0522b5648b.woff2",
       "originalFamily": "Bodoni Moda SC",
       "originalBytes": 19004,
-      "optimizedBytes": 3136,
-      "supportedCharacters": 5,
+      "optimizedBytes": 3472,
+      "supportedCharacters": 6,
       "metricsPreserved": true
     },
     {
@@ -79,8 +79,8 @@
       "output": "assets/fonts/optimized/74f6be8fc12b7cf6.woff2",
       "originalFamily": "Pinyon Script",
       "originalBytes": 36152,
-      "optimizedBytes": 4220,
-      "supportedCharacters": 5,
+      "optimizedBytes": 4492,
+      "supportedCharacters": 6,
       "metricsPreserved": true
     },
     {
@@ -88,8 +88,8 @@
       "output": "assets/fonts/optimized/8fbaa36df2a892d0.woff2",
       "originalFamily": "Cormorant Garamond Light",
       "originalBytes": 34392,
-      "optimizedBytes": 2296,
-      "supportedCharacters": 5,
+      "optimizedBytes": 2596,
+      "supportedCharacters": 6,
       "metricsPreserved": true
     },
     {
@@ -115,8 +115,8 @@
       "output": "assets/fonts/optimized/ed9ca037f4702440.woff2",
       "originalFamily": "Noto Sans",
       "originalBytes": 289888,
-      "optimizedBytes": 4080,
-      "supportedCharacters": 5,
+      "optimizedBytes": 4728,
+      "supportedCharacters": 6,
       "metricsPreserved": true
     }
   ]
