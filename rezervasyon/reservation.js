@@ -21,6 +21,9 @@
     }
   }
   const {date, time, guests, table} = form.elements;
+  const party = new URLSearchParams(location.search).get('guests');
+  let choseParty = requestedVisit === 'breakfast' && /^[234]$/.test(party || '');
+  if (choseParty) guests.value = party;
   const summary = document.getElementById('request-summary');
   const requestText = document.getElementById('request-text');
   const status = document.getElementById('copy-status');
@@ -112,18 +115,70 @@
     field.addEventListener('change', check);
   });
   function stepGuests(delta) {
+    choseParty = true;
     const current = Number(guests.value);
     guests.value = String(Math.min(999, Math.max(1, (Number.isFinite(current) ? Math.floor(current) : 1) + delta)));
     validate(guests);
     syncStepper();
   }
+  const prices = [...document.querySelectorAll('.breakfast-cost > div > span')];
+  const guestOptions = prices.map((row, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'breakfast-choice';
+    row.replaceWith(button);
+    button.append(row);
+    button.addEventListener('click', () => {
+      choseParty = true;
+      guests.value = String(index + 2);
+      if (!isBreakfast()) {
+        visitType.value = 'breakfast';
+        serviceWindow();
+      }
+      validate(guests);
+      syncStepper();
+    });
+    return button;
+  });
+  const inlineTotal = document.createElement('output');
+  inlineTotal.className = 'selected-spread';
+  inlineTotal.setAttribute('for', 'guests visit-type');
+  guests.closest('.guest-stepper')?.after(inlineTotal);
+  const quick = document.getElementById('direct-whatsapp-hero');
+  const genericLink = quick?.getAttribute('href');
+  const breakfastLink = document.querySelector('.quick-wa-pill');
+  const originalBreakfast = breakfastLink?.getAttribute('href');
   function syncStepper() {
     document.getElementById('guest-minus').disabled = Number(guests.value) <= 1;
     document.getElementById('guest-plus').disabled = Number(guests.value) >= 999;
+    const selected = isBreakfast() ? Number(guests.value) : 0;
+    guestOptions.forEach((b, i) => b.setAttribute('aria-pressed', String(selected === i + 2)));
+    const row = prices[selected - 2];
+    inlineTotal.textContent = row ? document.querySelector('.breakfast-cost strong').firstChild.textContent.replace(/ · *$/, '') + ' · ' + row.textContent : '';
+    inlineTotal.hidden = !row;
+    if (quick) {
+      const label = visitType.selectedIndex >= 0 ? visitType.options[visitType.selectedIndex].text : '';
+      const count = Number(guests.value);
+      const numberText = choseParty && Number.isInteger(count) && count > 0 && count <= 999 ? String(count) : '…';
+      const message = [text.intro, text.visitTypeMessage + ': ' + label, text.date + ': …',
+        text.time + ': …', text.guests + ': ' + numberText].join('\n');
+      const dest = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
+      quick.href = visitType.value ? dest : genericLink;
+      if (breakfastLink) breakfastLink.href = isBreakfast() && choseParty ? dest : originalBreakfast;
+    }
+    for (const link of document.querySelectorAll('.language-switch a')) {
+      const url = new URL(link.href);
+      if (visitType.value) url.searchParams.set('visit', visitType.value);
+      else url.searchParams.delete('visit');
+      if (choseParty && row) url.searchParams.set('guests', guests.value);
+      else url.searchParams.delete('guests');
+      link.href = url.pathname + url.search;
+    }
   }
   document.getElementById('guest-minus').addEventListener('click', () => stepGuests(-1));
   document.getElementById('guest-plus').addEventListener('click', () => stepGuests(1));
-  guests.addEventListener('input', syncStepper);
+  guests.addEventListener('input', () => { choseParty = true; syncStepper(); });
+  visitType.addEventListener('change', syncStepper);
   syncStepper();
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -143,7 +198,7 @@
     if (note) pairs.push([text.note, note]);
     requestText.value = `${text.intro}\n\n${pairs.map(([label, value]) => `${label}: ${value}`).join('\n')}\n\n${text.outro}`;
     const encoded = encodeURIComponent(requestText.value);
-    const url = `https://wa.me/${number}?text=${encoded}`;
+    const url = window.pusulaBookingLink?.(`https://wa.me/${number}?text=${encoded}`) || `https://wa.me/${number}?text=${encoded}`;
     document.getElementById('whatsapp-request').href = url;
     // iOS uses &body, Android and desktop handlers use ?body.
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

@@ -158,6 +158,10 @@ def landing_faqs(facts):
         'kahvalti/index.html': (
             'Taksim kahvaltı hakkında sık sorulan sorular',
             [
+                ('Taksim’de üç kişi serpme kahvaltı için nasıl masa isteyebiliriz?',
+                 f'Üç kişilik Van kahvaltısı toplam {t["p3"]}. Porsiyonu seçip İstanbul saatine göre geliş zamanınızı belirtin. WhatsApp üzerinden gelen işletme onayıyla masanız kesinleşir.'),
+                ('Öğleden sonra serpme kahvaltı sipariş edebilir miyiz?',
+                 'Evet. Kahvaltı servisi her gün 17.00’de biter. Formda kahvaltı için seçilebilen son geliş saati 16.30. Geç kalacaksanız yola çıkmadan önce ekibe yazın.'),
                 (
                     'Taksim’de Pusula Lounge serpme Van kahvaltısı kişi başı ve toplam ne kadar?',
                     f'Serpme Van kahvaltısı 2 kişi için {t["p2"]}, 3 kişi için {t["p3"]}, 4 kişi için {t["p4"]}’dir (2 ve 4 kişide kişi başı {t["pp"]}). Sınırsız çay serpme kahvaltıya dahildir; güncel fiyatları sipariş öncesinde ekibimizle teyit edebilirsiniz.',
@@ -179,6 +183,10 @@ def landing_faqs(facts):
         'en/breakfast/index.html': (
             'Quick answers about Turkish breakfast in Taksim',
             [
+                ('Can I get Turkish breakfast in Taksim after lunch?',
+                 'Yes. Pusula Lounge serves Van breakfast until 5 pm every day. The last breakfast arrival time on our form is 4:30 pm Istanbul time. If you are running late, check with the team before setting out.'),
+                ('What is the price for a family of three and how do we book?',
+                 f'The shared spread for three costs {i["p3"]} in total, including unlimited tea. Choose the three-person option, set your date and time and send the WhatsApp request. Wait for our team to confirm your table.'),
                 (
                     'How much is the shared Van-style Turkish breakfast at Pusula Lounge?',
                     f'Shared Van breakfast with unlimited tea is {i["p2"]} for 2 guests, {i["p3"]} for 3 guests, and {i["p4"]} for 4 guests ({i["pp"]} per person for 2 or 4). Please confirm current prices with our team before ordering.',
@@ -213,6 +221,14 @@ def landing_faqs(facts):
         'ar/breakfast/index.html': (
             'إجابات سريعة عن فطور فان التركي في تقسيم',
             [
+                ('كم يكلف الريوق لعائلة من ثلاثة أشخاص في تقسيم؟',
+                 f'سعر فطور فان لثلاثة أشخاص في بوصلة لاونج هو {i["p3"]} للمائدة كاملة مع شاي بلا حدود. تشمل المائدة أجبان فان والمنيمن والعسل والقشطة. تُحسب الطلبات الإضافية بشكل منفصل.'),
+                ('هل يمكننا طلب فطور تركي بعد الظهر قرب شارع الاستقلال؟',
+                 'نعم، نقدّم الفطور يومياً حتى الخامسة مساءً بتوقيت إسطنبول. آخر موعد وصول متاح في نموذج الفطور هو الرابعة والنصف عصراً. إذا تأخرتم، راسلونا قبل التوجه إلى المطعم.'),
+                ('نحن أكثر من أربعة أشخاص، كيف نعرف الكمية والسعر؟',
+                 'أدخلوا العدد الفعلي للضيوف في نموذج الحجز وأرسلوا الموعد عبر واتساب. اسألوا الفريق عن عدد وجبات المشاركة المناسبة والسعر الإجمالي قبل تأكيد الطاولة.'),
+                ('ماذا أكتب في خرائط Google للوصول إلى بوصلة لاونج؟',
+                 'ابحث عن Pusula Lounge مع العنوان التركي Sinek Çıkmazı No:3, Beyoğlu, İstanbul. من ميدان تقسيم اتجه إلى شارع الاستقلال ثم إلى Küçük Parmak Kapı Sokak للوصول إلى الزقاق.'),
                 (
                     'كم سعر فطور فان التركي للمشاركة في Pusula Lounge؟',
                     f'فطور فان للمشاركة مع شاي بلا حدود بسعر {i["p2"]} لشخصين، و{i["p3"]} لـ 3 أشخاص، و{i["p4"]} لـ 4 أشخاص ({i["pp"]} للفرد عند طلب وجبة لشخصين أو لأربعة). يرجى تأكيد الأسعار الحالية مع الفريق قبل الطلب.',
@@ -917,6 +933,11 @@ def write_llms_files(facts):
         full_lines.append(f'- [{m["title"]}]({url}) (`{m["lang"]}`) — {m["desc"]}')
     full_lines.append('')
 
+    for path in ('ar/breakfast/index.html', 'en/breakfast/index.html', 'kahvalti/index.html'):
+        title, pairs = landing_faqs(facts)[path]
+        full_lines.extend(['', '## ' + title, ORIGIN + '/' + path.removesuffix('index.html')])
+        for q, a in pairs:
+            full_lines.extend(['', '### ' + q, a])
     (ROOT / 'llms-full.txt').write_text('\n'.join(full_lines))
 
 

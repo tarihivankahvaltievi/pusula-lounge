@@ -281,3 +281,12 @@ details p { margin: 0 0 12px; }
 .breakfast-cost > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.4rem; margin-block-start: .3rem; }
 .breakfast-cost span { display: grid; font-size: .8rem; }
 .breakfast-cost span bdi { font-size: .93rem; font-weight: 700; white-space: nowrap; }
+.breakfast-cost > div { gap: .3rem; }
+.breakfast-cost .breakfast-choice {
+  color: #21432e; font: inherit; cursor: pointer; background: #fffaf2; box-sizing: border-box;
+  border: 1px solid #b9ac8e; padding: .38rem .12rem; border-radius: .35rem; min-height: 48px;
+  flex: 1 1 4.3rem; max-width: 9rem;
+}
+.breakfast-choice[aria-pressed="true"] { background: #164732; color: #fffaf2; border-color: #164732; }
+.breakfast-choice:focus-visible { outline: 3px solid #96362b; outline-offset: 2px; }
+.selected-spread:not([hidden]) { display: block; color: #194832; font-weight: 700; font-size: .9rem; margin-top: .4rem; }

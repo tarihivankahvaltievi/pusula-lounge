@@ -124,6 +124,12 @@
   summary.textContent = label;
   const explanation = document.createElement('p');
   explanation.textContent = description;
+  const sourceNote = {
+    ar: 'عند السماح بالقياس قد يظهر رمز الحملة في مسودة واتساب لمدة 30 دقيقة. يمكنك حذفه قبل الإرسال.',
+    tr: 'Ölçüme izin verirseniz 30 dakika boyunca WhatsApp taslağına kampanya kodu eklenebilir. Göndermeden önce silebilirsiniz.',
+    en: 'If you allow measurement, WhatsApp drafts may include a campaign code for 30 minutes. You can remove it before sending.'
+  }[document.documentElement.lang];
+  if (sourceNote) explanation.textContent += ' ' + sourceNote;
   const accept = document.createElement('button');
   const reject = document.createElement('button');
   accept.type = reject.type = 'button';
@@ -133,8 +139,60 @@
   const footer = document.querySelector('footer') || document.body;
   footer.append(controls);
 
+  // A short, non-unique campaign label for the restaurant. No click ID,
+  // search term, free-form parameter, contact detail or message is stored.
+  const refKey = 'pusula-table-ref';
+  const landing = new URLSearchParams(location.search);
+  const validRef = code => code === 'PL-A' || code === 'PL-T';
+  let currentRef = null;
+  function startRef() {
+    currentRef = null;
+    try {
+      if (choice !== 'allow') { sessionStorage.removeItem(refKey); return; }
+      if (!sourceNote) return;
+      if (landing.has('utm_campaign') || landing.has('utm_source') || landing.has('gclid') ||
+          landing.has('fbclid') || (document.referrer && new URL(document.referrer).origin !== location.origin)) {
+        sessionStorage.removeItem(refKey);
+        if (landing.get('utm_source') !== 'google' || landing.get('utm_medium') !== 'cpc') return;
+        const name = landing.get('utm_campaign');
+        const code = name === 'ar_breakfast_taksim' ? 'PL-A' : name === 'tourist_breakfast_en_ru_ar' ? 'PL-T' : '';
+        if (!validRef(code)) return;
+        currentRef = { code, until: Date.now() + 1800000 };
+        sessionStorage.setItem(refKey, JSON.stringify(currentRef));
+      } else {
+        const prior = JSON.parse(sessionStorage.getItem(refKey) || 'null');
+        if (validRef(prior?.code) && prior.until > Date.now()) currentRef = prior;
+        else sessionStorage.removeItem(refKey);
+      }
+    } catch { currentRef = null; }
+  }
+  startRef();
+  window.addEventListener('storage', event => {
+    if (event.key === preferenceKey && event.newValue !== 'allow') {
+      choice = 'decline';
+      startRef();
+    }
+  });
+  window.pusulaBookingLink = href => {
+    const url = new URL(href);
+    if (url.origin !== 'https://wa.me' || url.pathname !== '/905078162994') return href;
+    const original = url.searchParams.get('text');
+    if (!original) return href;
+    const clean = original.replace(/\n\[PL-[AT]\]$/, '');
+    const code = choice === 'allow' && currentRef?.until > Date.now() ? currentRef.code : '';
+    const value = code ? clean + '\n[' + code + ']' : clean;
+    if (value === original) return href;
+    url.searchParams.set('text', value);
+    return url.href;
+  };
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="https://wa.me/905078162994"]');
+    if (link && !event.defaultPrevented) link.href = window.pusulaBookingLink(link.href);
+  }, true);
+
   function choose(value) {
     choice = value;
+    startRef();
     try {
       localStorage.setItem(preferenceKey, value);
     } catch {

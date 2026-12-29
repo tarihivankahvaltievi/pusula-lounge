@@ -353,6 +353,25 @@ footer .ads-privacy-controls button {
     transition: none;
   }
 }
+.visit-intro .portion-picker { order: 4; margin: 5px 0 12px; text-align: start; color: var(--green); }
+.visit-intro .portion-picker .party-question { display: inline-block; padding-block: 8px; color: var(--burgundy); text-decoration: underline; font-weight: 700; }
+@media(max-width: 760px) {
+  body.has-ad-hero .visit-intro .ad-trust-pills li:nth-child(2),
+  body.has-ad-hero .visit-intro .ad-trust-pills li:nth-child(4) { display:none; }
+  body.has-ad-hero .visit-intro .ad-trust-pills { margin-block: 0 3px; }
+  body.has-ad-hero .visit-intro .ad-hero-media img { max-height: 153px; }
+}
+.portion-picker > strong { font-size: 1rem; line-height: 1.45; }
+.portion-picker > div { display: flex; margin-top: 6px; border-block: 1px solid #af9773; background: #fffaf2; }
+.visit-intro .portion-picker a {
+  flex: 1; display: grid; align-content: center; text-align: center; min-height: 62px;
+  text-decoration: none; font-size: .87rem; line-height: 1.5; color: var(--green); padding: 5px 1px;
+}
+.visit-intro .portion-picker a + a { border-inline-start: 1px solid #d1bf9f; }
+.visit-intro .portion-picker bdi { font-size: clamp(.88rem, 4vw, 1.15rem); color: var(--burgundy); font-weight: 700; white-space: nowrap; }
+.visit-intro .portion-picker a:hover, .visit-intro .portion-picker a:focus-visible { background: #ffe7a7; }
+.visit-intro .portion-picker a:focus-visible { outline: 3px solid var(--green); outline-offset: 1px; }
+.portion-picker small { display:block; margin-top: 5px; font-size:.84rem; line-height:1.45; }
 @media print {
   .mobile-sticky-bar {
     display: none !important;

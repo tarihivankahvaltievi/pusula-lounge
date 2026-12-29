@@ -412,6 +412,25 @@ footer .ads-privacy-controls button {
     transition: none;
   }
 }
+.visit-intro .portion-picker { order: 4; margin: 5px 0 12px; text-align: start; color: var(--green); }
+.visit-intro .portion-picker .party-question { display: inline-block; padding-block: 8px; color: var(--burgundy); text-decoration: underline; font-weight: 700; }
+@media(max-width: 760px) {
+  body.has-ad-hero .visit-intro .ad-trust-pills li:nth-child(2),
+  body.has-ad-hero .visit-intro .ad-trust-pills li:nth-child(4) { display:none; }
+  body.has-ad-hero .visit-intro .ad-trust-pills { margin-block: 0 3px; }
+  body.has-ad-hero .visit-intro .ad-hero-media img { max-height: 153px; }
+}
+.portion-picker > strong { font-size: 1rem; line-height: 1.45; }
+.portion-picker > div { display: flex; margin-top: 6px; border-block: 1px solid #af9773; background: #fffaf2; }
+.visit-intro .portion-picker a {
+  flex: 1; display: grid; align-content: center; text-align: center; min-height: 62px;
+  text-decoration: none; font-size: .87rem; line-height: 1.5; color: var(--green); padding: 5px 1px;
+}
+.visit-intro .portion-picker a + a { border-inline-start: 1px solid #d1bf9f; }
+.visit-intro .portion-picker bdi { font-size: clamp(.88rem, 4vw, 1.15rem); color: var(--burgundy); font-weight: 700; white-space: nowrap; }
+.visit-intro .portion-picker a:hover, .visit-intro .portion-picker a:focus-visible { background: #ffe7a7; }
+.visit-intro .portion-picker a:focus-visible { outline: 3px solid var(--green); outline-offset: 1px; }
+.portion-picker small { display:block; margin-top: 5px; font-size:.84rem; line-height:1.45; }
 @media print {
   .mobile-sticky-bar {
     display: none !important;
@@ -515,7 +534,40 @@ def lang_config(p2):
     }
 
 
-def render_hero_fragment(cfg):
+def portion_picker(lang):
+    from build_geo_seo_upgrade import menu_facts
+    facts = menu_facts()
+    label, groups, hint = {
+        'ar': ('اختَر عدد الضيوف لمتابعة الحجز', ['شخصان','٣ أشخاص','٤ أشخاص'], 'السعر الإجمالي مع شاي بلا حدود. اختر موعدك في الخطوة التالية.'),
+        'en': ('Choose your table size', ['2 guests','3 guests','4 guests'], 'Total for the spread with unlimited tea. Pick your arrival time next.'),
+        'tr': ('Masanız kaç kişilik?', ['2 kişi','3 kişi','4 kişi'], 'Sınırsız çay dahil toplam fiyat. Kişi sayısına dokunup saatinizi seçin.'),
+        'ru': ('На сколько гостей нужен столик?', ['2 гостя','3 гостя','4 гостя'], 'Общая цена с чаем без ограничений. Выберите число гостей, затем время.')
+    }[lang]
+    route = '/rezervasyon/' if lang == 'tr' else f'/{lang}/reservation/'
+    options = ''
+    for size, group in enumerate(groups, 2):
+        amount = format(facts['p' + str(size)], ',')
+        if lang == 'tr':
+            amount = amount.replace(',', '.')
+        options += (f'<a href="{route}?visit=breakfast&amp;guests={size}">'
+                    f'<span>{group}</span><bdi dir="ltr">{amount} TL</bdi></a>')
+    prompt, message = {
+        'ar': ('٥ أشخاص أو أكثر؟ اسأل عن الكمية والسعر',
+               'مرحباً، نودّ حجز طاولة لفطور فان في تقسيم.\nعدد الضيوف: …\nالتاريخ: …\nالساعة: …\nهل تتوفر طاولة لنا معاً؟ كم وجبة مشاركة تقترحون وما التكلفة الإجمالية؟'),
+        'en': ('5 or more guests? Ask about portions',
+               'Hello, can we sit together for Van breakfast in Taksim?\nGuests: …\nDate: …\nTime: …\nHow many spreads would you recommend and what would the total be?'),
+        'tr': ('5 kişi ve üzeri için porsiyon ve fiyat sorun',
+               'Merhaba, serpme Van kahvaltısı için aynı masada yer var mı?\nKişi sayısı: …\nTarih: …\nSaat: …\nKaç porsiyon önerirsiniz, toplam fiyat ne olur?'),
+        'ru': ('От 5 гостей? Узнайте, сколько порций заказать',
+               'Здравствуйте! Можно ли сесть за один стол на ванский завтрак?\nЧисло гостей: …\nДата: …\nВремя: …\nСколько порций вы посоветуете и сколько это будет стоить?')
+    }[lang]
+    target = f'https://wa.me/{WHATSAPP_NUMBER}?text=' + quote(message, safe='')
+    return (f'<div class="portion-picker" id="choose-table"><strong>{label}</strong>'
+            f'<div>{options}</div><small>{hint}</small>'
+            f'<a class="party-question" rel="noreferrer" href="{target}">{prompt} · WhatsApp</a></div>')
+
+
+def render_hero_fragment(cfg, lang):
     wa_href = f'https://wa.me/{WHATSAPP_NUMBER}?text={quote(cfg["waMessage"], safe="")}'
     dir_href = escape(WALKING_DIRECTIONS, quote=True)
     raw = cfg.get('rawPills', False)
@@ -527,6 +579,7 @@ def render_hero_fragment(cfg):
         '<!-- AD-HERO:START -->'
         + build_hero_picture(cfg['photoAlt'])
         + f'<ul class="ad-trust-pills">{pills_html}</ul>'
+        + portion_picker(lang)
         + f'<p class="ad-hero-address">{escape(cfg["addressNote"])}</p>'
         + '<p class="ad-hero-ctas">'
         + f'<a class="ad-cta-whatsapp" href="{wa_href}">{WHATSAPP_SVG}<span>{escape(cfg["waHeroLabel"])}</span></a>'
@@ -599,7 +652,7 @@ def main():
         text = re.sub(r'<!-- STICKY-BAR:START -->.*?<!-- STICKY-BAR:END -->', '', text, flags=re.S)
         text = re.sub(r'<link\b[^>]*href="/landing-cta\.css(?:\?[^"]*)?"[^>]*>', '', text)
 
-        hero = render_hero_fragment(cfg)
+        hero = render_hero_fragment(cfg, lang)
         text, count = re.subn(r'(<div class="visit-intro">.*?</h1>)', lambda m: m.group(1) + hero, text, count=1, flags=re.S)
         assert count == 1, f'Could not place AD-HERO after h1 in {rel}'
         text = demote_below_fold_spread_image(text)
