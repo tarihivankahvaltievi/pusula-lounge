@@ -11,5 +11,9 @@
 .guide img { width: 100%; aspect-ratio: 2/1; object-fit: cover; border-radius: 14px; margin-top: 18px }
 .guide main > p:first-of-type { font-size: 1.17em }
 .guide main nav { border-block: 1px solid #b8bfa9; padding: 22px 0; margin: 34px 0 }
-.guide main nav a:first-child { background: #18392d; color: #fff8e9; padding: 10px 22px; border-radius: 30px; text-decoration: none }
-.guide footer { font-size: 16px }
+.guide main nav a { display: inline-flex; align-items: center; min-height: 44px }
+.guide main nav a:first-child { background: #18392d; color: #fff8e9; padding: 10px 22px; border-radius: 30px; text-decoration: none; font-weight: 600 }
+.guide main nav a.guide-wa { background: #166e38; color: #fff; padding: 10px 22px; border-radius: 30px; text-decoration: none; font-weight: 600 }
+.guide main nav a.guide-wa:hover { background: #11582c }
+.guide a:focus-visible { outline: 2px solid #801923; outline-offset: 3px }
+.guide footer { font-size: 16px; content-visibility: auto; contain-intrinsic-size: auto 120px }

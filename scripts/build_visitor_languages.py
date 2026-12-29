@@ -1,6 +1,6 @@
 """Run after the classic layouts, metadata and measurement scripts."""
 
-import json, re, sys
+import hashlib, json, re, sys
 from pathlib import Path
 from urllib.parse import quote
 from html import escape
@@ -327,15 +327,26 @@ for p in ("", "menu/", "reservation/"):
         save(url, add_links(html, l, p))
         groups[url] = group
 
+vg_version = hashlib.sha256((root / "visitor-guides.css").read_bytes()).hexdigest()[:12]
+vg_href = f"/visitor-guides.css?v={vg_version}"
+
 for url in groups:
     html = file(url).read_text()
     if "/visitor-guides.css" not in html:
         save(
             url,
             html.replace(
-                "</head>", '<link rel="stylesheet" href="/visitor-guides.css"></head>'
+                "</head>", f'<link rel="stylesheet" href="{vg_href}"></head>'
             ),
         )
+    else:
+        updated = re.sub(
+            r'href="/visitor-guides\.css(?:\?v=[0-9a-f]+)?"',
+            f'href="{vg_href}"',
+            html,
+        )
+        if updated != html:
+            save(url, updated)
 
 home_document = BeautifulSoup(file("/").read_text(), "html.parser")
 tracking = "".join(
@@ -392,17 +403,19 @@ for i, slug in enumerate(slugs):
                 articleSection=index,
                 speakable={"@type":"SpeakableSpecification","cssSelector":["h1","article .lead"]},
             )
-            body = f'<article><p class="lead">{escape(desc)}</p><img src="{photo}" alt="{escape(title)}"><h2>{h}</h2><p>{p}</p><h2>{j}</h2><p>{q}</p><time datetime="2026-12-20">20.12.2026</time></article>'
+            body = f'<article><p class="lead">{escape(desc)}</p><img src="{photo}" alt="{escape(title)}" width="1200" height="800" fetchpriority="high" decoding="async"><h2>{h}</h2><p>{p}</p><h2>{j}</h2><p>{q}</p><time datetime="2026-12-20">20.12.2026</time></article>'
             related = link(slugs[3 - i], guides[l][3 - i][0])
         else:
             body = "".join(
-                f'<section><a href="{path(l,slugs[n])}"><img src="/assets/gallery/{pic}-1200.webp" alt=""><h2>{article[0]}</h2></a><p>{article[1]}</p></section>'
-                for n, article, pic in [
-                    (1, a, "kahvalti-sofrasi"),
-                    (2, b, "renkli-kose"),
+                f'<section><a href="{path(l,slugs[n])}"><img src="/assets/gallery/{pic}-1200.webp" alt="" width="1200" height="800" {hint}decoding="async"><h2>{article[0]}</h2></a><p>{article[1]}</p></section>'
+                for n, article, pic, hint in [
+                    (1, a, "kahvalti-sofrasi", 'fetchpriority="high" '),
+                    (2, b, "renkli-kose", 'loading="lazy" '),
                 ]
             )
             related = ""
+        wa_msg = quote("Hello Pusula Lounge, I would like to reserve a table in Taksim.")
+        wa_link = f'<a class="guide-wa" href="https://wa.me/905078162994?text={wa_msg}" target="_blank" rel="noopener">WhatsApp</a>'
         switch = "".join(
             f'<a href="{u}" lang="{k}" hreflang="{k}">{labels[k]}</a>'
             for k, u in group.items()
@@ -415,11 +428,11 @@ for i, slug in enumerate(slugs):
 <title>{title} · Pusula Lounge</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{origin}{url}">{alternates(group)}
 <meta property="og:type" content="{'article' if i else 'website'}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{origin}{url}"><meta property="og:image" content="{origin}{photo}">
-<link rel="stylesheet" href="/visitor-guides.css"><script type="application/ld+json">{js(schema)}</script>
+<link rel="stylesheet" href="{vg_href}"><script type="application/ld+json">{js(schema)}</script>
 {tracking}</head>
 <body class="guide"><header><nav><strong>{link('','Pusula Lounge')}</strong>{link('',home)}{link('menu/',menu)}{link('reservation/',book)}</nav></header>
 <main><nav class="seo-breadcrumb">{link('',home)} / {link(slugs[0],index) if i else 'İstiklal'} / <span aria-current="page">{escape(title)}</span></nav><h1>{escape(title)}</h1>{body}
-<nav>{link('reservation/'+('?visit=breakfast' if i==1 else '?visit=dinner' if i==2 else ''),book)}{link('menu/',menu)}<a href="{escape(WALKING_DIRECTIONS)}">{directions}</a></nav>{related}</main>
+<nav>{link('reservation/'+('?visit=breakfast' if i==1 else '?visit=dinner' if i==2 else ''),book)}{wa_link}{link('menu/',menu)}<a href="{escape(WALKING_DIRECTIONS)}">{directions}</a></nav>{related}</main>
 <footer>Pusula Lounge · Sinek Çıkmazı No:3, Beyoğlu, İstanbul · <a href="tel:+905078162994">+90 507 816 29 94</a><nav>{switch}</nav></footer></body></html>
 """,
         )
