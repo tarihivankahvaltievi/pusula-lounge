@@ -169,6 +169,8 @@ def translate_page(l, p):
             s.head.append(
                 s.new_tag("meta", property="og:locale:alternate", content=locale)
             )
+    if s.select_one('h1.hero-title[aria-label] .visually-hidden'):
+        s.select_one('h1.hero-title .visually-hidden').string = s.h1['aria-label']
     for tag in s.select("a[hreflang]:not([lang])"):
         tag["hreflang"] = l
     for tag in s.select(".locale-picker summary"):
@@ -365,6 +367,15 @@ for i, slug in enumerate(slugs):
             return f'<a href="{path(l,p)}">{text}</a>'
 
         title, desc = (index, a[0] + " · " + b[0]) if not i else guides[l][i][:2]
+        locale, morning_alt, evening_alt = {
+            "ko": ("ko_KR", "푸술라 라운지의 체크무늬 식탁보 위에 차린 터키식 아침 식사", "꽃으로 장식된 푸술라 라운지 테라스"),
+            "fr": ("fr_FR", "Petit-déjeuner de Van sur une nappe à carreaux chez Pusula Lounge", "La terrasse fleurie du Pusula Lounge à Taksim"),
+            "id": ("id_ID", "Sarapan Van di atas taplak kotak-kotak di Pusula Lounge", "Teras Pusula Lounge yang dihiasi bunga di Taksim"),
+            "fil": ("fil_PH", "Almusal ng Van sa mesang may mantel na kuwadrado sa Pusula Lounge", "Terasang puno ng bulaklak sa Pusula Lounge sa Taksim"),
+            "zh": ("zh_CN", "Pusula Lounge 格子桌布上的凡城早餐", "塔克西姆 Pusula Lounge 鲜花环绕的露台"),
+            "zh-TW": ("zh_TW", "Pusula Lounge 格子桌布上的凡城早餐", "塔克西姆 Pusula Lounge 鮮花環繞的露臺"),
+        }[l]
+        alt = evening_alt if i == 2 else morning_alt
         photo = (
             "/assets/gallery/"
             + ("renkli-kose" if i == 2 else "kahvalti-sofrasi")
@@ -403,11 +414,11 @@ for i, slug in enumerate(slugs):
                 articleSection=index,
                 speakable={"@type":"SpeakableSpecification","cssSelector":["h1","article .lead"]},
             )
-            body = f'<article><p class="lead">{escape(desc)}</p><img src="{photo}" alt="{escape(title)}" width="1200" height="800" fetchpriority="high" decoding="async"><h2>{h}</h2><p>{p}</p><h2>{j}</h2><p>{q}</p><time datetime="2026-12-20">20.12.2026</time></article>'
+            body = f'<article><p class="lead">{escape(desc)}</p><img src="{photo}" alt="{escape(alt)}" width="1200" height="800" fetchpriority="high" decoding="async"><h2>{h}</h2><p>{p}</p><h2>{j}</h2><p>{q}</p><time datetime="2026-12-20">20.12.2026</time></article>'
             related = link(slugs[3 - i], guides[l][3 - i][0])
         else:
             body = "".join(
-                f'<section><a href="{path(l,slugs[n])}"><img src="/assets/gallery/{pic}-1200.webp" alt="" width="1200" height="800" {hint}decoding="async"><h2>{article[0]}</h2></a><p>{article[1]}</p></section>'
+                f'<section><a href="{path(l,slugs[n])}"><img src="/assets/gallery/{pic}-1200.webp" alt="{escape(morning_alt if n==1 else evening_alt)}" width="1200" height="800" {hint}decoding="async"><h2>{article[0]}</h2></a><p>{article[1]}</p></section>'
                 for n, article, pic, hint in [
                     (1, a, "kahvalti-sofrasi", 'fetchpriority="high" '),
                     (2, b, "renkli-kose", 'loading="lazy" '),
@@ -417,9 +428,8 @@ for i, slug in enumerate(slugs):
         wa_msg = quote("Hello Pusula Lounge, I would like to reserve a table in Taksim.")
         wa_link = f'<a class="guide-wa" href="https://wa.me/905078162994?text={wa_msg}" target="_blank" rel="noopener">WhatsApp</a>'
         switch = "".join(
-            f'<a href="{u}" lang="{k}" hreflang="{k}">{labels[k]}</a>'
+            f'<a href="{u}" lang="{k}" hreflang="{k}"' + (' aria-current="page"' if k==l else '') + f'>{labels[k]}</a>'
             for k, u in group.items()
-            if k != l
         )
         save(
             url,
@@ -428,12 +438,15 @@ for i, slug in enumerate(slugs):
 <title>{title} · Pusula Lounge</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{origin}{url}">{alternates(group)}
 <meta property="og:type" content="{'article' if i else 'website'}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{origin}{url}"><meta property="og:image" content="{origin}{photo}">
+<meta property="og:site_name" content="Pusula Lounge"><meta property="og:locale" content="{locale}">
+<meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="{escape(alt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title)}"><meta name="twitter:description" content="{escape(desc)}"><meta name="twitter:image" content="{origin}{photo}"><meta name="twitter:image:alt" content="{escape(alt)}">
 <link rel="stylesheet" href="{vg_href}"><script type="application/ld+json">{js(schema)}</script>
 {tracking}</head>
 <body class="guide"><header><nav><strong>{link('','Pusula Lounge')}</strong>{link('',home)}{link('menu/',menu)}{link('reservation/',book)}</nav></header>
-<main><nav class="seo-breadcrumb">{link('',home)} / {link(slugs[0],index) if i else 'İstiklal'} / <span aria-current="page">{escape(title)}</span></nav><h1>{escape(title)}</h1>{body}
+<main><nav class="seo-breadcrumb">{link('',home)} / {link(slugs[0],index)+' / ' if i else ''}<span aria-current="page">{escape(title)}</span></nav><h1>{escape(title)}</h1>{body}
 <nav>{link('reservation/'+('?visit=breakfast' if i==1 else '?visit=dinner' if i==2 else ''),book)}{wa_link}{link('menu/',menu)}<a href="{escape(WALKING_DIRECTIONS)}">{directions}</a></nav>{related}</main>
-<footer>Pusula Lounge · Sinek Çıkmazı No:3, Beyoğlu, İstanbul · <a href="tel:+905078162994">+90 507 816 29 94</a><nav>{switch}</nav></footer></body></html>
+<footer>Pusula Lounge · Sinek Çıkmazı No:3, Beyoğlu, İstanbul · <a href="tel:+905078162994">+90 507 816 29 94</a><nav class="site-languages">{switch}</nav></footer></body></html>
 """,
         )
         groups[url] = group

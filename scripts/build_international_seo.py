@@ -270,6 +270,11 @@ for file in ROOT.rglob('index.html'):
     canonical = s.select_one('link[rel=canonical]')
     path = urlsplit(canonical['href']).path
     group = next((g for g in [*GROUPS, BREAKFAST_GROUP, *TRAVELLER_GROUPS] if path in g.values()), GROUPS[0])
+    # An alternate in the footer should preserve the visitor's current topic.
+    alternatives = {a['hreflang']:urlsplit(a['href']).path for a in s.select('link[hreflang]')
+                    if a['hreflang'] in LABELS}
+    if path not in group.values() and path in alternatives.values():
+        group = alternatives
     nav = '<!-- LANGUAGES:START --><nav class="site-languages" aria-label="' + e(LOUNGE[lang]['languages']) + '">'
     for code in group:
         label = LABELS[code]

@@ -3,6 +3,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from build_geo_seo_upgrade import ORIGIN, SPECULATION_RULES, menu_facts
 from build_search_appearance import normalize_icons
@@ -40,6 +41,13 @@ def price_note(lang):
             ''.join(totals) + '</div></div>')
 
 
+def shared_hours():
+    home = BeautifulSoup((ROOT/'index.html').read_text(), 'html.parser')
+    graph = json.loads(home.select_one('script[type="application/ld+json"]').string)['@graph']
+    return next(n for n in graph if n['@type']=='Restaurant')['openingHoursSpecification']
+
+
+HOURS = shared_hours()
 menus = [{'@type':'Menu','@id':ORIGIN+base(l)+'menu/#menu',
           'url':ORIGIN+base(l)+'menu/','inLanguage':l} for l in LANGS]
 for path in sorted(ROOT.rglob('index.html')):
@@ -66,15 +74,43 @@ for path in sorted(ROOT.rglob('index.html')):
         data = {'@context':'https://schema.org','@graph':[restaurant,website,page,data]}
         text = normalize_icons(text).replace('</head>', '<meta name="theme-color" content="#f4efc8">'
                 '<meta name="robots" content="index,follow,max-image-preview:large">' + SPECULATION_RULES + '</head>')
+    nodes = {n['@type']: n for n in data['@graph']}
+    page = nodes['WebPage']
+    if url == ORIGIN+'/en/faq/':
+        answers = {section.h2.get_text(strip=True): section.p.get_text(strip=False).strip()
+                   for section in soup.select('main section[id]') if section.h2 and section.p}
+        for question in nodes['FAQPage']['mainEntity']:
+            question['acceptedAnswer']['text'] = answers[question['name']]
+    if soup.select_one('body.guide'):
+        # Mirror the rendered trail and link each collection to its published stories.
+        elements = []
+        for pos, element in enumerate(soup.select('.seo-breadcrumb a,.seo-breadcrumb [aria-current]'), 1):
+            elements.append({'@type':'ListItem','position':pos, 'name':element.get_text(strip=True),
+                             'item':urljoin(url, element.get('href',url))})
+        page['breadcrumb'] = {'@id':url+'#breadcrumb'}
+        data['@graph'] = [n for n in data['@graph'] if n['@type']!='BreadcrumbList']
+        data['@graph'].append({'@type':'BreadcrumbList', **page['breadcrumb'], 'itemListElement':elements})
+        if 'BlogPosting' in nodes:
+            nodes['BlogPosting']['isPartOf'] = {'@id':ORIGIN+base(lang)+'blog/#collection'}
+            nodes['BlogPosting']['publisher'] = {'@id':ORIGIN+'/#restaurant'}
+        else:
+            nodes['CollectionPage']['hasPart'] = [
+                {'@id':urljoin(url,a['href'])+'#article'} for a in soup.select('main section a[href]')]
+    if 'makesOffer' in nodes['Restaurant']:
+        page['mainEntity'] = {'@id':nodes['Restaurant']['makesOffer']['itemOffered']['@id']}
+    for key in ('Blog', 'DefinedTermSet'):
+        if key in nodes:
+            page['mainEntity'] = {'@id':nodes[key]['@id']}
     for node in data['@graph']:
         if node['@type']=='WebSite':
             node['inLanguage'] = LANGS
         if node['@type']=='Restaurant':
             node['hasMenu'] = menus
+            node['openingHoursSpecification'] = HOURS
         if node['@type']=='WebPage':
             node['name'] = soup.title.get_text()
             node['description'] = soup.select_one('meta[name=description]')['content']
-    encoded = json.dumps(data, ensure_ascii=False).replace('<', '\u003c')
+    encoded = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     text = text.replace(script.string, encoded, 1)
     if soup.select_one('#reservation-form'):
         text = re.sub(r'<!-- portions -->.*?<!-- /portions -->', '', text, flags=re.S)

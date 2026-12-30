@@ -29,7 +29,7 @@ old_dates = {u.find(namespace+'loc').text: u.findtext(namespace+'lastmod')
 for name in ['build_tourism_seo.py', 'build_reservations.py', 'build_international_seo.py',
              'build_blog_design.py', 'build_search_growth.py', 'build_ad_landing_ux.py',
              'build_traveller_guides.py', 'optimize_home_fonts.py', 'build_visitor_quality.py',
-             'finalize_search_metadata.py', 'build_search_appearance.py', 'build_geo_seo_upgrade.py', 'build_ads_measurement.py', 'build_visitor_languages.py',
+             'finalize_search_metadata.py', 'build_search_appearance.py', 'build_geo_seo_upgrade.py', 'build_sofra.py', 'build_ads_measurement.py', 'build_visitor_languages.py',
              'finalize_locales.py', 'finalize_search_metadata.py']:
     subprocess.run([sys.executable, str(Path(__file__).parent/name), str(root)], check=True)
 # Localized pages are built last. Refresh the reference from this release,

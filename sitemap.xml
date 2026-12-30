@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/rezervasyon/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -68,14 +68,17 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/kahvalti/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/breakfast/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pusulalounge.com/ar/breakfast/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/kahvalti/" />
     <image:image>
-      <image:loc>https://www.pusulalounge.com/assets/gallery/pusula-sofrasi-1200.webp</image:loc>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/van-sofrasi-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/sofra-penceresi-900.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -137,7 +140,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/breakfast/" />
@@ -158,7 +161,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/kahvalti-rehberi/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti-rehberi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/kahvalti-rehberi/" />
@@ -168,7 +171,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/breakfast-guide/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti-rehberi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/kahvalti-rehberi/" />
@@ -178,35 +181,38 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/sik-sorulan-sorular/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/sik-sorulan-sorular/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/faq/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/sik-sorulan-sorular/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/cicekli-sokak-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/faq/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/sik-sorulan-sorular/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/faq/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/sik-sorulan-sorular/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/site-haritasi/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/site-haritasi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/site-map/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/site-haritasi/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/site-map/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/site-haritasi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/site-map/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/site-haritasi/" />
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -224,7 +230,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ru/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -242,7 +248,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ko/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -260,7 +266,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ar/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -278,7 +284,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -296,7 +302,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksimde-kahvalti-plani/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-kahvalti-plani/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/turkish-breakfast-taksim/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/turkish-breakfast-taksim/" />
@@ -315,7 +321,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/shared-breakfast-portions-prices/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/shared-breakfast-portions-prices/" />
@@ -334,7 +340,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/istiklal-kahvalti-ulasim-gezi/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/istiklal-kahvalti-ulasim-gezi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/istiklal-breakfast-walk-directions/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/istiklal-breakfast-walk-directions/" />
@@ -353,7 +359,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/" />
@@ -408,7 +414,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/turkish-breakfast-taksim/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/turkish-breakfast-taksim/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-kahvalti-plani/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/turkish-breakfast-taksim/" />
@@ -427,7 +433,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/shared-breakfast-portions-prices/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/shared-breakfast-portions-prices/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/serpme-kahvalti-porsiyon-fiyat-rehberi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/shared-breakfast-portions-prices/" />
@@ -446,7 +452,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/istiklal-breakfast-walk-directions/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/istiklal-breakfast-walk-directions/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/istiklal-kahvalti-ulasim-gezi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/istiklal-breakfast-walk-directions/" />
@@ -465,7 +471,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/" />
@@ -520,12 +526,18 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/van-kahvaltisi-nedir-pusula-sofrasi/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/van-kahvaltisi-nedir-pusula-sofrasi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/what-is-van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/what-is-van-breakfast/" />
     <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/cay-saatinde-1440.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-detay-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/sahanda-1200.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.pusulalounge.com/assets/gallery/paylasilan-kahvalti-1200.webp</image:loc>
@@ -539,7 +551,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/what-is-van-breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/what-is-van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/van-kahvaltisi-nedir-pusula-sofrasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/what-is-van-breakfast/" />
@@ -672,7 +684,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksimde-aksam-yemegi-waffle-kahve/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-aksam-yemegi-waffle-kahve/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/dinner-waffle-coffee-taksim/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/dinner-waffle-coffee-taksim/" />
@@ -691,7 +703,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/kahvaltidan-sonra-beyoglu-sanat-muze/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/kahvaltidan-sonra-beyoglu-sanat-muze/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/beyoglu-breakfast-museums/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/beyoglu-breakfast-museums/" />
@@ -710,7 +722,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/dinner-waffle-coffee-taksim/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/dinner-waffle-coffee-taksim/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-aksam-yemegi-waffle-kahve/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/dinner-waffle-coffee-taksim/" />
@@ -729,7 +741,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/beyoglu-breakfast-museums/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/beyoglu-breakfast-museums/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/kahvaltidan-sonra-beyoglu-sanat-muze/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/beyoglu-breakfast-museums/" />
@@ -748,7 +760,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksimde-kalabalik-grup-kahvaltisi/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-kalabalik-grup-kahvaltisi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/group-breakfast-taksim/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/group-breakfast-taksim/" />
@@ -767,7 +779,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksimde-menemen-gozleme/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-menemen-gozleme/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/menemen-and-gozleme-taksim/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/menemen-and-gozleme-taksim/" />
@@ -786,7 +798,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksimde-erken-kahvalti-otel-cikisi/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-erken-kahvalti-otel-cikisi/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/early-breakfast-before-checkout-taksim/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/early-breakfast-before-checkout-taksim/" />
@@ -805,7 +817,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/group-breakfast-taksim/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/group-breakfast-taksim/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-kalabalik-grup-kahvaltisi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/group-breakfast-taksim/" />
@@ -824,7 +836,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/menemen-and-gozleme-taksim/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/menemen-and-gozleme-taksim/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-menemen-gozleme/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/menemen-and-gozleme-taksim/" />
@@ -843,7 +855,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/early-breakfast-before-checkout-taksim/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/early-breakfast-before-checkout-taksim/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksimde-erken-kahvalti-otel-cikisi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/early-breakfast-before-checkout-taksim/" />
@@ -862,7 +874,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ar/breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/breakfast/" />
@@ -874,7 +886,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ru/breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/kahvalti/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/breakfast/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/breakfast/" />
@@ -1126,7 +1138,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fr/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
@@ -1159,7 +1171,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/id/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
@@ -1192,7 +1204,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fil/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
@@ -1225,7 +1237,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh-tw/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/" />
@@ -1318,7 +1330,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fr/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -1336,7 +1348,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/id/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -1354,7 +1366,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fil/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -1372,7 +1384,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh-tw/reservation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/rezervasyon/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/reservation/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.pusulalounge.com/ru/reservation/" />
@@ -1390,67 +1402,103 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ko/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
     <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
     <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fr/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
     <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/id/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
     <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fil/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
     <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh-tw/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://www.pusulalounge.com/id/blog/" />
     <xhtml:link rel="alternate" hreflang="fil" href="https://www.pusulalounge.com/fil/blog/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.pusulalounge.com/zh-tw/blog/" />
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/kahvalti-sofrasi-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.pusulalounge.com/assets/gallery/renkli-kose-1200.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ko/blog/van-breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
@@ -1463,7 +1511,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh/blog/van-breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
@@ -1476,7 +1524,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fr/blog/van-breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
@@ -1489,7 +1537,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/id/blog/van-breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
@@ -1502,7 +1550,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fil/blog/van-breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
@@ -1515,7 +1563,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh-tw/blog/van-breakfast/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/van-breakfast/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/van-breakfast/" />
@@ -1528,7 +1576,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/ko/blog/istiklal-evening/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
@@ -1541,7 +1589,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh/blog/istiklal-evening/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
@@ -1554,7 +1602,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fr/blog/istiklal-evening/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
@@ -1567,7 +1615,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/id/blog/istiklal-evening/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
@@ -1580,7 +1628,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/fil/blog/istiklal-evening/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
@@ -1593,7 +1641,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/zh-tw/blog/istiklal-evening/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.pusulalounge.com/ko/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.pusulalounge.com/zh/blog/istiklal-evening/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pusulalounge.com/fr/blog/istiklal-evening/" />
@@ -1606,7 +1654,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/taksim-24-saat-acik-kafe/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksim-24-saat-acik-kafe/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/24-hour-cafe-taksim-istiklal/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/24-hour-cafe-taksim-istiklal/" />
@@ -1625,7 +1673,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/24-hour-cafe-taksim-istiklal/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/24-hour-cafe-taksim-istiklal/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/taksim-24-saat-acik-kafe/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/24-hour-cafe-taksim-istiklal/" />
@@ -1644,7 +1692,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/blog/pusula-lounge-yorumlar-taksim/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/pusula-lounge-yorumlar-taksim/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />
@@ -1663,7 +1711,7 @@
   </url>
   <url>
     <loc>https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.pusulalounge.com/blog/pusula-lounge-yorumlar-taksim/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pusulalounge.com/en/blog/pusula-lounge-reviews-taksim/" />

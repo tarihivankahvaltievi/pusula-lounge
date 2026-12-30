@@ -106,7 +106,7 @@ def snippets(f):
         'menu/index.html': (f'Taksim Kahvaltı Menüsü · Sınırsız Çaylı Serpme | Pusula',
             f'Serpme Van kahvaltısı 2 kişi {t["p2"]} (sınırsız çay), kahvaltı tabağı {t["plate"]}, gözleme ve menemen {t["hot"]}’den. Her gün {h}, tek tık WhatsApp masa.',
             [f['p2'], f['plate'], f['hot'], 'sınırsız çay', h]),
-        'kahvalti/index.html': ('Taksim Serpme Van Kahvaltısı · Fiyat ve Masa | Pusula',
+        'kahvalti/index.html': ('Taksim’de Serpme Van Kahvaltısı ve Fiyatları | Pusula Lounge',
             f'Taksim’de serpme Van kahvaltısı ve sınırsız çay. 2 kişi {t["p2"]}, 3 kişi {t["p3"]}, 4 kişi {t["p4"]}. Her gün {h}. WhatsApp’tan masa isteyin.',
             [f['p2'], f['p3'], f['p4'], 'sınırsız çay', h]),
         'konum/index.html': ('Pusula Lounge Konum & Yol Tarifi · Taksim İstiklal (7/24)',

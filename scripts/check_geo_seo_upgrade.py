@@ -1,6 +1,6 @@
 """Verify GEO/SEO upgrade: AI crawlers, llms.txt, llms-full.txt, rich Restaurant/BlogPosting/FAQ schemas, CTR titles, LCP priority."""
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 import json
 import re
@@ -33,7 +33,7 @@ for url in sitemap_urls:
     assert url in llms_full, f'llms-full.txt missing sitemap URL: {url}'
 
 # Dish citations should point to the matching rendered menu item and price.
-for prefix in ('', 'en/', 'ru/', 'ar/', 'ko/', 'zh/'):
+for prefix in ('', 'en/', 'ru/', 'ar/', 'ko/', 'zh/', 'fr/', 'id/', 'fil/', 'zh-tw/'):
     route = prefix + 'menu/'
     menu = BeautifulSoup((ROOT / route / 'index.html').read_text(), 'html.parser')
     graph = json.loads(menu.select_one('script[type="application/ld+json"]').string)['@graph']
@@ -73,6 +73,22 @@ for url in sitemap_urls:
     rest = next(n for n in graph if n.get('@type') == 'Restaurant')
     for field in ['description', 'currenciesAccepted', 'knowsLanguage', 'areaServed', 'potentialAction', 'amenityFeature']:
         assert rest.get(field), f'{rel} Restaurant missing {field}'
+    # Keep each language selector on the same topic as the canonical alternatives.
+    language_routes = {a['hreflang']:a['href'] for a in soup.select('link[hreflang]') if a['hreflang']!='x-default'}
+    assert language_routes == {a['hreflang']:urljoin(url,a['href']) for a in soup.select('nav.site-languages a')}, rel
+    assert soup.select_one('meta[property="og:image:alt"]')['content'].strip(), rel
+    assert soup.select_one('meta[name="twitter:card"]'), rel
+    opening = rest['openingHoursSpecification'][0]
+    assert (opening['opens'], opening['closes'], len(opening['dayOfWeek'])) == ('00:00','23:59',7), rel
+    if soup.select_one('body.guide'):
+        crumb = next(n for n in graph if n.get('@type')=='BreadcrumbList')
+        assert [n['name'] for n in crumb['itemListElement']] == [n.get_text(strip=True) for n in soup.select('.seo-breadcrumb a, .seo-breadcrumb [aria-current]')], rel
+    if rel in ('sik-sorulan-sorular/index.html','en/faq/index.html'):
+        faq = next(n for n in graph if n['@type']=='FAQPage')
+        answers = [(n['name'],n['acceptedAnswer']['text']) for n in faq['mainEntity']]
+        visible = [(el.select_one('summary,h2').get_text(strip=True),el.p.get_text().strip())
+                   for el in soup.select('.answers details,main section.visit-section[id]') if el.p]
+        assert answers == visible and len(answers)==10, rel
     assert rest['currenciesAccepted'] == 'TRY'
     assert rest['potentialAction']['@type'] == 'ReserveAction'
 

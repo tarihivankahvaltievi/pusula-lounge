@@ -159,14 +159,14 @@ def landing_faqs(facts):
     i = {k: intl(v) for k, v in facts.items()}
     return {
         'kahvalti/index.html': (
-            'Taksim kahvaltı hakkında sık sorulan sorular',
+            'Kahvaltı hakkında sorular',
             [
-                ('Taksim’de üç kişi serpme kahvaltı için nasıl masa isteyebiliriz?',
+                ('Üç kişilik masa talebini nasıl gönderirim?',
                  f'Üç kişilik Van kahvaltısı toplam {t["p3"]}. Porsiyonu seçip İstanbul saatine göre geliş zamanınızı belirtin. WhatsApp üzerinden gelen işletme onayıyla masanız kesinleşir.'),
                 ('Öğleden sonra serpme kahvaltı sipariş edebilir miyiz?',
                  'Evet. Kahvaltı servisi her gün 17.00’de biter. Formda kahvaltı için seçilebilen son geliş saati 16.30. Geç kalacaksanız yola çıkmadan önce ekibe yazın.'),
                 (
-                    'Taksim’de Pusula Lounge serpme Van kahvaltısı kişi başı ve toplam ne kadar?',
+                    'Serpme kahvaltı kişi başı ne kadar?',
                     f'Serpme Van kahvaltısı 2 kişi için {t["p2"]}, 3 kişi için {t["p3"]}, 4 kişi için {t["p4"]}’dir (2 ve 4 kişide kişi başı {t["pp"]}). Sınırsız çay serpme kahvaltıya dahildir; güncel fiyatları sipariş öncesinde ekibimizle teyit edebilirsiniz.',
                 ),
                 (
@@ -174,7 +174,7 @@ def landing_faqs(facts):
                     f'Evet. Tek kişilik kahvaltı tabağı {t["plate"]} (çay dahil), pişi tabağı {t["pisi"]}’dir. Ayrı sıcak seçenek olarak gözleme ve menemen çeşitleri {t["hot"]}’den başlar.',
                 ),
                 (
-                    'Taksim kahvaltı mekanları arasında Pusula Lounge’da kahvaltı saat kaça kadar veriliyor?',
+                    'Kahvaltı saat kaçta servis ediliyor?',
                     f'Pusula Lounge her gün 24 saat açıktır; kahvaltı servisi her gün {BREAKFAST_HOURS} saatleri arasında yapılır. Geç kahvaltı planlayanlar 17:00’ye kadar sofra kurabilir.',
                 ),
                 (
@@ -897,7 +897,7 @@ def write_llms_files(facts):
         '- Instagram: https://www.instagram.com/pusulalounge/',
         '- Opening hours: Open 24 hours daily (Monday–Sunday 00:00–23:59, Europe/Istanbul)',
         f'- Breakfast service hours: Daily {BREAKFAST_HOURS} (Europe/Istanbul)',
-        '- Reservation process: Online WhatsApp table request form in TR, EN, RU, AR, KO, ZH; staff confirms availability directly.',
+        '- Reservation process: Online WhatsApp table request form in TR, EN, RU, AR, KO, ZH, ZH-TW, FR, ID and FIL. Staff confirms availability directly.',
         '- Currency: Turkish Lira (TRY). Always confirm current prices and allergen details with staff before ordering.',
         '',
         '## Key Breakfast Prices Summary (TRY)',
@@ -919,7 +919,9 @@ def write_llms_files(facts):
         ('Full Menu — العربية (TRY)', 'ar/menu/index.html'),
         ('Full Menu — 한국어 (TRY)', 'ko/menu/index.html'),
         ('Full Menu — 中文 (TRY)', 'zh/menu/index.html'),
-    ]:
+    ] + [(f'Full Menu — {label} (TRY)', f'{lang}/menu/index.html')
+         for lang, label in [('fr','Français'), ('fil','Filipino'), ('id','Bahasa Indonesia'), ('zh-tw','繁體中文')]
+         if (ROOT/lang/'menu/index.html').is_file()]:
         full_lines.append(f'## {label}')
         full_lines.append(f'Source: {ORIGIN}/{rel.removesuffix("index.html")}')
         for sec in extract_menu_data(rel):
@@ -960,8 +962,9 @@ def write_llms_files(facts):
         full_lines.append(f'- [{m["title"]}]({url}) (`{m["lang"]}`) — {m["desc"]}')
     full_lines.append('')
 
-    for path in ('ar/breakfast/index.html', 'en/breakfast/index.html', 'kahvalti/index.html'):
-        title, pairs = landing_faqs(facts)[path]
+    for path in ('en/breakfast/index.html', 'kahvalti/index.html'):
+        title, _ = landing_faqs(facts)[path]
+        pairs = extract_faq_pairs(path)
         full_lines.extend(['', '## ' + title, ORIGIN + '/' + path.removesuffix('index.html')])
         for q, a in pairs:
             full_lines.extend(['', '### ' + q, a])
@@ -1023,8 +1026,8 @@ STICKY_CTA_COPY = {
 
 def inject_sticky_wa_bar(text, rel):
     if rel == '404.html' or 'rezervasyon/' in rel or '/reservation/' in rel or 'mobile-sticky-bar' in text:
-        text = re.sub(r'<link\b[^>]*href="/sticky-cta\.css[^"]*"[^>]*>', '', text)
-        text = re.sub(r'<!-- STICKY-CTA:START -->.*?<!-- STICKY-CTA:END -->', '', text, flags=re.S)
+        text = re.sub(r'<link\b[^>]*href="/sticky-cta\.css[^"]*"[^>]*>\n?', '', text)
+        text = re.sub(r'<!-- STICKY-CTA:START -->.*?<!-- STICKY-CTA:END -->\n?', '', text, flags=re.S)
         text = text.replace(' has-sticky-wa', '')
         return text
     import base64, hashlib
@@ -1036,10 +1039,10 @@ def inject_sticky_wa_bar(text, rel):
     css_ver = hashlib.sha256(css_bytes).hexdigest()[:12]
     css_sri = 'sha256-' + base64.b64encode(hashlib.sha256(css_bytes).digest()).decode()
     css_link = f'<link rel="stylesheet" href="/sticky-cta.css?v={css_ver}" integrity="{css_sri}" crossorigin="anonymous">'
-    text = re.sub(r'<link\b[^>]*href="/sticky-cta\.css[^"]*"[^>]*>', '', text)
+    text = re.sub(r'<link\b[^>]*href="/sticky-cta\.css[^"]*"[^>]*>\n?', '', text)
     text = text.replace('</head>', css_link + '\n</head>', 1)
     # Remove any previous sticky bar before reinjecting
-    text = re.sub(r'<!-- STICKY-CTA:START -->.*?<!-- STICKY-CTA:END -->', '', text, flags=re.S)
+    text = re.sub(r'<!-- STICKY-CTA:START -->.*?<!-- STICKY-CTA:END -->\n?', '', text, flags=re.S)
     prefix = '' if lang == 'tr' else f'/{lang.lower()}'
     rez_href = '/rezervasyon/' if lang == 'tr' else f'{prefix}/reservation/'
     menu_href = '/menu/' if lang == 'tr' else f'{prefix}/menu/'

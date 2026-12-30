@@ -1,0 +1,261 @@
+/* Pusula's table, journal and visit questions */
+:root {
+  --pine:#15392e; --wine:#8c1c28; --paper:#fcf8ee; --wheat:#f2e7d0;
+  --sun:#ffd149; --rule:#d6cfbd; --gutter:max(5vw, (100vw - 1260px)/2);
+  scroll-padding:20px 0 85px;
+}
+* {box-sizing:border-box}
+body {margin:0; color:var(--pine); background:var(--paper); font:18px/1.55 'Source Sans 3',sans-serif}
+[hidden] {display:none!important}
+a {color:inherit; text-underline-offset:4px; text-decoration-thickness:1px}
+a:hover {text-decoration-thickness:2px}
+:focus-visible {outline:3px solid currentColor; outline-offset:4px}
+img {display:block; width:100%; height:auto; object-fit:cover}
+h1,h2,h3,figure,p,ul,ol {margin:0}
+p+p {margin-top:1em}
+h1,h2,h3 {line-height:1.04; font-weight:700; letter-spacing:-.035em; text-wrap:balance}
+h1 {font-size:clamp(52px,6.5vw,100px)}
+h2,caption {font-size:clamp(31px,3.2vw,49px); margin-bottom:.45em}
+.skip {position:fixed; top:-120px; left:20px; z-index:20; padding:10px; background:white}
+.skip:focus {top:12px}
+.mast,.mast nav,.brand,.actions,.article-actions,.group-links,.related-heading {display:flex; align-items:center}
+.mast {background:var(--wheat); padding:9px var(--gutter); justify-content:space-between; position:relative; z-index:8}
+.mast nav {gap:clamp(14px,2vw,36px)}
+.mast a,.actions a,.article-actions a,.group-links a,.visit-spread a,.button {display:inline-flex; align-items:center; min-height:44px; font-weight:600; font-size:17px}
+.mast a,.button {text-decoration:none}
+.mast a:hover,.mast a[aria-current] {color:var(--wine); text-decoration:underline}
+.mast .brand {gap:12px; font-size:23px; letter-spacing:-.04em; font-weight:700}
+.brand img {width:58px}
+.mast .book {border:1px solid; padding:0 18px}
+.drawer,.sticky-wa-bar,.mobile-sticky-bar {display:none}
+summary {cursor:pointer; list-style:none; font-weight:600}
+summary::-webkit-details-marker {display:none}
+.seo-breadcrumb {position:absolute; top:20px; left:var(--gutter); color:white; z-index:2; font-size:15px}
+.seo-breadcrumb ol {display:flex; list-style:none; gap:10px; padding:0}
+.seo-breadcrumb li+li::before {content:'›'; margin-right:10px}
+main {position:relative}
+.actions,.group-links,.article-actions {gap:6px 24px; flex-wrap:wrap}
+.button,.visit-button {background:var(--sun); color:var(--pine); padding:12px 24px; text-decoration:none}
+.button:hover,.visit-button:hover {background:var(--paper)}
+.visit-intro,.faq-cover {position:relative; isolation:isolate; background:var(--pine); color:var(--paper)}
+.visit-intro>img,.faq-cover>img,.visit-intro::before,.faq-cover::before {position:absolute; inset:0; z-index:-2; height:100%}
+.visit-intro::before,.faq-cover::before {content:''; z-index:-1; background:linear-gradient(90deg,rgba(15,22,12,.83),rgba(21,19,12,.69) 36%,transparent 76%)}
+.visit-intro {padding:clamp(88px,8vw,125px) var(--gutter) 78px}
+.visit-intro>img {object-position:50% 55%}
+.eyebrow,.journal-kicker {font-size:16px; font-weight:700; color:var(--sun); letter-spacing:.095em; text-transform:uppercase; margin-bottom:15px}
+.visit-intro h1 {max-width:10ch; margin-bottom:18px; line-height:.94; letter-spacing:-.05em}
+.hero-copy>h1+p {font-size:clamp(18px,1.6vw,24px); font-weight:600}
+.hero-copy .actions {margin:24px 0 14px}
+.visit-intro .lead {font-size:16px}
+.visit-intro::after,.faq-cover::after,.article-opening::after,.visit-footer::before {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:12px;
+  background:url('/assets/kareli-sofra-bezi-kucuk-fast.webp') center/410px auto;
+}
+.visit-intro .hero-copy::after {
+  content:''; position:absolute; bottom:2px; left:0; right:0; height:68px;
+  background:url('/assets/aycicegi-540.webp') center bottom / auto 100% repeat-x; pointer-events:none;
+}
+.portions {padding:46px var(--gutter) 54px; display:grid; grid-template-columns:35% 1fr; gap:8px 4%}
+.portions h2 {margin:0; align-self:end}
+.portions>div:first-of-type {grid-area:1/2/3/3; align-self:center}
+.portions ul {padding:0; display:flex; list-style:none; border:1px solid var(--pine)}
+.portions li {flex:1}
+.portions li+li {border-left:1px solid}
+.portions li a {display:grid; padding:15px 12%; text-decoration:none; font-size:19px; position:relative}
+.portions li a::after {content:'↗'; position:absolute; top:14px; right:12%; color:var(--wine)}
+.portions bdi {font-size:clamp(20px,2vw,30px); color:var(--wine); font-weight:700; line-height:1.2; letter-spacing:-.03em}
+.portions li a:hover {background:var(--sun)}
+.portions li a:focus-visible {outline-offset:-4px}
+.visit-intro .button:focus-visible,.visit-button:focus-visible {outline-color:white}
+.drawer nav {max-height:70svh; overflow:auto}
+.small,.byline {font-size:16px; line-height:1.45}
+.portions .small {grid-column:2; margin:4px 0}
+.group-links {grid-row:3/5; flex-direction:column; align-items:start; gap:0; color:var(--wine)}
+.visit-spread {display:grid; grid-template-columns:40% 1fr; align-items:center; gap:7%; padding:0 var(--gutter); background:var(--pine); color:var(--paper)}
+.visit-spread img {height:clamp(430px,40vw,520px)}
+.visit-spread div {padding:42px 0; max-width:52ch}
+.visit-spread a {margin:15px 20px 0 0; color:var(--sun)}
+.solo,.geo-faq,.guides {width:min(90%,820px); margin:auto; padding:54px 0}
+.solo h2 {margin-bottom:14px}
+table {border-collapse:collapse; margin:24px 0; width:100%; font-variant-numeric:tabular-nums}
+caption {font-size:18px; text-align:left; font-weight:700; color:var(--wine)}
+th,td {text-align:left; padding:8px 0; border-bottom:1px solid var(--rule)}
+th a {display:inline-flex; align-items:center; min-height:44px}
+thead {font-size:16px}
+td:last-child,thead th:last-child {text-align:right}
+.solo>a {display:inline-flex; align-items:center; min-height:44px; margin-top:10px; font-weight:700}
+.geo-faq {border-top:2px solid; margin-top:0}
+.arrival,.journal-booking {background:var(--pine); color:var(--paper); padding:56px var(--gutter)}
+.arrival p {max-width:60ch}
+.arrival .actions,.article-actions {margin-top:22px}
+.guides {padding:24px 0}
+.guides a {display:inline-block; padding:9px 0}
+.guides ul {list-style:none; padding:0}
+/* A question keeps its URL even when closed. */
+.faq main {display:grid; grid-template-columns:44% 56%; align-items:start}
+.faq-cover {position:sticky; top:0; height:min(850px,96svh); display:flex; align-items:end; padding:64px 5vw}
+.faq-cover::before {background:linear-gradient(#071c16d9, transparent 30%,transparent 42%, #061e17c9 77%, #061e17ee)}
+.faq-cover h1 {font-size:clamp(54px,6vw,98px); line-height:.98; max-width:10ch}
+.faq-cover p {color:var(--sun); margin-top:18px; font-weight:600}
+.answers {padding:52px var(--gutter) 72px 5vw}
+.answers h2 {font-size:clamp(28px,2.4vw,38px); margin:36px 0 10px}
+.lookup label {display:block; font-weight:700; margin-bottom:8px}
+.lookup input {appearance:none; background:white; color:inherit; font:inherit; width:100%; padding:12px 16px; border:1px solid var(--pine); border-radius:0}
+.lookup p:not(:empty) {margin-top:12px}
+.answers details,.geo-faq details {border-bottom:1px solid var(--rule)}
+main summary {display:flex; align-items:center; justify-content:space-between; gap:24px; font-size:20px; padding:18px 0; line-height:1.3}
+main summary::after {content:'+'; font-size:26px; line-height:1; font-weight:400}
+main details[open]>summary {color:var(--wine)}
+main details[open]>summary::after {content:'−'}
+main details p {margin:0 20px 20px 0; max-width:64ch}
+.answers details>a {display:inline-block; margin-bottom:18px}
+.help {margin-top:48px; border-top:2px solid}
+.help a {display:inline-flex; align-items:center; min-height:44px}
+/* Journal */
+.article-opening {display:grid; position:relative; grid-template-columns:45% 55%; background:var(--pine); color:var(--paper)}
+.article-heading {padding:94px 4vw 70px var(--gutter); align-self:center}
+.article-heading h1 {font-size:clamp(54px,5.6vw,90px); line-height:.98}
+.article-heading .lead {margin:24px 0; max-width:42ch; font-size:clamp(18px,1.5vw,22px)}
+.story-photo {position:relative}
+.story-photo img {position:absolute; height:100%}
+.byline {color:var(--wheat)}
+.article-layout {display:grid; grid-template-columns:260px minmax(0,680px); gap:7vw; justify-content:center; padding:64px 5vw}
+.article-sidebar {position:sticky; top:30px; align-self:start; border-top:2px solid}
+.article-sidebar ul {list-style:none; padding:0; margin-bottom:22px}
+.article-sidebar a {text-decoration:none; display:block; font-size:17px; padding:10px 0; border-bottom:1px solid var(--rule)}
+.article-sidebar a:hover,.article-sidebar a[aria-current],.sidebar-visit a {color:var(--wine); text-decoration:underline}
+.article-body {font-size:20px; line-height:1.7}
+.article-body section+section {margin-top:46px}
+.article-body h2 {font-size:clamp(30px,2.8vw,41px); line-height:1.1}
+.article-body figure {margin:25px 0}
+.article-body img {aspect-ratio:1.72; object-position:50% 62%}
+.journal-booking {padding:32px}
+.journal-booking p {margin-top:18px}
+.sources,.sources h2 {font-size:16px}
+.sources ul {padding-left:22px; margin-top:12px}
+.journal-related {margin:0 var(--gutter); padding:40px 0 60px; border-top:2px solid}
+.related-heading {justify-content:space-between; margin-bottom:24px}
+.related-heading h2 {margin:0}
+.related-grid {display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+.related-grid img {aspect-ratio:1.6}
+.related-grid h3 {font-size:25px; line-height:1.16}
+.related-grid a {text-decoration:none}
+.related-grid a:hover {text-decoration:underline}
+.entry-category {margin:16px 0 8px; font-size:15px; color:var(--wine); font-weight:700}
+.reading-progress {position:fixed; inset:0 0 auto; height:4px; z-index:12; background:var(--wine); transform:scaleX(0); transform-origin:left}
+.visit-footer {position:relative; background:var(--wheat); display:grid; grid-template-columns:repeat(3,1fr); gap:15px 38px; font-size:16px; padding:52px var(--gutter)}
+.visit-footer::before {top:0}
+.visit-footer p {margin:0}
+.visit-footer address {font-style:normal}
+.visit-footer nav,.business-source {grid-column:1/-1; display:flex; gap:0 20px; flex-wrap:wrap}
+.visit-footer nav a {display:inline-flex; align-items:center; min-height:44px}
+.business-source {font-size:14px}
+@media (max-width:1000px) {
+  .mast>nav {display:none}
+  .mast {padding-block:6px}
+  .mast .brand {font-size:19px; gap:8px}
+  .brand img {width:48px}
+  .mast .book {margin-left:auto; margin-right:10px; padding:0 10px; font-size:16px}
+  .drawer {display:block}
+  .drawer summary {width:44px; height:44px; display:grid; place-items:center}
+  .drawer span {width:22px; height:10px; border-block:2px solid}
+  .drawer[open] span {height:2px; border-bottom:0}
+  .drawer nav {position:absolute; top:100%; left:0; right:0; display:grid; grid-template-columns:1fr 1fr; padding:14px 5vw 24px; background:var(--wheat); border-bottom:1px solid}
+  .drawer a {border-bottom:1px solid var(--rule)}
+  .article-layout {grid-template-columns:200px minmax(0,1fr); gap:5vw}
+  .article-heading {padding-block:80px 54px}
+  .article-heading h1 {font-size:50px}
+  .article-opening {grid-template-columns:50% 50%}
+  .portions li a {padding:14px 9%}
+}
+@media (max-width:800px) {
+  body {font-size:17px; padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .mast .brand {font-size:18px; line-height:1.02; letter-spacing:-.03em}
+  .brand img {width:44px}
+  .mast .book {font-size:15px; margin-right:4px}
+  .sticky-wa-bar,.mobile-sticky-bar {
+    position:fixed; inset:auto 0 0; z-index:9; display:flex; padding:9px 4vw calc(9px + env(safe-area-inset-bottom)); gap:6px;
+    background:var(--paper); border-top:1px solid var(--rule)
+  }
+  .sticky-wa-bar a,.mobile-sticky-bar a {
+    display:flex; flex:1; align-items:center; justify-content:center; gap:5px;
+    min-height:48px; font-size:15px; line-height:1.1; background:var(--pine); color:white; font-weight:700; text-decoration:none
+  }
+  .sticky-wa-bar svg,.mobile-sticky-bar svg {width:18px; height:18px; flex:none}
+  .mobile-sticky-bar .sticky-dir {background:var(--sun); color:var(--pine)}
+  .mobile-sticky-bar .sticky-call,.sticky-wa-bar .sticky-wa-secondary {background:var(--wine); flex:.66}
+  .faq main {display:block}
+  .faq-cover {position:relative; height:clamp(230px,59vw,310px); padding:24px 5vw 34px}
+  .faq-cover h1 {font-size:clamp(38px,10vw,54px); max-width:none}
+  .faq-cover p {font-size:16px; margin-top:5px}
+  .faq-cover::before {background:linear-gradient(#061610dc,transparent 35%,#071c16bf 62%,#071c16ee)}
+  .answers {padding:25px 5vw 42px}
+  .answers h2 {margin:25px 0 5px}
+  main summary {font-size:18px; gap:20px; padding:16px 0}
+  .visit-footer {display:block; padding:36px 5vw 20px}
+  .visit-footer>* {margin-bottom:10px!important}
+}
+@media (max-width:740px) {
+  .seo-breadcrumb {top:12px; font-size:14px}
+  .visit-intro {padding:116px 5vw 49px}
+  .visit-intro::before {background:linear-gradient(#071c16cf,transparent 19%,#0c130ebe 36%,#0c130ee6 92%)}
+  .visit-intro h1 {font-size:clamp(45px,12vw,68px); margin-bottom:11px; max-width:10ch}
+  .hero-copy>h1+p {font-size:17px}
+  .eyebrow,.journal-kicker {font-size:14px; margin-bottom:8px}
+  .hero-copy .actions {gap:15px; margin:16px 0 6px}
+  .actions a {font-size:16px}
+  .actions .button {padding:11px 17px}
+  .visit-intro .lead {font-size:15px}
+  .visit-intro .hero-copy::after {height:45px}
+  .portions {display:block; padding:26px 5vw 32px}
+  .portions h2 {margin-bottom:6px}
+  .portions>p {font-size:16px}
+  .portions ul {margin:15px auto 10px}
+  .portions li a {padding:12px 8px; font-size:16px}
+  .portions li a::after {top:12px; right:8px}
+  .portions bdi {font-size:clamp(18px,5vw,23px)}
+  .group-links {gap:0; margin-top:8px}
+  .group-links a {font-size:16px}
+  .visit-spread,.article-opening,.article-layout,.related-grid {display:block}
+  .visit-spread {padding:0}
+  .visit-spread img {height:64vw; object-position:50% 63%}
+  .visit-spread div,.arrival {padding:32px 5vw}
+  .visit-spread a {display:flex; margin:8px 0 0}
+  .solo,.geo-faq {padding:34px 0}
+  table {font-size:15px; line-height:1.25}
+  td:nth-child(2) {white-space:nowrap; padding:0 8px}
+  th {font-size:15px}
+  .article-opening {display:flex; flex-direction:column; padding:70px 0 36px}
+  .article-heading {display:contents}
+  .article-heading>* {margin-inline:5vw}
+  .article-heading h1 {font-size:clamp(47px,12vw,66px); max-width:11ch}
+  .story-photo {order:1; margin:22px 0}
+  .story-photo img {position:static; aspect-ratio:1.48}
+  .article-heading .lead,.byline {order:2; margin:0 5vw 15px}
+  .byline {font-size:15px}
+  .article-layout {padding:16px 5vw 38px}
+  .article-sidebar {position:static; margin-bottom:28px; border:0; border-bottom:1px solid var(--rule)}
+  .sidebar-visit {display:none}
+  .article-body {font-size:18px; line-height:1.6}
+  .article-body section+section {margin-top:32px}
+  .article-body img {aspect-ratio:1.35}
+  .journal-booking {padding:24px}
+  .article-actions {display:grid; justify-items:start}
+  .journal-related {padding:30px 0}
+  .related-heading h2 {font-size:25px}
+  .related-heading>a {font-size:15px}
+  .journal-entry {display:grid; grid-template-columns:30% 1fr; gap:16px; margin:20px 0; align-items:center}
+  .journal-entry img {aspect-ratio:1}
+  .journal-entry h3 {font-size:19px}
+  .entry-category {font-size:14px; margin:0 0 6px}
+}
+@media (max-width:365px) {
+  .mast .brand {max-width:115px}
+  .mobile-sticky-bar a,.sticky-wa-bar a {font-size:14px}
+  .actions .button {padding-inline:11px}
+  .hero-copy .actions {gap:12px}
+  .hero-copy>h1+p {font-size:16px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .reading-progress {display:none}
+}

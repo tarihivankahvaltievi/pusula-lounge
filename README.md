@@ -117,3 +117,17 @@ that distinction.
 The current technical findings, current Google Search generative AI control guidance,
 community research, live crawl results and account-side follow-up are documented in
 [`seo/SEO-GEO-COMPREHENSIVE-AUDIT-2026-11-17.md`](seo/SEO-GEO-COMPREHENSIVE-AUDIT-2026-11-17.md).
+
+## Turkish breakfast, Van breakfast story and FAQ
+
+The release runs `scripts/build_sofra.py` after the pricing, landing-page and FAQ
+builders and before signing the final script policy. Edit the template there,
+the article in `scripts/van_breakfast_article.json`, and the shared page styles
+and progressive enhancements in `sofra.css` and `sofra.js`. Gallery derivatives
+are served from `assets/gallery/`. Keep the recipe for the shared price selector
+in sync with the reservation parameters. Preserve the existing section IDs.
+
+After rebuilding, use the local preview above and run
+`PREVIEW_URL=http://127.0.0.1:8875 node scripts/test_sofra.cjs` with Playwright
+installed or PLAYWRIGHT_PATH set. Run `python3 scripts/check_geo_seo_upgrade.py .`
+for the language, FAQ, guide, menu reference and restaurant checks.

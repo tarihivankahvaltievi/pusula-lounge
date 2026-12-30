@@ -91,7 +91,7 @@ for rel, (title, description) in metadata.items():
         prefix = '/en/' if en else '/'
         reserve = '/en/reservation/?visit=breakfast' if en else '/rezervasyon/?visit=breakfast'
         eyebrow = 'Turkish Breakfast Near Taksim Square & İstiklal' if en else 'Taksim & Beyoğlu Kahvaltı Mekanları · İstiklal Yakınında'
-        heading = 'Turkish breakfast in Taksim, Beyoğlu' if en else 'Taksim kahvaltı mekanları: serpme Van kahvaltısı'
+        heading = 'Turkish breakfast in Taksim, Beyoğlu' if en else 'Taksim’de serpme Van kahvaltısı'
         lead = (
             'Looking for a Turkish breakfast restaurant near Taksim Square or İstiklal Street? Visit Pusula Lounge in Beyoğlu for our shared Van breakfast spread with unlimited tea, individual breakfast plates and hot menemen — served daily 08:00–17:00.'
             if en else
