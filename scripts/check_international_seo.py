@@ -32,6 +32,20 @@ for group in groups:
             assert s.html.get('dir')==('rtl' if lang=='ar' else None)
             assert not s.select_one('.eyebrow')
             if lang=='ar':assert any(b.get_text()=='08:00–17:00' for b in s.select('bdi[dir=ltr]'))
+for lang, route in groups[0].items():
+    if lang == 'tr':
+        continue
+    home = page(route)
+    guides = {a['href'] for a in home.select('footer .business-source a[href]')}
+    assert guides and all(url.startswith(route) and (root/url.lstrip('/')/'index.html').is_file()
+                          for url in guides), (route, guides)
+    assert home.select_one(f'a[href="{route}reservation/"]'), route
+    if lang == 'en':
+        assert {'/en/site-map/', '/en/blog/what-is-van-breakfast/'} <= guides
+    elif lang not in ('ru', 'ar'):
+        assert {route+'blog/van-breakfast/', route+'blog/istiklal-evening/'} <= guides
+        assert home.select_one(f'.sofra-secondary-link[href="{route}blog/van-breakfast/"]'), route
+
 for lang,route in groups[1].items():
     s=page(route);menu=node(s,'Menu');prices={}
     assert not s.select('.menu-visit,.menu-budget,.menu-intro-actions,.ad-hero'),route

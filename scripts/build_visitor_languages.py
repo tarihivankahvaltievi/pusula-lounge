@@ -243,6 +243,45 @@ def translate_page(l, p):
     return str(s).replace("viewbox=", "viewBox=")
 
 
+# The home template inherits the Turkish journal. Build each footer from
+# published routes in its language, including when rebuilding a translation.
+home_guides = {
+    "en": [("blog/", "Food & visit journal"), ("blog/what-is-van-breakfast/", "What is Van breakfast?"),
+           ("blog/pusula-lounge-reviews-taksim/", "Guest reviews"), ("site-map/", "Site map")],
+    "ru": [("breakfast/", "Ванский завтрак"), ("blog/turkish-breakfast-prices-taksim/", "Цены на завтраки"),
+           ("blog/ordering-turkish-breakfast-phrases/", "Как заказать по-турецки"), ("location/", "Как добраться")],
+    "ar": [("breakfast/", "فطور فان"), ("blog/turkish-breakfast-prices-taksim/", "أسعار الفطور"),
+           ("blog/ordering-turkish-breakfast-phrases/", "كيف تطلب بالتركية"), ("location/", "طريقة الوصول")],
+}
+for locale, breakfast, evening in [
+    ("ko", "반 지역식 아침 한상과 1인 접시 비교", "이스티클랄 거리의 저녁과 와플"),
+    ("zh", "凡城双人早餐与单人餐盘对比", "独立大街附近的晚餐和华夫饼"),
+    ("zh-TW", "凡城雙人早餐與單人餐盤比較", "獨立大街附近的晚餐和鬆餅"),
+    ("fr", "Petit-déjeuner de Van", "Dîner et gaufre près d’İstiklal"),
+    ("id", "Sarapan khas Van", "Makan malam dan wafel di dekat İstiklal"),
+    ("fil", "Almusal ng Van", "Hapunan at waffle malapit sa İstiklal"),
+]:
+    home_guides[locale] = list(zip(slugs, [guides[locale][0][-1], breakfast, evening]))
+
+
+def local_home_guides(html, locale):
+    entries = home_guides[locale]
+    if locale in ("ko", "zh", "zh-TW"):
+        # These homes already have a separate guide index link.
+        if 'class="visitor-guide"' in html:
+            entries = entries[1:]
+        html = re.sub(
+            r'(<a class="sofra-secondary-link" href=")[^"]+(">)',
+            lambda m: m[1] + path(locale, slugs[1]) + m[2], html, count=1,
+        )
+    links = ' · '.join(f'<a href="{path(locale, slug)}">{escape(label)}</a>'
+                       for slug, label in entries)
+    html, count = re.subn(r'<p class="business-source">.*?</p>',
+                          lambda _: f'<p class="business-source">{links}</p>', html, flags=re.S)
+    assert count == 1, (locale, count)
+    return html
+
+
 def add_links(html, l, p):
     # Preserve existing HTML formatting and tracking code.
     if 'hreflang="zh-TW"' not in html:
@@ -326,7 +365,8 @@ for p in ("", "menu/", "reservation/"):
     group["x-default"] = group["en"]
     for l, url in list(group.items())[:-1]:
         html = translate_page(l, p) if l in new else file(url).read_text()
-        save(url, add_links(html, l, p))
+        html = add_links(html, l, p)
+        save(url, local_home_guides(html, l) if not p and l in home_guides else html)
         groups[url] = group
 
 vg_version = hashlib.sha256((root / "visitor-guides.css").read_bytes()).hexdigest()[:12]
