@@ -70,7 +70,7 @@ CRISP_BLOG_TITLES = {
     'blog/taksimde-kalabalik-grup-kahvaltisi/index.html': 'Taksim’de Kalabalık Grup Kahvaltısı · Pusula Lounge',
     'blog/van-kahvaltisi-nedir-pusula-sofrasi/index.html': 'Van Kahvaltısı Nedir? Pusula Sofrası · Pusula Lounge',
     'blog/taksimde-erken-kahvalti-otel-cikisi/index.html': 'Otel Çıkışı Öncesi Taksim’de Kahvaltı · Pusula Lounge',
-    'blog/taksimde-kahvalti-plani/index.html': 'Taksim’de Kahvaltı: Ziyaret Planı · Pusula Lounge',
+    'blog/taksimde-kahvalti-plani/index.html': 'Taksim Kahvaltı Mekânları İçin Seçim Rehberi | Pusula',
     'blog/taksim-24-saat-acik-kafe/index.html': 'Taksim 24 Saat Açık Kafe & Kahvaltı · İstiklal | Pusula',
     'blog/pusula-lounge-yorumlar-taksim/index.html': 'Pusula Lounge Yorumlar · Taksim Van Kahvaltısı & 7/24 Kafe',
     'en/blog/beyoglu-breakfast-museums/index.html': 'After Breakfast in Beyoğlu: Museums · Pusula Lounge',

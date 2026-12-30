@@ -16,7 +16,8 @@ from business_entity import WALKING_DIRECTIONS
 ROOT = Path(sys.argv[1]).resolve()
 STORY = '/blog/van-kahvaltisi-nedir-pusula-sofrasi/'
 BOOK = '/rezervasyon/?visit=breakfast'
-PRICES = {k: tl(v) for k, v in menu_facts().items()}
+FACTS = menu_facts()
+PRICES = {k: tl(v) for k, v in FACTS.items()}
 PHOTOS = {
     'van-sofrasi': ([600, 960, 1600], 'Kareli örtüde çay, peynir, domates ve kahvaltı tabakları'),
     'sofra-penceresi': ([480, 900], 'Pusula’nın çiçekli masasında çay, domates ve kahvaltılıklar'),
@@ -79,12 +80,12 @@ def breakfast(s):
     wa = escape(s.select_one('.mobile-sticky-bar .sticky-wa')['href'])
     return f'''<div class="visit-intro">
     {photo('van-sofrasi','100vw',True)}
-    <div class="hero-copy"><p class="eyebrow">Taksim · Beyoğlu</p>
-    <h1>Serpme Van kahvaltısı</h1>
+    <div class="hero-copy"><p class="eyebrow">İstiklal Caddesi yakınında</p>
+    <h1>Taksim’de serpme Van kahvaltısı</h1>
     <p>Her gün 08:00–17:00 · Sınırsız çay dahil</p>
     <div class="actions"><a class="button" href="{BOOK}">Masa isteyin →</a>
     <a href="/menu/#kahvalti">Kahvaltı menüsü</a></div></div>
-    <p class="lead">İstiklal’in hemen yanında, Sinek Çıkmazı’nda.</p></div>
+    <p class="lead">İki kişilik sofra {PRICES["p2"]} · Tek kişilik tabak {PRICES["plate"]}</p></div>
     <!-- SEARCH-DECISION:START --><section class="visit-section portions" id="choose-table">
     <h2 id="breakfast-prices">Kaç kişisiniz?</h2>
     <p>Geliş saatinizi seçmek için kişi sayısına dokunun.</p>
@@ -103,10 +104,15 @@ def breakfast(s):
     <h2 id="late-breakfast">Tek kişilik kahvaltı</h2>
     <p>Her gün 08:00–17:00 arasında tek tabak kahvaltı ya da sıcak bir yemek seçebilirsiniz. İçindekileri görmek için ürün adına dokunun.</p>
     {table}<p class="small">Fiyatları ve ürünlerin bulunup bulunmadığını sipariş öncesi teyit edin. Alerjiniz varsa hazırlama koşullarını ekibimize sorun.</p>
+    <h3>İki tabak mı, bir serpme mi?</h3>
+    <p>İki kahvaltı tabağı toplam {tl(2 * FACTS["plate"])}. Her tabakta haşlanmış yumurta ve çay var. İki kişilik serpme {PRICES["p2"]}. Bu sofraya menemen, sahanda yumurta ve sınırsız çay dahil.</p>
+    <a href="/blog/taksimde-kahvalti-plani/">Taksim’de kahvaltı mekânı seçimi →</a>
     <a href="/menu/">Tüm menü →</a></section><!-- VISIT-ANSWERS:END -->
     <!-- GEO-FAQ:START -->{s.select_one('.geo-faq')}<!-- GEO-FAQ:END -->
-    <section class="visit-section arrival"><h2>İstiklal’den sofraya</h2>
-    <p>Küçük Parmak Kapı Sokak, Sinek Çıkmazı No:3, Beyoğlu. Rezervasyonunuz ekibimizin WhatsApp onayıyla kesinleşir.</p>
+    <section class="visit-section arrival"><h2>Taksim Meydanı’ndan sofraya</h2>
+    <p>M2 metrosu veya F1 fünikülerinden Taksim’de inin. Meydandan İstiklal Caddesi’ne girip Küçük Parmak Kapı Sokak’a dönün. Sinek Çıkmazı’nda 3 numaradaki sarı sandalyeleri arayın.</p>
+    <p><a href="/konum/">Ayrıntılı ulaşım rehberi</a> · <a href="https://www.google.com/search?hl=tr-TR&amp;q=Pusula+Lounge+Yorumlar">Google’da misafir yorumları ↗</a></p>
+    <p>Rezervasyonunuz ekibimizin WhatsApp onayıyla kesinleşir.</p>
     <div class="actions"><a class="button" href="{wa}">WhatsApp’tan yazın ↗</a>
     <a href="{escape(WALKING_DIRECTIONS)}">Yol tarifi alın ↗</a></div></section>
     <details id="traveller-guides" class="guides"><summary>Kahvaltı rehberleri</summary>
